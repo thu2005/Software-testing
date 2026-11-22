@@ -917,14 +917,280 @@ thủ công không chứa password và không thực thi lệnh nào trong lúc 
 
 ---
 
+## Entry #17
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 4:06 AM 23/11/2026 |
+| **Artifact type** | M4 Endurance — workload model, JMX plan, data sizing, runner và evidence guide |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- 23120170_Load_20261123.jmx: Software-testing/HW05/perf/plans/jmeter/23120170_Load_20261123.jmx
+- m2-calibration-and-plan-review.md: Software-testing/HW05/reports/m2-calibration-and-plan-review.md
+
+## My request:
+Thực hiện phần chuẩn bị M4 theo Software-testing/HW05/PLAN.md và dùng skill perf-test-workflow.
+Hãy tạo/review endurance JMeter plan chạy 10–15 phút ở sustained load hợp lý dựa trên kết quả M3, cùng PowerShell runner và hướng dẫn quay/chụp evidence. Chưa được khởi chạy graded endurance run vì mình cần tự quay.
+Runner phải tạo raw JTL, JMeter log, HTML dashboard, backend resource CSV, analyzer output và kiểm tra cleanup. Không hiện password/JWT, không ghi đè evidence M3, không tự tạo bug nếu chưa có bằng chứng, không commit/push.
+Sau khi chuẩn bị xong, đưa đúng lệnh mình cần chạy
+```
+
+### (2) AI Output
+
+```text
+Đã chuẩn bị xong phần Endurance của M4; chưa chạy graded endurance, không commit/push và không tạo bug.
+
+- [23120170_Endurance_20261123.jmx](/D:/testing/CSC13003/Software-testing/HW05/perf/plans/jmeter/23120170_Endurance_20261123.jmx): 8 VU, ramp 8 giây, duration 900 giây, think time 50–150 ms.
+- [run-scenario.ps1](/D:/testing/CSC13003/Software-testing/HW05/perf/scripts/run-scenario.ps1): hỗ trợ `Endurance`, nhận password ẩn, tạo JTL/log/HTML/resource CSV/analyzer output/manifest và kiểm tra cleanup.
+- [m4-endurance-run-guide.md](/D:/testing/CSC13003/Software-testing/HW05/reports/m4-endurance-run-guide.md): hướng dẫn quay video, chụp screenshot và review evidence.
+- [coupons.csv](/D:/testing/CSC13003/Software-testing/HW05/perf/data/coupons.csv): mở rộng lên 60.000 suffix duy nhất; runner yêu cầu tối thiểu 57.372 dòng trước khi chạy.
+
+Workload được suy ra từ M3 Load hợp lệ: 8 VU trong 360 giây, 19.124 workflow iteration, 0 lỗi, p95 17 ms và cleanup `4->4`. Review tĩnh đã PASS: JMX parse được, đủ 6 HTTP assertion + 6 semantic assertion, extractor sentinel và tearDown; toàn bộ PowerShell parse được, không có literal password/JWT, `ENDURANCE_RESULTS=0`, và evidence M3 không bị sửa.
+
+Chạy lệnh duy nhất sau từ `Software-testing/HW05` khi đã bắt đầu quay:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\perf\scripts\run-scenario.ps1 -Scenario Endurance
+```
+```
+
+### (3) Verdict
+
+**`VALID`**
+
+### (4) Reasoning
+
+Workload không lấy từ mẫu chung mà truy ngược được tới M3 Load: 8 VU chạy 360 giây với
+19.124 iteration hoàn chỉnh, 0 failure, p95 17 ms và cleanup PASS. Giữ 8 VU cho Endurance
+tránh biến bài kiểm tra độ bền thành Stress kéo dài; 900 giây nằm đúng biên 10–15 phút trong
+PLAN. JMX có đủ sáu HTTP assertion, sáu semantic assertion, extractor sentinel và tearDown.
+Runner không in secret, dùng stem Endurance riêng, từ chối ghi đè và tạo đủ raw evidence.
+Review cũng xác nhận chưa có Endurance result và không có evidence M3 nào bị sửa. Verdict chỉ
+xác nhận mức sẵn sàng tĩnh; chưa xác nhận metric, threshold hay memory leak trước graded run.
+
+### (5) Student Fix
+
+Bản dữ liệu M2/M3 có 25.000 dòng, không đủ cho tốc độ Load quan sát được trong 15 phút.
+Tính lại cho 47.810 iteration, cộng 20% thành 57.372, rồi mở rộng dataset lên 60.000 suffix
+duy nhất và thêm preflight runner để chặn thiếu dòng hoặc duplicate. Mở rộng generator/runner
+cho Endurance, giữ password qua `SecureString`/environment, bổ sung guide và không tự tạo bug.
+
+### (6) Human Confirmation — 23/11/2026
+
+**Student-confirmed `VALID` after Codex-assisted review.** Independent static checks parsed
+the JMX and all PowerShell scripts, confirmed the 8-VU/8-second/900-second property defaults,
+six HTTP assertions, six JSR223 semantic assertions, extractor sentinels and tearDown group.
+The coupon CSV contains 60,000 rows and 60,000 unique suffixes; the scoped secret scan found
+no literal password or JWT.
+
+---
+
+## Entry #18
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 4:50 AM 23/11/2026 |
+| **Artifact type** | Task 2 — tái tính và kiểm tra raw JTL/resource evidence của graded Endurance |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+dùng skill perf-test-workflow để kiểm tra và phân tích graded endurance vừa hoàn thành cho M4 (xem PLAN)
+```
+
+### (2) AI Output
+
+```text
+Graded Endurance của M4 hợp lệ; không có bằng chứng để tạo bug SUT.
+
+- Evidence integrity: 338.921 request trong 899,770 giây, toàn bộ HTTP 200, 0 failure, 0 `EXTRACTION_FAILED`/CSV exhaustion/connection/OOM signal, timeline không gap và cleanup `4->4`.
+- Hiệu năng toàn run: 376,675 request/s, p50 3 ms, p95 11 ms, p99 19 ms. Create Coupon chậm nhất với p95 14 ms.
+- Sau warm-up: 12 phút cuối giữ 397,057 request/s; các cửa sổ 3 phút đạt 392,839–401,933 request/s, p95 7–8 ms, 0 lỗi. Đây là mức stable quan sát được ở 8 VU, không phải capacity tuyệt đối.
+- Backend: CPU trung bình 7,850%, p95 12,015%, max 14,675%; RSS trung bình 84,517 MB, max 163,117 MB; private memory max 198,840 MB.
+- Memory: sau phút 3, RSS tăng khoảng 2,000 MB/phút và private memory 2,537 MB/phút. Một run 15 phút chưa đủ chứng minh memory leak; cần repeat 30–60 phút kèm heap/GC telemetry. Không tạo issue từ tín hiệu này.
+- HTML dashboard thấp hơn raw nearest-rank p95 khoảng 1–4 ms do cách tính/bucketing; report dùng nhất quán số tái tính từ raw JTL.
+
+Báo cáo đầy đủ gồm threshold đề xuất, misinterpretation hunt có nguồn và optimization review tại [m4-endurance-analysis.md](/D:/testing/CSC13003/Software-testing/HW05/reports/m4-endurance-analysis.md). `PLAN.md`, `README.md` và checklist M4/Task 2 đã được cập nhật. Không commit/push và không tạo bug.
+```
+
+### (3) Verdict
+
+**`VALID`**
+
+### (4) Reasoning
+
+Các con số được tái tính trực tiếp từ 338.921 dòng raw JTL, không lấy từ screenshot hoặc
+summary copy-paste. Sample count, failure, response code, per-label percentile và throughput
+khớp analyzer đã lưu. Resource CSV được giới hạn theo active JTL window; kiểm tra 875 sample,
+gap lớn nhất 1,157 giây và đối chiếu PID 12300 trên screenshot. Review cũng bắt được chênh lệch
+p95 1–4 ms giữa nearest-rank và HTML dashboard, nên report công khai phương pháp thay vì trộn số.
+
+### (5) Student Fix
+
+Phân biệt request/s với workflow/s, tách warm-up khỏi 12 phút steady-state, giải thích tám
+partial iteration ở scheduler boundary và giữ raw-nearest-rank làm nguồn percentile nhất quán.
+Không biến tín hiệu harness hoặc khác biệt thuật toán percentile thành defect SUT.
+
+### (6) Human Confirmation — 23/11/2026
+
+**Student-confirmed `VALID` after Codex-assisted review.** Independent raw-file computation
+matched 338,921 samples, 899.770 s, zero failures, p50/p95/p99 3/11/19 ms, full-run throughput
+376.6752 request/s and post-warm-up throughput 397.0574 request/s. Resource recomputation also
+matched 875 samples, 1.157 s maximum gap, CPU and memory statistics, and both reported slopes.
+
+---
+
+## Entry #19
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 4:50 AM 23/11/2026 |
+| **Artifact type** | Task 2 — đề xuất threshold Endurance từ graded evidence |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+dùng skill perf-test-workflow để kiểm tra và phân tích graded endurance vừa hoàn thành cho M4 (xem PLAN)
+```
+
+### (2) AI Output
+
+```text
+Graded Endurance của M4 hợp lệ; không có bằng chứng để tạo bug SUT.
+
+- Evidence integrity: 338.921 request trong 899,770 giây, toàn bộ HTTP 200, 0 failure, 0 `EXTRACTION_FAILED`/CSV exhaustion/connection/OOM signal, timeline không gap và cleanup `4->4`.
+- Hiệu năng toàn run: 376,675 request/s, p50 3 ms, p95 11 ms, p99 19 ms. Create Coupon chậm nhất với p95 14 ms.
+- Sau warm-up: 12 phút cuối giữ 397,057 request/s; các cửa sổ 3 phút đạt 392,839–401,933 request/s, p95 7–8 ms, 0 lỗi. Đây là mức stable quan sát được ở 8 VU, không phải capacity tuyệt đối.
+- Backend: CPU trung bình 7,850%, p95 12,015%, max 14,675%; RSS trung bình 84,517 MB, max 163,117 MB; private memory max 198,840 MB.
+- Memory: sau phút 3, RSS tăng khoảng 2,000 MB/phút và private memory 2,537 MB/phút. Một run 15 phút chưa đủ chứng minh memory leak; cần repeat 30–60 phút kèm heap/GC telemetry. Không tạo issue từ tín hiệu này.
+- HTML dashboard thấp hơn raw nearest-rank p95 khoảng 1–4 ms do cách tính/bucketing; report dùng nhất quán số tái tính từ raw JTL.
+
+Báo cáo đầy đủ gồm threshold đề xuất, misinterpretation hunt có nguồn và optimization review tại [m4-endurance-analysis.md](/D:/testing/CSC13003/Software-testing/HW05/reports/m4-endurance-analysis.md). `PLAN.md`, `README.md` và checklist M4/Task 2 đã được cập nhật. Không commit/push và không tạo bug.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Threshold latency, throughput, CPU và memory đều có số đo nguồn và safety margin rõ, nhưng
+mới dựa trên một Endurance run của một máy. Vì vậy chúng phù hợp làm provisional regression
+gate cho profile 8 VU, chưa đủ để gọi là production SLO hoặc capacity threshold phổ quát.
+Đặc biệt memory slope chỉ có một khoảng 15 phút và quá ít chu kỳ GC để đặt hard leak gate.
+
+### (5) Student Fix
+
+Gắn nhãn toàn bộ threshold là provisional; giới hạn phạm vi vào máy và workflow hiện tại.
+Đổi memory hard-fail thành investigation gate cần hai repeat run, đồng thời ghi rõ 397,057
+request/s là mức stable quan sát được chứ không phải maximum capacity của SUT.
+
+### (6) Human Confirmation — 23/11/2026
+
+**Student-confirmed `INCOMPLETE` after Codex-assisted review.** The proposed values are usable
+only as provisional regression gates for this 8-VU profile. One run cannot establish a
+production SLO, absolute capacity, or leak boundary; the `5 MB/min` memory gate remains an
+investigation heuristic pending repeated 30–60 minute runs with heap/GC telemetry.
+
+---
+
+## Entry #20
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 4:50 AM 23/11/2026 |
+| **Artifact type** | Task 2 — misinterpretation hunt và review optimization Endurance |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+dùng skill perf-test-workflow để kiểm tra và phân tích graded endurance vừa hoàn thành cho M4 (xem PLAN)
+```
+
+### (2) AI Output
+
+```text
+Graded Endurance của M4 hợp lệ; không có bằng chứng để tạo bug SUT.
+
+- Evidence integrity: 338.921 request trong 899,770 giây, toàn bộ HTTP 200, 0 failure, 0 `EXTRACTION_FAILED`/CSV exhaustion/connection/OOM signal, timeline không gap và cleanup `4->4`.
+- Hiệu năng toàn run: 376,675 request/s, p50 3 ms, p95 11 ms, p99 19 ms. Create Coupon chậm nhất với p95 14 ms.
+- Sau warm-up: 12 phút cuối giữ 397,057 request/s; các cửa sổ 3 phút đạt 392,839–401,933 request/s, p95 7–8 ms, 0 lỗi. Đây là mức stable quan sát được ở 8 VU, không phải capacity tuyệt đối.
+- Backend: CPU trung bình 7,850%, p95 12,015%, max 14,675%; RSS trung bình 84,517 MB, max 163,117 MB; private memory max 198,840 MB.
+- Memory: sau phút 3, RSS tăng khoảng 2,000 MB/phút và private memory 2,537 MB/phút. Một run 15 phút chưa đủ chứng minh memory leak; cần repeat 30–60 phút kèm heap/GC telemetry. Không tạo issue từ tín hiệu này.
+- HTML dashboard thấp hơn raw nearest-rank p95 khoảng 1–4 ms do cách tính/bucketing; report dùng nhất quán số tái tính từ raw JTL.
+
+Báo cáo đầy đủ gồm threshold đề xuất, misinterpretation hunt có nguồn và optimization review tại [m4-endurance-analysis.md](/D:/testing/CSC13003/Software-testing/HW05/reports/m4-endurance-analysis.md). `PLAN.md`, `README.md` và checklist M4/Task 2 đã được cập nhật. Không commit/push và không tạo bug.
+```
+
+### (3) Verdict
+
+**`VALID`**
+
+### (4) Reasoning
+
+Misinterpretation hunt đối chiếu từng claim với raw JTL, resource CSV, JMeter log, HTML
+statistics và manifest. Review bác bỏ sáu cách diễn giải quá mức: nhầm request/workflow rate,
+suy capacity từ CPU thấp, gọi memory growth là leak, tuyệt đối hóa HTML percentile, xem partial
+iteration là failure và gọi mức 8 VU là hardware maximum. Optimization được chia đúng thành
+feasible, cần thí nghiệm và hallucinated theo evidence thay vì khẳng định cải thiện chưa đo.
+
+### (5) Student Fix
+
+Thêm cột Source cho từng misinterpretation; giữ warm-up separation là feasible, chuyển heap/GC
+profiling và database query plan sang “needs experiment”, và đánh dấu caching/horizontal scaling/
+database rewrite là hallucinated from current evidence. Không tạo bug hoặc sửa SUT.
+
+### (6) Human Confirmation — 23/11/2026
+
+**Student-confirmed `VALID` after Codex-assisted review.** Each correction is supported by the
+JTL, resource CSV, JMeter log, HTML statistics or manifest. The optimization classifications
+do not claim an unmeasured improvement, and the decision not to create a SUT issue is retained.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 16 | 100% |
-| VALID | 5 | 31.3% |
-| INVALID | 2 | 12.5% |
-| INCOMPLETE | 9 | 56.3% |
+| Tổng entry đã audit | 20 | 100% |
+| VALID | 8 | 40.0% |
+| INVALID | 2 | 10.0% |
+| INCOMPLETE | 10 | 50.0% |
 
 ## 5. Kết luận
 

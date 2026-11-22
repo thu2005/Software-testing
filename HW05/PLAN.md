@@ -164,6 +164,11 @@ nếu có.
 
 ### M4 — Endurance threshold và phân tích AI có human review
 
+**Trạng thái:** Hoàn tất graded Endurance và human review ngày 23/11/2026. Run 8 VU kéo dài
+15 phút có 338.921 request, 0 lỗi, cleanup PASS; sustained rate sau warm-up khoảng
+397,1 request/s. CPU không bão hòa; memory slope là tín hiệu cần run dài/profiling thêm,
+chưa đủ bằng chứng để kết luận leak hoặc tạo bug.
+
 **Mục tiêu:** xác định ngưỡng phần cứng và hoàn thành Task 2 bằng raw evidence.
 
 - Chạy endurance 10–15 phút ở sustained load đã xác nhận; báo maximum stable RPS, p95,

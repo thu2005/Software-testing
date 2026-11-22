@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("Probe", "Load", "Stress", "Spike")]
+    [ValidateSet("Probe", "Load", "Stress", "Spike", "Endurance")]
     [string]$Scenario = "Probe",
     [ValidateRange(1, 1000)]
     [int]$LoadThreads = 1,
@@ -89,12 +89,16 @@ $groups = switch ($Scenario) {
         (New-ThreadGroup "Spike burst 1 additive 2x" "`${__P(spike_burst_threads,$($LoadThreads * 2))}" '${__P(spike_burst_ramp,5)}' '${__P(spike_burst_duration,30)}' '${__P(spike_burst1_delay,75)}') +
         (New-ThreadGroup "Spike burst 2 additive 2x" "`${__P(spike_burst_threads,$($LoadThreads * 2))}" '${__P(spike_burst_ramp,5)}' '${__P(spike_burst_duration,30)}' '${__P(spike_burst2_delay,195)}')
     }
+    "Endurance" {
+        New-ThreadGroup "Endurance - sustained stable load" "`${__P(endurance_threads,$LoadThreads)}" "`${__P(endurance_ramp,$([Math]::Min($LoadThreads, 120)))}" '${__P(endurance_duration,900)}'
+    }
 }
 
 $listener = switch ($Scenario) {
     "Load" { '<ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true"><boolProp name="ResultCollector.error_logging">false</boolProp><stringProp name="filename"></stringProp></ResultCollector><hashTree/>' }
     "Stress" { '<ResultCollector guiclass="StatVisualizer" testclass="ResultCollector" testname="Aggregate Report" enabled="true"><boolProp name="ResultCollector.error_logging">false</boolProp><stringProp name="filename"></stringProp></ResultCollector><hashTree/>' }
     "Spike" { '<ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true"><boolProp name="ResultCollector.error_logging">true</boolProp><stringProp name="filename"></stringProp></ResultCollector><hashTree/>' }
+    "Endurance" { '<ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Endurance Summary Report" enabled="true"><boolProp name="ResultCollector.error_logging">false</boolProp><stringProp name="filename"></stringProp></ResultCollector><hashTree/>' }
     default { '' }
 }
 

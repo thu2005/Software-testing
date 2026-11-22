@@ -606,3 +606,89 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\perf\scripts\run-scenario.
 ```
 
 ---
+
+## [18] OpenAI Codex — 4:06 AM 23/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- 23120170_Load_20261123.jmx: Software-testing/HW05/perf/plans/jmeter/23120170_Load_20261123.jmx
+- m2-calibration-and-plan-review.md: Software-testing/HW05/reports/m2-calibration-and-plan-review.md
+
+## My request:
+Thực hiện phần chuẩn bị M4 theo Software-testing/HW05/PLAN.md và dùng skill perf-test-workflow.
+Hãy tạo/review endurance JMeter plan chạy 10–15 phút ở sustained load hợp lý dựa trên kết quả M3, cùng PowerShell runner và hướng dẫn quay/chụp evidence. Chưa được khởi chạy graded endurance run vì mình cần tự quay.
+Runner phải tạo raw JTL, JMeter log, HTML dashboard, backend resource CSV, analyzer output và kiểm tra cleanup. Không hiện password/JWT, không ghi đè evidence M3, không tự tạo bug nếu chưa có bằng chứng, không commit/push.
+Sau khi chuẩn bị xong, đưa đúng lệnh mình cần chạy
+```
+
+**Output:**
+
+```text
+Đã chuẩn bị xong phần Endurance của M4; chưa chạy graded endurance, không commit/push và không tạo bug.
+
+- [23120170_Endurance_20261123.jmx](/D:/testing/CSC13003/Software-testing/HW05/perf/plans/jmeter/23120170_Endurance_20261123.jmx): 8 VU, ramp 8 giây, duration 900 giây, think time 50–150 ms.
+- [run-scenario.ps1](/D:/testing/CSC13003/Software-testing/HW05/perf/scripts/run-scenario.ps1): hỗ trợ `Endurance`, nhận password ẩn, tạo JTL/log/HTML/resource CSV/analyzer output/manifest và kiểm tra cleanup.
+- [m4-endurance-run-guide.md](/D:/testing/CSC13003/Software-testing/HW05/reports/m4-endurance-run-guide.md): hướng dẫn quay video, chụp screenshot và review evidence.
+- [coupons.csv](/D:/testing/CSC13003/Software-testing/HW05/perf/data/coupons.csv): mở rộng lên 60.000 suffix duy nhất; runner yêu cầu tối thiểu 57.372 dòng trước khi chạy.
+
+Workload được suy ra từ M3 Load hợp lệ: 8 VU trong 360 giây, 19.124 workflow iteration, 0 lỗi, p95 17 ms và cleanup `4->4`. Review tĩnh đã PASS: JMX parse được, đủ 6 HTTP assertion + 6 semantic assertion, extractor sentinel và tearDown; toàn bộ PowerShell parse được, không có literal password/JWT, `ENDURANCE_RESULTS=0`, và evidence M3 không bị sửa.
+
+Chạy lệnh duy nhất sau từ `Software-testing/HW05` khi đã bắt đầu quay:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\perf\scripts\run-scenario.ps1 -Scenario Endurance
+```
+```
+
+---
+
+## [19] OpenAI Codex — 4:06 AM 23/11/2026
+
+**Prompt:**
+
+```text
+continue
+```
+
+**Output:**
+
+```text
+Mình tiếp tục review gate cuối: runner Endurance hiện có preflight bắt buộc ít nhất 57.372 suffix duy nhất, nên sẽ fail trước khi chạy nếu dataset bị thu nhỏ/collision. Mình đang xác nhận sampler/assertion/tearDown, secret scan, và đảm bảo không file evidence M3 nào bị sửa.
+```
+
+---
+
+## [20] OpenAI Codex — 4:50 AM 23/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+dùng skill perf-test-workflow để kiểm tra và phân tích graded endurance vừa hoàn thành cho M4 (xem PLAN)
+```
+
+**Output:**
+
+```text
+Graded Endurance của M4 hợp lệ; không có bằng chứng để tạo bug SUT.
+
+- Evidence integrity: 338.921 request trong 899,770 giây, toàn bộ HTTP 200, 0 failure, 0 `EXTRACTION_FAILED`/CSV exhaustion/connection/OOM signal, timeline không gap và cleanup `4->4`.
+- Hiệu năng toàn run: 376,675 request/s, p50 3 ms, p95 11 ms, p99 19 ms. Create Coupon chậm nhất với p95 14 ms.
+- Sau warm-up: 12 phút cuối giữ 397,057 request/s; các cửa sổ 3 phút đạt 392,839–401,933 request/s, p95 7–8 ms, 0 lỗi. Đây là mức stable quan sát được ở 8 VU, không phải capacity tuyệt đối.
+- Backend: CPU trung bình 7,850%, p95 12,015%, max 14,675%; RSS trung bình 84,517 MB, max 163,117 MB; private memory max 198,840 MB.
+- Memory: sau phút 3, RSS tăng khoảng 2,000 MB/phút và private memory 2,537 MB/phút. Một run 15 phút chưa đủ chứng minh memory leak; cần repeat 30–60 phút kèm heap/GC telemetry. Không tạo issue từ tín hiệu này.
+- HTML dashboard thấp hơn raw nearest-rank p95 khoảng 1–4 ms do cách tính/bucketing; report dùng nhất quán số tái tính từ raw JTL.
+
+Báo cáo đầy đủ gồm threshold đề xuất, misinterpretation hunt có nguồn và optimization review tại [m4-endurance-analysis.md](/D:/testing/CSC13003/Software-testing/HW05/reports/m4-endurance-analysis.md). `PLAN.md`, `README.md` và checklist M4/Task 2 đã được cập nhật. Không commit/push và không tạo bug.
+```
+
+---

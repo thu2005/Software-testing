@@ -64,24 +64,24 @@
 
 ## 5. Endurance và issues
 
-- [ ] Endurance/soak chạy thực tế khoảng 10–15 phút ở sustained load.
-- [ ] Báo cáo concrete threshold: maximum stable RPS, p95, error rate, CPU và memory ceiling.
-- [ ] Endurance threshold được chứng minh bằng raw JTL/resource evidence, không suy đoán.
+- [x] Endurance/soak chạy thực tế khoảng 10–15 phút ở sustained load.
+- [x] Báo cáo concrete threshold: maximum stable RPS, p95, error rate, CPU và memory ceiling.
+- [x] Endurance threshold được chứng minh bằng raw JTL/resource evidence, không suy đoán.
 - [x] Bug/performance issue thật có Markdown report, screenshot, raw JTL row/metric và
       matching GitHub Issue với labels phù hợp.
-- [ ] Không tạo bug cho CSV exhaustion, extractor lỗi, lockout do plan, SUT tắt hoặc harness
+- [x] Không tạo bug cho CSV exhaustion, extractor lỗi, lockout do plan, SUT tắt hoặc harness
       saturation.
-- [ ] Nếu không có issue thật, report nói rõ kết quả thay vì tạo issue giả.
+- [x] Nếu không có issue thật, report nói rõ kết quả thay vì tạo issue giả.
 
 ## 6. Task 2 — AI analysis và misinterpretation hunt
 
-- [ ] AI đã phân tích raw JTL, không chỉ screenshot/graph/summary copy-paste.
-- [ ] Threshold do AI đề xuất được lưu nguyên output và được human review.
-- [ ] Mỗi misinterpretation ghi claim của AI, giá trị đúng, sampler/run/JTL nguồn và giải thích.
+- [x] AI đã phân tích raw JTL, không chỉ screenshot/graph/summary copy-paste.
+- [x] Threshold do AI đề xuất được lưu nguyên output và được human review.
+- [x] Mỗi misinterpretation ghi claim của AI, giá trị đúng, sampler/run/JTL nguồn và giải thích.
 - [ ] Mọi số trong main report tái tính được từ raw logs trong sai số làm tròn.
-- [ ] Các optimization do AI đề xuất được phân loại feasible / cần kiểm chứng / hallucinated
+- [x] Các optimization do AI đề xuất được phân loại feasible / cần kiểm chứng / hallucinated
       và có reasoning dựa trên kiến trúc SUT.
-- [ ] Không claim optimization đã cải thiện performance nếu chưa có before/after experiment.
+- [x] Không claim optimization đã cải thiện performance nếu chưa có before/after experiment.
 
 ## 7. Task 3, Agent Skill và video
 

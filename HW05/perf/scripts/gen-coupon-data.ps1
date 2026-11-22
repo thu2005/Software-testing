@@ -1,7 +1,9 @@
 param(
     [ValidateRange(1, 1000000)]
     [int]$Count = 1000,
-    [string]$OutputPath = ""
+    [string]$OutputPath = "",
+    [ValidatePattern('^\d{4}-\d{2}-\d{2}$')]
+    [string]$ExpiryDate = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -13,7 +15,11 @@ if ([string]::IsNullOrWhiteSpace($OutputPath)) {
 
 $outputDirectory = Split-Path -Parent $OutputPath
 New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null
-$expiry = (Get-Date).AddYears(1).ToString("yyyy-MM-dd")
+$expiry = if ([string]::IsNullOrWhiteSpace($ExpiryDate)) {
+    (Get-Date).AddYears(1).ToString("yyyy-MM-dd")
+} else {
+    $ExpiryDate
+}
 
 1..$Count | ForEach-Object {
     [pscustomobject][ordered]@{

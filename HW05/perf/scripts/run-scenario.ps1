@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet("Load", "Stress", "Spike")]
+    [ValidateSet("Load", "Stress", "Spike", "Endurance")]
     [string]$Scenario,
 
     [System.Security.SecureString]$AdminPassword,
@@ -20,6 +20,7 @@ $backendEntry = Join-Path $backendDirectory "server.js"
 $planStem = "${studentId}_${Scenario}_${planDate}"
 $planPath = Join-Path $hw05Root "perf/plans/jmeter/$planStem.jmx"
 $propertiesPath = Join-Path $hw05Root "perf/config/jmeter-run.properties"
+$couponDataPath = Join-Path $hw05Root "perf/data/coupons.csv"
 $monitorScript = Join-Path $hw05Root "perf/scripts/monitor-resource.ps1"
 $analyzer = Join-Path $hw05Root "perf/scripts/analyze-jtl.py"
 $jtlPath = Join-Path $hw05Root "perf/results/jtl/$planStem.jtl"
@@ -59,6 +60,21 @@ if ((Get-Date -Format "yyyyMMdd") -ne $planDate) {
 foreach ($requiredFile in @($planPath, $propertiesPath, $monitorScript, $analyzer, $backendEntry)) {
     if (-not (Test-Path -LiteralPath $requiredFile -PathType Leaf)) {
         throw "Required file not found: $requiredFile"
+    }
+}
+
+if ($Scenario -eq "Endurance") {
+    if (-not (Test-Path -LiteralPath $couponDataPath -PathType Leaf)) {
+        throw "Endurance coupon data was not found: $couponDataPath"
+    }
+    $couponRows = @(Import-Csv -LiteralPath $couponDataPath)
+    $minimumEnduranceRows = 57372
+    if ($couponRows.Count -lt $minimumEnduranceRows) {
+        throw "Endurance requires at least $minimumEnduranceRows coupon rows; found $($couponRows.Count)"
+    }
+    $uniqueSuffixes = @($couponRows.couponSuffix | Sort-Object -Unique).Count
+    if ($uniqueSuffixes -ne $couponRows.Count) {
+        throw "Endurance coupon data contains duplicate suffixes ($uniqueSuffixes unique of $($couponRows.Count))"
     }
 }
 

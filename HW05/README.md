@@ -28,7 +28,7 @@ Management, or Admin Orders/User Management workflows.
 | M1 — Baseline, contract and data model | **Complete**; known defect `BUG-FR12-001` | [M1 baseline](reports/m1-baseline.md) |
 | M2 — Calibration and three plans | **Complete** | [M2 calibration and review](reports/m2-calibration-and-plan-review.md) |
 | M3 — Load / Stress / Spike execution | **Complete**; three valid graded runs | [Run manifest](reports/run-manifest.md) |
-| M4 — Endurance and AI analysis | Not started | — |
+| M4 — Endurance and AI analysis | **Complete**; valid 15-minute run, human-reviewed | [Endurance analysis](reports/m4-endurance-analysis.md) |
 | M5 — Continuous proposal and demo | Not started | — |
 | M6 — Finalization | Not started | — |
 
@@ -56,6 +56,7 @@ Management, or Admin Orders/User Management workflows.
 - [AI audit report](reports/ai-audit-report.md)
 - [M3 manual run guide](reports/m3-run-guide.md)
 - [Run manifest](reports/run-manifest.md)
+- [M4 Endurance analysis](reports/m4-endurance-analysis.md)
 
 The final self-assessment and test summary will be completed only after real scenario runs.
 
@@ -64,5 +65,6 @@ The final self-assessment and test summary will be completed only after real sce
 - Calibration knee: approximately 12–16 VU; 8 VU selected as the stable Load level.
 - Final models: Load 8 VU; Stress 4→8→12→16 VU; Spike baseline 8 VU with two 24-VU bursts.
 - Three dated JMX plans parse and pass controlled smoke runs with 0 failed samples.
-- Coupon data contains 25,000 unique rows; post-smoke cleanup returns to four seeded coupons.
+- M2 used 25,000 unique coupon rows; M4 preparation expands the same deterministic dataset
+  to 60,000 rows for the 15-minute Endurance estimate and safety margin.
 - Calibration/dry-run evidence is not presented as the graded M3 scenario result.
