@@ -1,0 +1,47 @@
+{
+  "policyVersion": 1,
+  "profile": "coupon-management-8vu",
+  "baseline": "baselines/coupon-load-20261123.json",
+  "regression": {
+    "p95RelativeIncreasePct": 20.0,
+    "p95AbsoluteIncreaseMs": 5.0,
+    "throughputDropPct": 15.0,
+    "maximumErrorPct": 0.1,
+    "confirmationRuns": 2
+  },
+  "retentionDays": {
+    "passingPullRequest": 14,
+    "failingOrConfirmedRegression": 90,
+    "nightly": 30,
+    "release": 365
+  },
+  "pathRules": {
+    "docsOnly": [
+      "(^|/)(docs?|reports?)/",
+      "\\.(md|txt|pdf|png|jpg|jpeg)$"
+    ],
+    "frontendOnly": [
+      "^frontend/",
+      "^frontend-web/"
+    ],
+    "performanceHarness": [
+      "(^|/)perf/",
+      "(^|/)HW05/"
+    ],
+    "couponWorkflow": [
+      "coupon",
+      "login",
+      "auth",
+      "^backend/server\\.js$"
+    ],
+    "crossCuttingHighRisk": [
+      "^backend/database(\\.js|\\.sqlite)?$",
+      "^backend/(migrations|middleware|config)/",
+      "^backend/package(-lock)?\\.json$",
+      "(^|/)(Dockerfile|docker-compose\\.ya?ml)$"
+    ],
+    "backend": [
+      "^backend/"
+    ]
+  }
+}

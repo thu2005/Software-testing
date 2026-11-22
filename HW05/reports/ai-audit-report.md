@@ -1183,14 +1183,119 @@ do not claim an unmeasured improvement, and the decision not to create a SUT iss
 
 ---
 
+## Entry #21
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 5:12 AM 23/11/2026 |
+| **Artifact type** | Task 3 — continuous performance-testing proposal, policy và helper scripts |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+đã review và commit. done. tiếp theo, thực hiện M5 nhé, link video mình sẽ gửi bạn sau
+```
+
+### (2) AI Output
+
+```text
+Đã hoàn tất phần code/docs của M5; chỉ còn video và link YouTube do bạn bổ sung sau.
+
+- Continuous Performance Testing proposal: có trigger theo event/path, flow chart, p95 regression gate, confirmation policy, baseline promotion, retention và phân tích cost/false alarm.
+- policy.json, decide-suite.ps1 và evaluate-regression.ps1: hiện thực hóa việc chọn suite và đánh giá regression, không tự tạo issue hay tự nâng baseline.
+- Coupon Load baseline: lấy từ graded Load hợp lệ; synthetic regression chỉ nằm trong test-fixtures và được ghi rõ không phải execution evidence.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Proposal và policy bám đúng Task 3, dùng baseline thật và phân biệt rõ fixture tổng hợp. Tuy nhiên bản đầu của
+hai PowerShell helper dùng `$PSScriptRoot` trực tiếp trong default parameter nên đường dẫn policy rỗng dưới
+Windows PowerShell trong môi trường review. Đây là lỗi khả năng chạy do AI tạo, được phát hiện trước khi bàn giao.
+
+### (5) Student Fix
+
+Đổi default `PolicyPath` thành chuỗi rỗng và resolve từ `$PSScriptRoot` sau khối `param`; sau đó parse lại
+hai script và chạy các nhánh docs, backend, high-risk, weekly, main-push cùng cả comparator pass/fail.
+
+### (6) Human Confirmation — 23/11/2026
+
+**Student-confirmed `INCOMPLETE` after Codex-assisted review.** The initial helper scripts had a real
+Windows PowerShell default-parameter defect. The submitted version contains the fix and passed the documented
+decision and regression-fixture checks. Final human review also added the repository's actual
+`frontend-web/` path to the policy. No issue was created and no baseline was promoted automatically.
+
+---
+
+## Entry #22
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 5:12 AM 23/11/2026 |
+| **Artifact type** | Agent Skill — perf-test-workflow review và M5 demo guide |
+
+**Full prompt:**
+
+```text
+đã review và commit. done. tiếp theo, thực hiện M5 nhé, link video mình sẽ gửi bạn sau
+```
+
+### (2) AI Output
+
+```text
+- perf-test-workflow skill: đã đồng bộ với workflow M1–M4, data sizing, secret-safe runner, raw evidence,
+  cleanup và percentile/resource review.
+- M5 demo guide: storyboard tiếng Việt cho demo end-to-end nhóm Coupon Management và checklist quay video.
+- Các mục demo/video/link vẫn ở trạng thái chưa hoàn tất cho đến khi sinh viên cung cấp URL.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Skill được review ngược với runner, analyzer, dữ liệu và evidence M1–M4 thay vì mô tả một quy trình giả định.
+Phần lớn nội dung đúng, nhưng bản AI tạo vẫn giữ JMeter option `-p`. Option này thay thế property file mặc định
+và chính là dạng cấu hình từng làm HTML dashboard lỗi ở M3; vì vậy output ban đầu chưa đủ an toàn để tái sử dụng.
+
+### (5) Student Fix
+
+Đổi option của skill từ `-p` sang `-q`, chạy lại các kiểm tra M5, rồi gắn hai video do sinh viên cung cấp:
+[performance-testing demo](https://youtu.be/rPJFZyzCg3k) và
+[Agent Skill demo](https://www.youtube.com/watch?v=4-v2rsz3xUM).
+
+### (6) Human Confirmation — 23/11/2026
+
+**Student-confirmed `INCOMPLETE` after Codex-assisted review.** The original AI output contained a real
+JMeter property-option defect. The submitted skill contains the correction, both student-supplied video links
+open successfully, and the final demo guide records the corrected executable workflow.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 20 | 100% |
-| VALID | 8 | 40.0% |
-| INVALID | 2 | 10.0% |
-| INCOMPLETE | 10 | 50.0% |
+| Tổng entry đã audit | 22 | 100% |
+| VALID | 8 | 36.4% |
+| INVALID | 2 | 9.1% |
+| INCOMPLETE | 12 | 54.5% |
 
 ## 5. Kết luận
 

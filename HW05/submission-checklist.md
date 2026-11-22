@@ -85,14 +85,16 @@
 
 ## 7. Task 3, Agent Skill và video
 
-- [ ] Continuous performance-testing proposal có trigger theo commit/change/risk.
-- [ ] Proposal có p95 baseline/regression gate, confirmation run và artifact retention.
-- [ ] Có flow chart hợp lệ và discussion về cost, runtime, noise và false alarms.
-- [ ] `perf-test-workflow` skill phản ánh workflow đã kiểm chứng, không chứa claim giả.
-- [ ] Có demo Agent Skill end-to-end trên một endpoint group.
-- [ ] Video YouTube ở chế độ unlisted, tổng thời lượng ít nhất 6 phút.
-- [ ] Video có narration tiếng Việt của sinh viên và cho thấy tool + resource monitor cùng frame.
-- [ ] Link video mở được từ README và main report.
+- [x] Continuous performance-testing proposal có trigger theo commit/change/risk.
+- [x] Proposal có p95 baseline/regression gate, confirmation run và artifact retention.
+- [x] Có flow chart hợp lệ và discussion về cost, runtime, noise và false alarms.
+- [x] `perf-test-workflow` skill phản ánh workflow đã kiểm chứng, không chứa claim giả.
+- [x] Có demo Agent Skill end-to-end trên Coupon Management.
+- [x] Hai video YouTube unlisted do sinh viên cung cấp có tổng thời lượng lớn hơn 6 phút
+      (performance demo 28:09; Agent Skill demo 10:40).
+- [x] Sinh viên xác nhận video có narration tiếng Việt và performance demo cho thấy tool +
+      resource monitor theo kịch bản quay đã thực hiện.
+- [ ] Link video mở được từ README và main report (README đã có; chờ tạo main report ở M6).
 
 ## 8. AI evidence
 

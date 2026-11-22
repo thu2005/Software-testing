@@ -1,0 +1,12 @@
+{
+  "source": "SYNTHETIC_TEST_FIXTURE_NOT_EXECUTION_EVIDENCE",
+  "all": {"samples": 114736, "p50_ms": 8, "p95_ms": 30, "p99_ms": 55, "error_pct": 0.0, "throughput_rps": 250.0},
+  "labels": {
+    "01 Login": {"samples": 19124, "p50_ms": 5, "p95_ms": 17, "p99_ms": 38, "error_pct": 0.0, "throughput_rps": 53.1775},
+    "02 Coupons List - Baseline": {"samples": 19124, "p50_ms": 5, "p95_ms": 15, "p99_ms": 38, "error_pct": 0.0, "throughput_rps": 53.2647},
+    "03 Create Coupon": {"samples": 19124, "p50_ms": 8, "p95_ms": 19, "p99_ms": 40, "error_pct": 0.0, "throughput_rps": 53.3241},
+    "04 Verify Coupon Created": {"samples": 19124, "p50_ms": 4, "p95_ms": 14, "p99_ms": 30, "error_pct": 0.0, "throughput_rps": 53.3519},
+    "05 Delete Coupon": {"samples": 19124, "p50_ms": 8, "p95_ms": 19, "p99_ms": 41, "error_pct": 0.0, "throughput_rps": 53.4057},
+    "06 Verify Coupon Deleted": {"samples": 19116, "p50_ms": 4, "p95_ms": 15, "p99_ms": 42, "error_pct": 0.0, "throughput_rps": 53.4134}
+  }
+}

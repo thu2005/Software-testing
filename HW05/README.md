@@ -29,7 +29,7 @@ Management, or Admin Orders/User Management workflows.
 | M2 — Calibration and three plans | **Complete** | [M2 calibration and review](reports/m2-calibration-and-plan-review.md) |
 | M3 — Load / Stress / Spike execution | **Complete**; three valid graded runs | [Run manifest](reports/run-manifest.md) |
 | M4 — Endurance and AI analysis | **Complete**; valid 15-minute run, human-reviewed | [Endurance analysis](reports/m4-endurance-analysis.md) |
-| M5 — Continuous proposal and demo | Not started | — |
+| M5 — Continuous proposal and demo | **Complete; human-reviewed with two demo videos** | [Continuous proposal](continuous-testing/proposal.md) |
 | M6 — Finalization | Not started | — |
 
 ## Current M1 result
@@ -57,6 +57,18 @@ Management, or Admin Orders/User Management workflows.
 - [M3 manual run guide](reports/m3-run-guide.md)
 - [Run manifest](reports/run-manifest.md)
 - [M4 Endurance analysis](reports/m4-endurance-analysis.md)
+- [Continuous performance-testing proposal](continuous-testing/proposal.md)
+- [Agent Skill demo guide](reports/m5-agent-skill-demo-guide.md)
+
+## Demo video
+
+- [HW05 Performance Testing Demo](https://youtu.be/rPJFZyzCg3k) — 28:09, covers the
+  Load, Stress, Spike and Endurance execution/evidence workflow.
+- [HW05 Agent Skill Demo](https://www.youtube.com/watch?v=4-v2rsz3xUM) — 10:40,
+  demonstrates the reusable `perf-test-workflow` skill on Coupon Management.
+
+Both links were opened successfully without account-specific permission during the M5 review
+on 23/11/2026. The student supplied them as the unlisted submission videos.
 
 The final self-assessment and test summary will be completed only after real scenario runs.
 
@@ -68,3 +80,19 @@ The final self-assessment and test summary will be completed only after real sce
 - M2 used 25,000 unique coupon rows; M4 preparation expands the same deterministic dataset
   to 60,000 rows for the 15-minute Endurance estimate and safety margin.
 - Calibration/dry-run evidence is not presented as the graded M3 scenario result.
+
+## Current M5 result
+
+- Commit/path/risk rules select Smoke, Load or the full performance suite without running the
+  expensive suite for every documentation change.
+- Regression policy uses per-label raw-JTL p95 with dual +20%/+5 ms noise gates, throughput and
+  error gates, then two confirmation runs before failing a commit.
+- The Load baseline remains human-promoted and hardware/profile-specific; harness-change runs
+  cannot promote it.
+- `perf-test-workflow` now includes the verified credential, collision, cleanup, scheduler,
+  percentile and memory/GC lessons from M1–M4.
+- Human review corrected the JMeter property argument from `-p` to `-q` in the reusable skill
+  and added the repository's actual `frontend-web/` path to the suite-selection policy.
+- JSON/PowerShell parsing, suite-selection branches, baseline self-comparison and the synthetic
+  regression branch were rechecked after correction.
+- The separate performance-testing and Agent Skill videos are linked above; M5 is complete.

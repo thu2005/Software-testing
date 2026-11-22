@@ -27,7 +27,7 @@ Covers the full cycle:
 6. **Seed** — accounts through the API
 7. **Run** — headless JMeter with resource monitoring
 8. **Collect** — `.jtl` + HTML dashboard + resource CSV + screenshots
-9. **Analyse** — re-derive every metric from the raw log; never eyeball a graph
+9. **Analyse** — re-derive every metric from the raw log and resource CSV; never eyeball a graph
 
 Does **not** cover: browser-based UI testing, k6, non-EShop SUT adaption,
 or writing the main report (that's the caller's job).
@@ -74,16 +74,16 @@ foreach ($vu in 25, 50, 100, 200, 300) {
   $jtl = Join-Path $probeDir "cal-$vu.jtl"
   $log = Join-Path $probeDir "cal-$vu.log"
   jmeter -n -t "perf/plans/jmeter/PROBE_$vu.jmx" `
-    -p perf/config/jmeter-run.properties -l $jtl -j $log
+    -q perf/config/jmeter-run.properties -l $jtl -j $log
   if ($LASTEXITCODE -ne 0) { throw "JMeter probe $vu VU failed" }
-  python perf/scripts/analyze_jtl.py $jtl
+  python perf/scripts/analyze-jtl.py $jtl
 }
 ```
 
 Stop at the first VU count where:
 - error rate is nonzero **and** the errors are `5xx` or `RST` (not test-data
   collisions — see trap list), **or**
-- checkout p95 > 500 ms, **or**
+- the workflow's slowest transactional sampler p95 exceeds its evidence-based limit, **or**
 - SUT CPU > 90 % of total machine cores.
 
 If no knee is found, document the ceiling of the harness (JMeter process
@@ -146,6 +146,20 @@ Import-Csv perf/data/accounts.csv | Where-Object {
 The verification command must print nothing. In the JMX accounts CSV Data Set,
 set `recycle=false`, `stopThread=true`, and `shareMode.all`; exhausting the file
 must stop the affected thread instead of reusing mutable account state.
+
+### Coupon payload CSV (`perf/data/coupons.csv`)
+
+For the verified Coupon Management workflow, use these columns:
+`couponSuffix,type,discountValue,minOrderAmount,expiredAt,maxUsesPerUser`.
+
+- Build the final code **after** the CSV row is read as `run_id + couponSuffix`. Building it
+  before the CSV preprocessor caused real duplicate-code HTTP 500 failures during HW05.
+- `couponSuffix` must be unique across the whole file. Keep `recycle=false`, `stopThread=true`
+  and `shareMode.all`.
+- Size the file from measured workflow iterations, not VU count. The verified 15-minute,
+  8-VU Endurance profile projected 57,372 rows with margin and used 60,000.
+- Keep expiry deterministic for comparable reruns and validate schema/uniqueness before the
+  runner starts.
 
 ### Products CSV (`perf/data/products.csv`)
 
@@ -238,20 +252,23 @@ if (Select-String -Path perf/plans/jmeter/<file>.jmx -Pattern '\{\{[^}]+\}\}') {
 
 ---
 
-## Step 6 — Seed accounts
+## Step 6 — Prepare workflow state
 
-Before the first run, create the PowerShell helpers referenced below if they do
-not exist: `sut.ps1`, `seed-accounts.ps1`, `run-scenario.ps1`, `monitor.ps1`,
-and `analyze_jtl.py`. Each helper must fail fast on a nonzero child-process exit
-code. They are project deliverables, not bundled assets of this skill.
+State preparation depends on the selected endpoint group; do not invent an account seeder for
+a workflow that uses the existing admin account. Create only the helpers the workflow needs.
+For the verified Coupon Management workflow these are `run-scenario.ps1`,
+`monitor-resource.ps1`, `gen-coupon-data.ps1`, and `analyze-jtl.py`.
 
-```powershell
-& perf/scripts/sut.ps1 reset   # restarts SUT and resets the test DB
-& perf/scripts/seed-accounts.ps1
-```
+Before each run, the runner must:
 
-`seed-accounts.ps1` exits nonzero if any account cannot log in after seeding.
-A nonzero exit means the SUT or the CSV is broken — do not proceed to the run.
+- verify the backend and resolve its real PID;
+- perform a successful hidden-credential admin login, which resets lockout state;
+- record the baseline coupon count and reject stale data owned by the new `run_id`;
+- validate CSV size and uniqueness for long scenarios;
+- refuse to overwrite any existing evidence artifact.
+
+If another workflow requires seeded accounts, its seeder must verify every account can log in
+and exit nonzero on any failure. A nonzero state-preparation result stops the run.
 
 ---
 
@@ -264,10 +281,11 @@ A nonzero exit means the SUT or the CSV is broken — do not proceed to the run.
 `run-scenario.ps1` handles:
 - a Windows keep-awake guard for the lifetime of the run, or verifies that
   sleep is disabled and records that fact;
-- lockout reset before and after;
-- JMeter `-n` headless invocation
-- `monitor.ps1` for CPU/RSS sampling
-- analyser output and manifest row
+- secret-safe lockout reset before and after (password/JWT never printed or put on the command line);
+- JMeter `-n` headless invocation;
+- `monitor-resource.ps1` for backend CPU/RSS/private-memory sampling;
+- raw JTL, JMeter log, HTML dashboard, analyzer output and manifest row;
+- `run_id`-scoped tearDown plus an independent baseline/final cleanup check.
 
 Map one distinct listener to each graded plan and verify there are no repeats,
 for example Load = Summary Report, Stress = Aggregate Report, and Spike = View
@@ -295,7 +313,7 @@ Get-Content reports/run-manifest.md -Tail 1
 # Raw JTL exists and is non-empty. Keep the original .jtl required by HW05.
 $jtl = Get-Item perf/results/jtl/<stem>.jtl
 if ($jtl.Length -eq 0) { throw 'Empty JTL' }
-python perf/scripts/analyze_jtl.py $jtl.FullName
+python perf/scripts/analyze-jtl.py $jtl.FullName
 
 # Resource CSV has more than its header
 if ((Get-Content perf/results/resource/<stem>.csv).Count -lt 2) {
@@ -315,13 +333,25 @@ Re-derive every metric from the raw `.jtl`. Never quote a number from a graph
 that cannot be reproduced from the log:
 
 ```powershell
-python perf/scripts/analyze_jtl.py perf/results/jtl/<stem>.jtl
+python perf/scripts/analyze-jtl.py perf/results/jtl/<stem>.jtl
 ```
 
 The analyser prints per-label p50/p95/p99, error %, and throughput using
-JMeter's own throughput formula (`max(ts + elapsed) - min(ts)`). If a
-reported figure does not match the HTML dashboard within rounding, investigate
-before including it in the report.
+JMeter's own throughput formula (`max(ts + elapsed) - min(ts)`). The verified
+analyzer uses exact nearest-rank percentiles; JMeter's HTML dashboard may differ
+by a few milliseconds because of its percentile bucketing. Document the method
+and use one source consistently instead of silently mixing values.
+
+Separate ramp/warm-up from steady-state windows. Report request throughput and
+complete-workflow throughput separately when one workflow iteration contains
+multiple samplers. Unequal per-label counts of at most one partial iteration per
+VU at a scheduler boundary are not failures when raw samples have zero errors
+and independent cleanup passes.
+
+For resource CSVs, verify sampling gaps, align the active window to JTL timestamps,
+and report CPU average/p95/max plus RSS/private-memory behavior. An upward RSS
+slope in one 10–15 minute run is only a follow-up signal. Require longer repeated
+runs and heap/GC telemetry before claiming a memory leak.
 
 ---
 
@@ -335,4 +365,9 @@ before including it in the report.
 | Lockout masquerading as saturation | Spike: HTTP 403 on login samplers climbing with load | Run the PowerShell lockout reset before and after every run; check `locked_before` count |
 | Machine sleep mid-run | Truncated `.jtl`, run timeline has a gap | Use a Windows keep-awake guard during graded runs |
 | Date mismatch in filename | Filename date differs from the actual execution date | Compute `Get-Date -Format yyyyMMdd` when the run starts and record the same value in the manifest |
-| Aggregate/summary statistic gating | AI analysis quotes p95 from the ALL-labels summary row and attributes it to one sampler | Always check per-label rows from `analyze_jtl.py`, not the `ALL` aggregate |
+| Aggregate/summary statistic gating | AI analysis quotes p95 from the ALL-labels summary row and attributes it to one sampler | Always check per-label rows from `analyze-jtl.py`, not the `ALL` aggregate |
+| Credential passed with `-J...` | Password appears in JMeter log/process arguments | Prompt as `SecureString`, expose only through the child-process environment, and clear it in `finally` |
+| Scheduler stops mid-journey | Last sampler has up to VU fewer samples than Login | Check success flags and `run_id` cleanup; do not label boundary partials as failed workflows |
+| TearDown assumes every thread reached Delete | Coupons remain after duration boundary | Add one ignored tearDown sampler that deletes only the current `run_id` prefix, then independently verify baseline/final state |
+| Dashboard/raw percentile mismatch | HTML p95 differs slightly from exact raw-JTL p95 | State the percentile method and use raw nearest-rank consistently |
+| Short-run RSS slope called a leak | One warm-up/GC cycle is interpreted as retained memory | Repeat 30–60 minutes with heap/GC telemetry and compare post-GC baselines |

@@ -692,3 +692,57 @@ Báo cáo đầy đủ gồm threshold đề xuất, misinterpretation hunt có 
 ```
 
 ---
+
+## [21] OpenAI Codex — 5:12 AM 23/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+đã review và commit. done. tiếp theo, thực hiện M5 nhé, link video mình sẽ gửi bạn sau
+```
+
+**Output:**
+
+```text
+Đã hoàn tất phần code/docs của M5; chỉ còn video và link YouTube do bạn bổ sung sau.
+
+- [Continuous Performance Testing proposal](/D:/testing/CSC13003/Software-testing/HW05/continuous-testing/proposal.md): có trigger theo event/path, flow chart, p95 regression gate, confirmation policy, baseline promotion, retention và phân tích cost/false alarm.
+- [policy.json](/D:/testing/CSC13003/Software-testing/HW05/continuous-testing/policy.json), `decide-suite.ps1` và `evaluate-regression.ps1`: hiện thực hóa việc chọn suite và đánh giá regression, không tự tạo issue hay tự nâng baseline.
+- [Coupon Load baseline](/D:/testing/CSC13003/Software-testing/HW05/continuous-testing/baselines/coupon-load-20261123.json): lấy từ graded Load hợp lệ; synthetic regression chỉ nằm trong `test-fixtures` và được ghi rõ không phải execution evidence.
+- [perf-test-workflow skill](/D:/testing/CSC13003/Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md): đã đồng bộ với workflow M1–M4, data sizing, secret-safe runner, raw evidence, cleanup và percentile/resource review.
+- [M5 demo guide](/D:/testing/CSC13003/Software-testing/HW05/reports/m5-agent-skill-demo-guide.md): storyboard tiếng Việt cho demo end-to-end nhóm Coupon Management và checklist quay video.
+
+Review kỹ thuật đã PASS: JSON hợp lệ, hai PowerShell helper parse được; các nhánh docs/backend/high-risk/weekly/main-push chọn đúng suite; baseline tự so sánh cho `PASS`; fixture suy giảm cho `CONFIRMATION_REQUIRED` với exit code 2. `PLAN.md`, `README.md` và submission checklist đã được cập nhật.
+
+Mình giữ các mục demo/video/link ở trạng thái chưa hoàn tất. Không commit/push. Khi bạn gửi URL, mình sẽ gắn link vào README và demo guide, rồi kiểm tra lại submission evidence.
+```
+
+---
+
+## [22] OpenAI Codex — 6:05 AM 23/11/2026
+
+**Prompt:**
+
+```text
+AI đã xong phần code/docs của M5; tiến hành human review. Gắn link YouTube:
+https://youtu.be/rPJFZyzCg3k là HW05 demo và
+https://www.youtube.com/watch?v=4-v2rsz3xUM là demo skill.
+```
+
+**Output:**
+
+```text
+Human review chốt M5 VALID after corrections. Review sửa JMeter option trong skill từ -p
+thành -q và bổ sung path frontend-web/ vào policy. Sau sửa, JSON/PowerShell parse thành công;
+các nhánh suite selection đúng; baseline self-comparison PASS; synthetic regression trả
+CONFIRMATION_REQUIRED với exit code 2. Hai video mở được và đã gắn riêng vào README, proposal,
+PLAN và demo guide. Không commit/push.
+```
+
+---

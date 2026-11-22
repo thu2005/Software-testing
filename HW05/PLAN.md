@@ -188,6 +188,12 @@ và optimization review.
 
 ### M5 — Continuous testing proposal, Agent Skill và demo
 
+**Trạng thái:** Hoàn tất ngày 23/11/2026. Proposal, flow chart, executable decision/regression
+policy và `perf-test-workflow` đã được human review. Review sửa tham số JMeter `-p` thành `-q`
+và bổ sung path thật `frontend-web/` vào policy. Hai video unlisted đã được cung cấp và mở được:
+[performance-testing demo](https://youtu.be/rPJFZyzCg3k) và
+[Agent Skill demo](https://www.youtube.com/watch?v=4-v2rsz3xUM).
+
 **Mục tiêu:** hoàn thành Task 3 và phần tái sử dụng workflow.
 
 - Đề xuất pipeline theo dõi commit, dùng change/path/risk rules để quyết định chạy smoke,
