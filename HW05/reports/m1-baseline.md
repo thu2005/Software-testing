@@ -141,7 +141,10 @@ at runtime; the JWT is extracted from the login response.
 - [x] JMeter 5.6.3 starts successfully with the installed JDK 17.
 - [x] Negative admin-role authorization check executed; `BUG-FR12-001` recorded and test
       coupon cleanup verified.
+- [x] JMeter evidence plan reran the authorization oracle; native PNG and raw JTL retained,
+      issue #65 updated, and cleanup DELETE returned HTTP 200.
 
 M1 is complete. M2 calibration may begin; `BUG-FR12-001` remains an open functional defect
 tracked in [CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65).
-Its native screenshot still needs to be attached separately from the performance runs.
+Its native screenshot is retained locally and still needs to be dragged into the issue because
+the connected GitHub API does not expose binary issue-attachment upload.

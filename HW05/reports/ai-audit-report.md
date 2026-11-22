@@ -574,22 +574,69 @@ Attach a native JMeter or Postman request/response screenshot to issue #65 befor
 
 ---
 
+## Entry #10
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex + Apache JMeter 5.6.3 + GitHub connector |
+| **Timestamp**     | 10:29 PM 22/11/2026 |
+| **Artifact type** | BUG-FR12-001 — JMeter plan, raw JTL, native screenshot và issue evidence comment |
+
+**Full prompt:**
+
+```text
+thực hiện luôn cho mình nhé
+```
+
+### (2) AI Output
+
+```text
+Đã tạo evidence JMeter thật: request non-admin trả HTTP 200 thay vì 401/403, JMeter assertion
+fail, và cleanup DELETE trả HTTP 200. Native PNG, raw JTL, evidence plan và capture script đã
+được lưu trong HW05; kết quả chạy cũng đã được comment vào issue #65. Backend đã dừng và test
+coupon đã được xóa. GitHub connector không hỗ trợ upload binary attachment, nên thao tác duy
+nhất còn lại là kéo PNG đã tạo vào issue. Các artifact đã được commit với prefix [HW05], không
+push.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Raw JTL xác nhận bốn sampler đã chạy: user login HTTP 200, non-admin create HTTP 200 với
+assertion FR-12 thất bại, admin login HTTP 200 và cleanup HTTP 200. Ảnh PNG được kiểm tra trực
+quan, hiển thị cùng các giá trị này và không chứa JWT hoặc password. Tuy nhiên connector chỉ
+thêm được comment văn bản, không có thao tác upload binary attachment vào issue.
+
+### (5) Student Fix
+
+Giữ nguyên evidence thật và comment đã tạo. Sinh viên cần kéo file
+`perf/results/screenshots/BUG-FR12-001-jmeter.png` vào issue #65 để hoàn tất attachment; không
+tạo ảnh thay thế bằng AI.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 9 | 100% |
-| VALID | 1 | 11.1% |
-| INVALID | 2 | 22.2% |
-| INCOMPLETE | 6 | 66.7% |
+| Tổng entry đã audit | 10 | 100% |
+| VALID | 1 | 10% |
+| INVALID | 2 | 20% |
+| INCOMPLETE | 7 | 70% |
 
 ## 5. Kết luận
 
 Kế hoạch, scope và M1 đã có positive smoke evidence cùng data/JMeter validation và lịch sử
 commit tách biệt. Quá trình review đã bắt được lỗi script do AI tạo và một defect FR-12 thật
 của SUT. M1 kỹ thuật đã đóng và bug được theo dõi bằng
-[CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65). Native
-request/response screenshot vẫn cần bổ sung trước submission.
+[CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65). Native JMeter
+PNG và raw JTL đã có; PNG còn cần được kéo thủ công vào issue do connector không hỗ trợ binary
+attachment.
 
 ## 6. Mandatory Disclosure
 

@@ -362,3 +362,34 @@ bug đó có phải của repo Eshop không, vì chỉ có issue trên repo CSC1
 ```
 
 ---
+
+## [10] OpenAI Codex — 10:29 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+thực hiện luôn cho mình nhé
+```
+
+**Output:**
+
+```text
+Đã tạo evidence JMeter thật: request non-admin trả HTTP 200 thay vì 401/403, JMeter assertion
+fail, và cleanup DELETE trả HTTP 200. Native PNG, raw JTL, evidence plan và capture script đã
+được lưu trong HW05; kết quả chạy cũng đã được comment vào issue #65. Backend đã dừng và test
+coupon đã được xóa. GitHub connector không hỗ trợ upload binary attachment, nên thao tác duy
+nhất còn lại là kéo PNG đã tạo vào issue. Các artifact đã được commit với prefix [HW05], không
+push.
+```
+
+---

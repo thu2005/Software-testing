@@ -66,7 +66,7 @@
 - [ ] Endurance/soak chạy thực tế khoảng 10–15 phút ở sustained load.
 - [ ] Báo cáo concrete threshold: maximum stable RPS, p95, error rate, CPU và memory ceiling.
 - [ ] Endurance threshold được chứng minh bằng raw JTL/resource evidence, không suy đoán.
-- [ ] Bug/performance issue thật có Markdown report, screenshot, raw JTL row/metric và
+- [x] Bug/performance issue thật có Markdown report, screenshot, raw JTL row/metric và
       matching GitHub Issue với labels phù hợp.
 - [ ] Không tạo bug cho CSV exhaustion, extractor lỗi, lockout do plan, SUT tắt hoặc harness
       saturation.

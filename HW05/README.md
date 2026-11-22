@@ -43,6 +43,8 @@ Management, or Admin Orders/User Management workflows.
 - Access-control finding: a non-admin user can create coupons through an admin endpoint;
   evidence is retained as `BUG-FR12-001`, the test coupon was cleaned up, and the defect is
   tracked in [CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65).
+- Native JMeter evidence is stored in [`perf/results/screenshots`](perf/results/screenshots/)
+  with its raw JTL and reproducible one-iteration evidence plan.
 
 ## Working documents
 
