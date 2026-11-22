@@ -146,5 +146,6 @@ at runtime; the JWT is extracted from the login response.
 
 M1 is complete. M2 calibration may begin; `BUG-FR12-001` remains an open functional defect
 tracked in [CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65).
-Its native screenshot is retained locally and still needs to be dragged into the issue because
-the connected GitHub API does not expose binary issue-attachment upload.
+Its native screenshot is retained locally and attached to
+[issue comment `7081654450`](https://github.com/thu2005/CSC13003_eshop/issues/65#issuecomment-7081654450)
+using GitHub CLI `--attach`.

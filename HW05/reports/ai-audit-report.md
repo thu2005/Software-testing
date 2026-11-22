@@ -707,14 +707,56 @@ CLI hiện tại. Cài/repair `gh`, đăng nhập bằng web và dùng `--attach
 
 ---
 
+## Entry #13
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex + GitHub CLI 2.103.3 |
+| **Timestamp**     | 10:54 PM 22/11/2026 |
+| **Artifact type** | Upload native JMeter PNG vào issue #65 |
+
+**Full prompt:**
+
+```text
+done
+```
+
+### (2) AI Output
+
+```text
+Đã upload thành công native PNG vào issue #65. GitHub xác minh comment thuộc tài khoản
+`thu2005` và body chứa URL `github.com/user-attachments/assets/...`, nên ảnh đã được lưu và
+render inline. Không có `git push`; chỉ tạo issue comment/attachment. Bug report, M1 baseline
+và AI audit đã được cập nhật và commit với prefix [HW05], không push code.
+```
+
+### (3) Verdict
+
+**`VALID`**
+
+### (4) Reasoning
+
+GitHub CLI 2.103.3 xác nhận active account `thu2005` và SSH protocol. Lệnh `gh issue comment
+--attach` trả URL comment `7081654450`; lần đọc lại bằng `gh issue view --json comments` xác
+minh đúng author, đúng issue và Markdown image trỏ tới asset `github.com/user-attachments`.
+Không có Git ref nào được cập nhật.
+
+### (5) Student Fix
+
+Không cần chỉnh sửa. Giữ cả native PNG local, raw JTL và URL comment để đối chiếu khi chấm.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 12 | 100% |
-| VALID | 2 | 16.7% |
-| INVALID | 2 | 16.7% |
-| INCOMPLETE | 8 | 66.7% |
+| Tổng entry đã audit | 13 | 100% |
+| VALID | 3 | 23.1% |
+| INVALID | 2 | 15.4% |
+| INCOMPLETE | 8 | 61.5% |
 
 ## 5. Kết luận
 
@@ -722,8 +764,8 @@ Kế hoạch, scope và M1 đã có positive smoke evidence cùng data/JMeter va
 commit tách biệt. Quá trình review đã bắt được lỗi script do AI tạo và một defect FR-12 thật
 của SUT. M1 kỹ thuật đã đóng và bug được theo dõi bằng
 [CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65). Native JMeter
-PNG và raw JTL đã có; connector không hỗ trợ upload binary, nhưng GitHub CLI hiện có thể
-upload PNG bằng `gh issue comment --attach` sau khi CLI được repair và xác thực.
+PNG và raw JTL đã có; PNG đã được upload thành công bằng GitHub CLI trong
+[comment `7081654450`](https://github.com/thu2005/CSC13003_eshop/issues/65#issuecomment-7081654450).
 
 ## 6. Mandatory Disclosure
 

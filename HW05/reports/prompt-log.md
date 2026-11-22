@@ -452,3 +452,22 @@ nên cần reinstall/upgrade GitHub CLI rồi chạy `gh auth login`. Sau đó c
 ```
 
 ---
+
+## [13] OpenAI Codex — 10:54 PM 22/11/2026
+
+**Prompt:**
+
+```text
+done
+```
+
+**Output:**
+
+```text
+Đã upload thành công native PNG vào issue #65. GitHub xác minh comment thuộc tài khoản
+`thu2005` và body chứa URL `github.com/user-attachments/assets/...`, nên ảnh đã được lưu và
+render inline. Không có `git push`; chỉ tạo issue comment/attachment. Bug report, M1 baseline
+và AI audit đã được cập nhật và commit với prefix [HW05], không push code.
+```
+
+---
