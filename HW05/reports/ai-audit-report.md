@@ -620,14 +620,58 @@ tạo ảnh thay thế bằng AI.
 
 ---
 
+## Entry #11
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex + GitHub connector + GitHub web UI |
+| **Timestamp**     | 10:36 PM 22/11/2026 |
+| **Artifact type** | Retry upload native PNG vào issue #65 |
+
+**Full prompt:**
+
+```text
+mình nhớ hồi trước up ảnh được mà ta, bạn thử lại giúp mình
+```
+
+### (2) AI Output
+
+```text
+Mình đã thử lại qua cả plugin và GitHub web UI. Plugin hiện không có upload attachment tool;
+Chrome mở đúng issue #65 nhưng không có phiên đăng nhập và chuyển tới `/signup?return_to=...`
+khi đi tới vùng comment. Vì token của plugin không được chia sẻ sang trình duyệt, ảnh chưa thể
+được upload. Không có comment hoặc issue trùng được tạo. Native PNG vẫn an toàn trong HW05;
+chỉ cần đăng nhập github.com trong Chrome rồi yêu cầu retry, hoặc kéo file vào issue thủ công.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Đã kiểm tra danh sách capability của connector: chỉ có tải xuống user-content, không có upload
+attachment. Phương án web UI mở đúng issue nhưng Chrome chưa đăng nhập và chuyển sang trang
+signup khi truy cập thao tác comment. Không được chuyển token connector sang trình duyệt hoặc
+tự động nhập thông tin đăng nhập của sinh viên.
+
+### (5) Student Fix
+
+Sinh viên đăng nhập `github.com` trong Chrome đang mở, sau đó yêu cầu agent retry; hoặc kéo
+`perf/results/screenshots/BUG-FR12-001-jmeter.png` trực tiếp vào issue #65.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 10 | 100% |
-| VALID | 1 | 10% |
-| INVALID | 2 | 20% |
-| INCOMPLETE | 7 | 70% |
+| Tổng entry đã audit | 11 | 100% |
+| VALID | 1 | 9.1% |
+| INVALID | 2 | 18.2% |
+| INCOMPLETE | 8 | 72.7% |
 
 ## 5. Kết luận
 

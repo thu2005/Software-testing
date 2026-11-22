@@ -393,3 +393,33 @@ push.
 ```
 
 ---
+
+## [11] OpenAI Codex — 10:36 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+mình nhớ hồi trước up ảnh được mà ta, bạn thử lại giúp mình
+```
+
+**Output:**
+
+```text
+Mình đã thử lại qua cả plugin và GitHub web UI. Plugin hiện không có upload attachment tool;
+Chrome mở đúng issue #65 nhưng không có phiên đăng nhập và chuyển tới `/signup?return_to=...`
+khi đi tới vùng comment. Vì token của plugin không được chia sẻ sang trình duyệt, ảnh chưa thể
+được upload. Không có comment hoặc issue trùng được tạo. Native PNG vẫn an toàn trong HW05;
+chỉ cần đăng nhập github.com trong Chrome rồi yêu cầu retry, hoặc kéo file vào issue thủ công.
+```
+
+---
