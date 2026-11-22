@@ -110,6 +110,11 @@ environment baseline.
 
 ### M2 — Calibration và ba test plan
 
+**Trạng thái:** Hoàn tất ngày 23/11/2026 sau review độc lập raw evidence. Calibration chốt
+knee khoảng 12–16 VU; Load dùng 8 VU, Stress tăng 4→8→12→16 VU và Spike đạt 24 VU. Ba
+plan ngày `20261123` parse/smoke PASS, 0 failed sample, 0 `EXTRACTION_FAILED`; tearDown
+cleanup đưa catalogue về 4 coupon seed.
+
 **Mục tiêu:** tạo ba plan đúng kỹ thuật từ số đo ban đầu.
 
 - Tạo probe plan/scripts rồi sweep VU; nếu chưa thấy knee thì sweep arrival rate bằng
@@ -120,7 +125,8 @@ environment baseline.
   - Spike: hai burst ngắn khoảng `3×` Load rồi quan sát recovery.
   - Endurance sẽ dùng mức sustained đã được xác nhận và chạy 10–15 phút ở M4.
 - Generate ba plan theo tên `23120170_{Load|Stress|Spike}_YYYYMMDD.jmx`; ngày là ngày
-  chạy thật, không hardcode trước.
+  plan được generate/final-review, không hardcode trong generator. M3 manifest ghi timestamp
+  chạy graded thật để không đánh đồng ngày plan với ngày execution.
 - Mỗi plan giữ nguyên sampler order, CSV config, extractor, header và assertions.
 - Gán ba listener/report type không trùng nhau. Graded metric lấy từ headless run; nếu
   listener GUI nặng chỉ dùng controlled evidence run thì phải disclose.

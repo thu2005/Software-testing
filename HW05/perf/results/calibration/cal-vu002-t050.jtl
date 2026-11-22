@@ -1,0 +1,855 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795365125933,12,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,11,0,3
+1795365125113,52,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,52,0,36
+1795365126458,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365126457,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365126624,24,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,23,0,0
+1795365126625,25,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,25,0,0
+1795365126694,10,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365126695,11,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365126908,25,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/226,25,0,0
+1795365126906,23,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/225,23,0,0
+1795365127001,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365127040,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365127048,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365127054,12,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,12,0,0
+1795365127058,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365127062,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365127086,26,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,26,0,0
+1795365127089,25,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,25,0,0
+1795365127098,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365127098,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365127115,14,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/228,14,0,0
+1795365127119,18,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/227,18,0,0
+1795365127187,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365127195,5,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365127204,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365127213,9,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365127222,16,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,16,0,0
+1795365127225,9,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,9,0,0
+1795365127235,11,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365127236,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365127249,12,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/229,12,0,0
+1795365127255,17,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,17,0,0
+1795365127265,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365127278,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/230,10,0,0
+1795365127358,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365127368,8,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365127376,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365127391,13,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,13,0,0
+1795365127397,4,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365127409,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/231,10,0,0
+1795365127426,4,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365127434,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365127443,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365127455,10,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365127462,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365127472,8,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/232,8,0,0
+1795365127559,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365127569,8,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365127576,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365127580,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365127599,20,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,20,0,0
+1795365127605,23,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,23,0,0
+1795365127617,15,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,15,0,0
+1795365127620,13,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365127638,18,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/233,18,0,0
+1795365127645,21,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,20,0,0
+1795365127658,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365127675,13,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/234,13,0,0
+1795365127714,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365127725,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365127736,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365127755,15,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,15,0,0
+1795365127766,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365127789,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/235,11,0,0
+1795365127814,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365127823,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365127833,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365127845,9,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365127853,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365127867,12,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/236,12,0,0
+1795365127908,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365127915,5,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365127925,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365127938,11,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365127945,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365127956,9,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/237,9,0,0
+1795365127998,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365128007,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365128015,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365128029,11,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365128038,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365128048,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365128054,14,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/238,14,0,0
+1795365128062,12,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,12,0,0
+1795365128069,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365128079,9,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365128089,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365128100,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/239,10,0,0
+1795365128168,9,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365128180,9,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,9,0,0
+1795365128191,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365128215,20,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,20,0,0
+1795365128225,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365128238,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/240,10,0,0
+1795365128249,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365128256,5,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365128261,3,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,3,0,0
+1795365128272,9,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365128280,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365128291,9,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/241,9,0,0
+1795365128310,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365128318,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365128326,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365128337,9,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,8,0,0
+1795365128343,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365128355,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/242,10,0,0
+1795365128371,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365128382,8,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365128389,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365128403,12,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365128411,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365128426,13,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/243,13,0,0
+1795365128494,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365128502,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365128504,8,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365128511,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365128522,16,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,16,0,0
+1795365128523,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365128539,15,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,15,0,0
+1795365128542,17,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,17,0,0
+1795365128547,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365128548,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365128564,15,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/245,15,0,0
+1795365128568,19,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/244,19,0,0
+1795365128698,9,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365128709,8,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365128721,16,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,16,0,0
+1795365128723,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365128748,22,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,22,0,0
+1795365128754,29,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,29,0,0
+1795365128765,14,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,14,0,0
+1795365128767,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365128784,17,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/246,17,0,0
+1795365128790,20,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,20,0,0
+1795365128800,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365128816,12,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/247,12,0,0
+1795365128946,13,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365128947,13,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365128960,10,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,10,0,0
+1795365128965,13,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,13,0,0
+1795365128977,14,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365128978,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365129005,25,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,25,0,0
+1795365129009,28,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,28,0,0
+1795365129020,13,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365129021,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365129037,15,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/248,15,0,0
+1795365129041,18,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/249,18,0,0
+1795365129145,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365129157,10,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,9,0,0
+1795365129167,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365129192,22,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,22,0,0
+1795365129193,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365129202,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365129206,10,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,10,0,0
+1795365129216,11,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/250,10,0,0
+1795365129218,9,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365129231,11,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365129239,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365129253,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/251,11,0,0
+1795365129356,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365129365,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365129377,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365129392,11,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365129405,21,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,21,0,0
+1795365129409,13,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,13,0,0
+1795365129420,12,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365129421,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365129440,17,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/252,17,0,0
+1795365129445,21,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,21,0,0
+1795365129455,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365129471,13,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/253,13,0,0
+1795365129519,9,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365129529,8,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365129539,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365129553,12,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365129565,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365129577,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/254,10,0,0
+1795365129594,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365129604,8,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365129614,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365129631,13,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,13,0,0
+1795365129646,16,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,16,0,0
+1795365129647,11,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365129665,15,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/255,14,0,0
+1795365129671,21,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,21,0,0
+1795365129679,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365129697,14,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,14,0,0
+1795365129708,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365129722,11,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/256,11,0,0
+1795365129794,13,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365129809,12,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365129816,19,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,19,0,0
+1795365129833,20,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,20,0,0
+1795365129835,15,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,15,0,0
+1795365129851,14,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,14,0,0
+1795365129856,17,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,17,0,0
+1795365129870,16,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,16,0,0
+1795365129871,12,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365129886,13,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365129891,18,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/257,17,0,0
+1795365129902,13,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/258,13,0,0
+1795365130003,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365130013,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365130024,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365130052,24,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,24,0,0
+1795365130054,11,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365130065,10,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365130071,14,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,14,0,0
+1795365130085,15,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/259,15,0,0
+1795365130087,13,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365130106,16,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,16,0,0
+1795365130118,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365130132,12,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/260,12,0,0
+1795365130213,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365130225,8,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365130235,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365130265,26,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,26,0,0
+1795365130268,24,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,24,0,0
+1795365130279,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365130286,14,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,14,0,0
+1795365130297,14,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/261,14,0,0
+1795365130299,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365130315,14,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,14,0,0
+1795365130326,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365130342,14,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/262,13,0,0
+1795365130455,12,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365130455,12,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365130470,12,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,11,0,0
+1795365130476,16,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,16,0,0
+1795365130487,14,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,14,0,0
+1795365130490,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365130517,27,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,27,0,0
+1795365130527,34,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,34,0,0
+1795365130528,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365130544,14,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,14,0,0
+1795365130553,23,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/263,22,0,0
+1795365130562,15,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/264,15,0,0
+1795365130670,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365130679,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365130688,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365130718,27,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,27,0,0
+1795365130719,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365130728,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365130734,13,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,13,0,0
+1795365130746,15,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/265,15,0,0
+1795365130747,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365130760,10,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365130768,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365130780,9,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/266,9,0,0
+1795365130864,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365130872,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365130879,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365130898,16,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,16,0,0
+1795365130907,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365130921,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/267,10,0,0
+1795365130929,4,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365130937,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365130945,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365130958,11,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365130967,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365130977,8,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/268,8,0,0
+1795365131061,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365131069,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365131077,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365131097,17,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,17,0,0
+1795365131105,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365131117,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/269,10,0,0
+1795365131135,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365131142,5,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365131150,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365131162,10,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365131169,4,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365131180,9,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/270,9,0,0
+1795365131186,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365131195,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365131202,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365131212,9,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365131220,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365131234,12,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/271,12,0,0
+1795365131286,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365131294,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365131303,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365131315,10,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365131323,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365131335,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/272,10,0,0
+1795365131360,3,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,3,0,0
+1795365131365,4,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,3,0,0
+1795365131372,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365131387,13,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,13,0,0
+1795365131395,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365131404,8,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/273,7,0,0
+1795365131504,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365131515,8,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365131526,9,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365131526,10,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365131541,13,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,13,0,0
+1795365131550,22,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,22,0,0
+1795365131552,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365131563,10,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365131571,16,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,16,0,0
+1795365131576,11,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/274,11,0,0
+1795365131581,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365131594,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/275,11,0,0
+1795365131663,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365131673,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365131682,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365131696,12,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365131706,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365131721,13,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/276,13,0,0
+1795365131722,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365131730,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365131740,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365131755,13,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,13,0,0
+1795365131765,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365131777,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/277,10,0,0
+1795365131888,10,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365131889,11,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365131898,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365131903,12,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,11,0,0
+1795365131911,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365131912,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365131936,22,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,22,0,0
+1795365131944,30,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,30,0,0
+1795365131945,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365131956,10,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365131959,12,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/278,12,0,0
+1795365131969,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/279,11,0,0
+1795365132089,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365132098,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365132107,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365132115,10,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365132120,11,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365132123,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365132130,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365132130,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365132145,13,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,13,0,0
+1795365132149,17,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/280,17,0,0
+1795365132153,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365132167,12,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/281,12,0,0
+1795365132300,10,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365132302,12,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365132310,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365132315,11,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,11,0,0
+1795365132325,13,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365132326,9,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365132350,22,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,22,0,0
+1795365132353,25,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,25,0,0
+1795365132361,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365132362,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365132381,17,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/282,17,0,0
+1795365132387,23,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/283,23,0,0
+1795365132539,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365132547,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365132560,13,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365132561,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365132575,12,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365132579,16,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,16,0,0
+1795365132588,11,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365132589,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365132602,12,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/284,12,0,0
+1795365132606,15,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,14,0,0
+1795365132612,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365132623,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/285,10,0,0
+1795365132737,9,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365132752,13,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,13,0,0
+1795365132753,10,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365132765,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365132769,14,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,14,0,0
+1795365132787,19,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,19,0,0
+1795365132788,17,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,17,0,0
+1795365132800,10,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365132806,16,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,16,0,0
+1795365132813,12,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/286,12,0,0
+1795365132814,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365132824,8,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/287,8,0,0
+1795365132934,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365132942,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365132951,12,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365132952,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365132958,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365132975,21,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,21,0,0
+1795365132976,16,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,16,0,0
+1795365132988,11,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365132989,12,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365133000,10,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365133002,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/288,11,0,0
+1795365133012,11,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/289,11,0,0
+1795365133107,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365133116,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365133125,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365133142,15,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,15,0,0
+1795365133150,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365133160,9,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/290,9,0,0
+1795365133161,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365133167,5,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365133176,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365133187,9,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365133194,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365133206,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/291,10,0,0
+1795365133316,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365133323,5,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365133330,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365133359,26,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,26,0,0
+1795365133361,26,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,26,0,0
+1795365133392,31,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,31,0,0
+1795365133408,45,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,45,0,0
+1795365133429,35,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/292,35,0,0
+1795365133440,30,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,30,0,0
+1795365133463,21,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,21,0,0
+1795365133471,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365133488,15,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/293,14,0,0
+1795365133563,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365133571,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365133578,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365133627,46,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,45,0,0
+1795365133637,28,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,28,0,0
+1795365133684,56,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,56,0,0
+1795365133687,49,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,49,0,0
+1795365133697,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/294,11,0,0
+1795365133699,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365133711,10,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365133720,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365133737,15,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/295,15,0,0
+1795365133802,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365133808,5,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365133814,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365133825,9,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365133832,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365133840,7,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/296,7,0,0
+1795365133866,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365133875,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365133886,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365133903,15,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,15,0,0
+1795365133909,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365133921,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/297,10,0,0
+1795365133939,4,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365133947,5,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365133956,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365133967,9,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365133975,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365133986,9,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/298,9,0,0
+1795365134013,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365134023,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365134030,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365134044,11,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365134053,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365134068,12,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/299,12,0,0
+1795365134139,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365134145,5,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365134153,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365134168,14,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,14,0,0
+1795365134175,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365134185,8,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/300,8,0,0
+1795365134222,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365134228,4,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,4,0,0
+1795365134235,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365134247,11,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365134253,4,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365134265,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/301,10,0,0
+1795365134341,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365134350,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365134355,3,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,3,0,0
+1795365134367,10,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365134374,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365134384,9,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/302,9,0,0
+1795365134403,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365134409,5,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365134417,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365134427,9,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365134433,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365134445,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/303,10,0,0
+1795365134485,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365134495,8,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365134503,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365134517,12,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365134526,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365134540,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/304,11,0,0
+1795365134554,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365134562,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365134570,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365134586,14,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,14,0,0
+1795365134595,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365134606,9,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/305,9,0,0
+1795365134654,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365134664,8,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365134673,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365134685,12,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365134692,17,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,17,0,0
+1795365134696,9,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,9,0,0
+1795365134705,11,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365134706,9,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365134726,19,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/306,19,0,0
+1795365134731,24,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,24,0,0
+1795365134738,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365134753,13,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/307,13,0,0
+1795365134875,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365134883,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365134889,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365134890,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365134902,10,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365134905,14,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,14,0,0
+1795365134910,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365134911,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365134924,12,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/308,12,0,0
+1795365134927,14,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,14,0,0
+1795365134932,4,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365134941,8,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/309,8,0,0
+1795365134985,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365134992,5,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365135000,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135016,13,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,13,0,0
+1795365135025,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135042,14,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/310,14,0,0
+1795365135083,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135092,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365135102,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365135113,9,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,8,0,0
+1795365135121,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135134,11,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365135137,14,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/311,14,0,0
+1795365135144,8,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365135156,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365135170,12,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365135178,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135191,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/312,11,0,0
+1795365135241,4,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365135249,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365135258,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365135271,11,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365135280,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365135291,9,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/313,9,0,0
+1795365135342,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135350,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365135356,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365135368,11,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365135374,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365135387,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/314,11,0,0
+1795365135428,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365135438,8,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365135447,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365135461,11,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365135469,9,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365135470,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365135481,10,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,10,0,0
+1795365135483,12,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/315,12,0,0
+1795365135489,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135502,11,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365135507,3,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,3,0,0
+1795365135518,9,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/316,9,0,0
+1795365135622,11,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365135624,13,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365135631,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365135636,11,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,11,0,0
+1795365135644,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365135644,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135664,19,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,19,0,0
+1795365135667,22,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,22,0,0
+1795365135676,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365135678,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365135691,13,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/317,13,0,0
+1795365135693,14,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/318,14,0,0
+1795365135757,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135765,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365135775,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135789,12,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365135797,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135812,13,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/319,13,0,0
+1795365135853,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365135861,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365135869,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365135880,9,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365135886,4,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365135899,11,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/320,11,0,0
+1795365135969,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365135977,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365135986,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365135986,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365136000,12,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365136004,16,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,16,0,0
+1795365136012,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365136011,10,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365136027,14,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,14,0,0
+1795365136029,16,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/321,16,0,0
+1795365136035,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365136045,9,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/322,9,0,0
+1795365136127,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365136127,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365136135,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365136137,8,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365136148,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365136149,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365136170,21,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,21,0,0
+1795365136172,21,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,21,0,0
+1795365136182,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365136182,10,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1366,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365136197,13,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/323,13,0,0
+1795365136201,17,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/324,17,0,0
+1795365136262,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365136273,8,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365136287,12,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365136289,9,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365136306,16,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,16,0,0
+1795365136309,18,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,18,0,0
+1795365136316,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365136317,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365136337,19,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/325,19,0,0
+1795365136341,22,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,22,0,0
+1795365136349,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365136362,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/326,11,0,0
+1795365136475,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365136484,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365136491,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365136513,20,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,20,0,0
+1795365136526,11,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365136527,11,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365136542,13,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/327,13,0,0
+1795365136545,16,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,16,0,0
+1795365136552,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365136563,10,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365136570,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365136582,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/328,10,0,0
+1795365136654,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365136662,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365136671,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365136683,11,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365136691,17,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,16,0,0
+1795365136695,10,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,10,0,0
+1795365136704,12,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365136705,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365136718,12,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/329,12,0,0
+1795365136723,16,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,16,0,0
+1795365136730,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365136743,11,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/330,11,0,0
+1795365136860,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365136871,9,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,9,0,0
+1795365136881,10,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365136882,9,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365136896,13,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,13,0,0
+1795365136909,25,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,25,0,0
+1795365136911,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365136922,10,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365136934,21,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,21,0,0
+1795365136942,18,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/331,18,0,0
+1795365136943,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365136956,11,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/332,11,0,0
+1795365137009,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365137018,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365137028,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365137041,12,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365137048,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365137059,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/333,10,0,0
+1795365137069,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365137077,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365137083,4,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365137098,13,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,13,0,0
+1795365137104,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365137116,11,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/334,11,0,0
+1795365137177,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365137185,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365137192,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365137208,14,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,14,0,0
+1795365137208,11,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365137219,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365137223,13,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,13,0,0
+1795365137234,13,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/335,13,0,0
+1795365137235,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365137248,11,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365137256,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365137269,12,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/336,12,0,0
+1795365137305,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365137312,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365137319,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365137331,10,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365137342,9,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365137343,10,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365137357,13,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/337,13,0,0
+1795365137362,18,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,18,0,0
+1795365137375,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365137387,11,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365137394,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365137405,9,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/338,9,0,0
+1795365137487,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365137494,5,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365137502,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365137526,22,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,22,0,0
+1795365137527,21,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,21,0,0
+1795365137535,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365137540,11,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,11,0,0
+1795365137550,14,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/339,14,0,0
+1795365137552,11,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365137564,10,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365137572,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365137586,12,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/340,12,0,0
+1795365137687,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365137694,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365137700,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365137717,15,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,15,0,0
+1795365137730,11,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,11,0,0
+1795365137730,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365137741,9,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/341,9,0,0
+1795365137744,12,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,12,0,0
+1795365137751,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365137766,13,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,13,0,0
+1795365137774,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365137786,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/342,10,0,0
+1795365137854,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365137861,5,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365137871,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365137884,11,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365137891,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365137904,11,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/343,11,0,0
+1795365137949,8,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365137960,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365137968,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365137979,10,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365137987,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365137999,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/344,10,0,0
+1795365138043,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138051,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365138056,4,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365138068,10,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365138075,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138084,8,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/345,8,0,0
+1795365138085,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138091,5,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365138098,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138108,9,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,8,0,0
+1795365138114,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138125,9,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/346,9,0,0
+1795365138171,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138179,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365138186,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138197,10,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365138205,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138216,9,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/347,9,0,0
+1795365138287,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138295,6,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365138302,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138314,10,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365138322,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138337,13,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/348,13,0,0
+1795365138337,13,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,13,0,0
+1795365138345,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365138351,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138363,10,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365138370,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138381,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/349,10,0,0
+1795365138402,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365138410,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365138417,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138429,11,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365138437,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138448,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/350,10,0,0
+1795365138452,4,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,4,0,0
+1795365138459,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365138467,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138478,9,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365138485,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138497,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/351,10,0,0
+1795365138566,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138574,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365138582,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138595,12,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365138597,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138604,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365138607,9,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,9,0,0
+1795365138618,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365138617,11,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/352,11,0,0
+1795365138630,11,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365138639,8,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365138653,12,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/353,12,0,0
+1795365138685,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138693,6,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,6,0,0
+1795365138700,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138711,9,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365138718,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138729,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/354,10,0,0
+1795365138803,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365138812,8,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365138820,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365138830,8,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,8,0,0
+1795365138837,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138851,12,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/355,12,0,0
+1795365138870,5,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138878,7,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365138885,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365138895,8,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,8,0,0
+1795365138903,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138913,9,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/356,9,0,0
+1795365138957,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365138966,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365138973,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365138984,10,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365138991,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365139002,9,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/357,9,0,0
+1795365139051,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365139064,11,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,11,0,0
+1795365139078,12,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365139094,15,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,15,0,0
+1795365139103,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365139122,18,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/358,18,0,0
+1795365139135,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365139143,7,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,7,0,0
+1795365139149,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365139164,13,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,13,0,0
+1795365139174,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365139209,34,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/359,34,0,0
+1795365139239,25,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,25,0,0
+1795365139261,20,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,20,0,0
+1795365139270,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365139285,12,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365139354,67,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,67,0,0
+1795365139355,62,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,62,0,0
+1795365139399,44,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/360,44,0,0
+1795365139410,53,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,53,0,0
+1795365139422,10,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,10,0,0
+1795365139435,12,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,12,0,0
+1795365139442,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365139455,9,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/361,9,0,0
+1795365139490,12,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,12,0,0
+1795365139504,13,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,13,0,0
+1795365139512,7,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365139525,11,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,11,0,0
+1795365139531,5,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365139541,9,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/362,9,0,0
+1795365139585,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365139595,8,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,8,0,0
+1795365139603,6,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365139618,14,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,14,0,0
+1795365139628,9,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365139629,9,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,9,0,0
+1795365139641,11,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/363,11,0,0
+1795365139646,16,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,16,0,0
+1795365139653,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365139665,10,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,10,0,0
+1795365139673,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365139685,10,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/364,10,0,0
+1795365139747,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365139753,4,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,2,2,http://localhost:3000/api/login,4,0,0
+1795365139763,8,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,8,0,0
+1795365139774,9,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,488,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365139782,7,04 Verify Coupon Created,200,OK,Calibration Probe 1-1,text,true,,1199,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365139793,10,05 Delete Coupon,200,OK,Calibration Probe 1-1,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/365,10,0,0
+1795365139795,7,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,7,0,0
+1795365139801,5,01 Login,200,OK,Calibration Probe 1-2,text,true,,640,229,2,2,http://localhost:3000/api/login,5,0,0
+1795365139808,5,02 Coupons List - Baseline,200,OK,Calibration Probe 1-2,text,true,,1034,319,2,2,http://localhost:3000/api/coupons,5,0,0
+1795365139819,9,03 Create Coupon,200,OK,Calibration Probe 1-2,text,true,,304,489,2,2,http://localhost:3000/api/admin/coupons,9,0,0
+1795365139827,6,04 Verify Coupon Created,200,OK,Calibration Probe 1-2,text,true,,1200,319,2,2,http://localhost:3000/api/coupons,6,0,0
+1795365139837,9,05 Delete Coupon,200,OK,Calibration Probe 1-2,text,true,,295,351,2,2,http://localhost:3000/api/admin/coupons/366,9,0,0
+1795365139886,6,06 Verify Coupon Deleted,200,OK,Calibration Probe 1-1,text,true,,1034,319,1,1,http://localhost:3000/api/coupons,6,0,0
+1795365139893,5,01 Login,200,OK,Calibration Probe 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,5,0,0
+1795365139899,4,02 Coupons List - Baseline,200,OK,Calibration Probe 1-1,text,true,,1034,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795365139911,11,03 Create Coupon,200,OK,Calibration Probe 1-1,text,true,,304,489,1,1,http://localhost:3000/api/admin/coupons,11,0,0

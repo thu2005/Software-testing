@@ -1,0 +1,268 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795366270858,53,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,53,0,39
+1795366270858,53,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,53,0,39
+1795366270858,54,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,54,0,40
+1795366271200,11,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,11,0,0
+1795366271202,13,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,13,0,0
+1795366271201,12,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,12,0,0
+1795366271323,16,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,16,0,0
+1795366271329,22,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,22,0,0
+1795366271329,22,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,22,0,0
+1795366271375,8,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1347,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366271375,7,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1347,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366271375,9,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1347,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366271546,26,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/51,25,0,0
+1795366271538,21,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/53,20,0,0
+1795366271540,21,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/52,21,0,0
+1795366271587,10,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,10,0,0
+1795366271588,9,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366271587,9,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366271648,7,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,7,0,0
+1795366271650,9,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,9,0,0
+1795366271652,9,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,9,0,0
+1795366271658,7,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366271662,10,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,10,0,0
+1795366271663,8,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366271678,16,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,16,0,0
+1795366271682,15,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,15,0,0
+1795366271689,23,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,23,0,0
+1795366271692,12,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1348,319,1,3,http://localhost:3000/api/coupons,12,0,0
+1795366271696,11,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1348,319,1,3,http://localhost:3000/api/coupons,11,0,0
+1795366271700,9,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1348,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366271707,13,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/54,13,0,0
+1795366271717,18,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/55,18,0,0
+1795366271720,18,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/56,18,0,0
+1795366271736,5,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366271737,5,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366271746,7,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,7,0,0
+1795366271748,9,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,9,0,0
+1795366271749,8,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366271755,7,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366271755,6,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366271757,6,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,6,0,0
+1795366271767,10,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,10,0,0
+1795366271770,13,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,13,0,0
+1795366271773,14,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,14,0,0
+1795366271777,8,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366271781,9,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366271784,9,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,9,0,0
+1795366271788,10,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/57,10,0,0
+1795366271795,12,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/58,12,0,0
+1795366271795,9,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366271804,7,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/59,7,0,0
+1795366271807,3,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366271816,6,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,5,0,0
+1795366271816,5,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366271823,6,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366271825,8,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,8,0,0
+1795366271832,9,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366271838,13,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,13,0,0
+1795366271839,11,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,11,0,0
+1795366271842,7,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,6,0,0
+1795366271849,9,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366271852,10,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,10,0,0
+1795366271855,12,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,12,0,0
+1795366271861,10,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/60,10,0,0
+1795366271861,7,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366271866,9,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,9,0,0
+1795366271869,7,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/61,7,0,0
+1795366271872,4,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366271877,4,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/62,4,0,0
+1795366271884,3,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366271884,3,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366271888,3,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,3,0,0
+1795366271889,4,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,4,0,0
+1795366271895,5,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366271894,5,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366271904,8,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,8,0,0
+1795366271908,12,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,12,0,0
+1795366271908,12,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,12,0,0
+1795366271915,8,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366271916,6,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366271918,7,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,7,0,0
+1795366271925,8,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/64,7,0,0
+1795366271928,11,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/63,10,0,0
+1795366271928,9,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366271934,5,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,5,0,0
+1795366271938,3,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366271947,7,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/65,6,0,0
+1795366271947,7,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366271949,3,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366271951,3,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,3,0,0
+1795366271953,3,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,3,0,0
+1795366271955,3,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366271961,6,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366271966,10,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,10,0,0
+1795366271969,9,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366271972,9,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,9,0,0
+1795366271973,5,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366271975,5,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,5,0,0
+1795366271981,7,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/66,7,0,0
+1795366271980,6,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366271982,6,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366271988,6,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/67,6,0,0
+1795366271990,7,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,7,0,0
+1795366271995,3,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366271998,3,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366272001,5,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/68,5,0,0
+1795366272004,4,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,4,0,0
+1795366272009,7,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366272011,5,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272014,4,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,4,0,0
+1795366272022,6,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366272022,8,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,8,0,0
+1795366272022,6,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366272028,5,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272031,7,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,7,0,0
+1795366272033,9,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,9,0,0
+1795366272039,9,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/69,9,0,0
+1795366272039,7,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366272040,6,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366272047,7,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/70,7,0,0
+1795366272049,8,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,8,0,0
+1795366272052,2,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,2,0,0
+1795366272059,5,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/71,5,0,0
+1795366272065,4,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366272065,7,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366272070,4,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,4,0,0
+1795366272073,7,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,7,0,0
+1795366272080,8,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272081,7,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366272082,7,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366272090,8,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,8,0,0
+1795366272095,12,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,12,0,0
+1795366272096,13,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,13,0,0
+1795366272105,13,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,13,0,0
+1795366272106,8,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272105,8,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272117,10,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/72,10,0,0
+1795366272121,14,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/73,14,0,0
+1795366272122,15,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,15,0,0
+1795366272126,3,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366272132,5,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/74,5,0,0
+1795366272141,4,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366272141,3,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366272145,3,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,3,0,0
+1795366272146,4,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,4,0,0
+1795366272149,5,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272150,3,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366272150,4,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366272153,3,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,3,0,0
+1795366272161,10,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,10,0,0
+1795366272161,10,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,10,0,0
+1795366272162,8,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272167,5,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272170,8,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272170,7,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,7,0,0
+1795366272178,9,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/75,9,0,0
+1795366272181,10,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/76,10,0,0
+1795366272181,9,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1188,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366272188,6,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/77,6,0,0
+1795366272196,3,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366272200,3,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,3,0,0
+1795366272204,5,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272205,4,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366272211,6,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366272213,6,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,6,0,0
+1795366272215,9,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,9,0,0
+1795366272219,6,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,6,0,0
+1795366272227,11,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,11,0,0
+1795366272229,13,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,12,0,0
+1795366272232,11,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,11,0,0
+1795366272240,12,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/78,12,0,0
+1795366272243,13,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,13,0,0
+1795366272246,12,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,12,0,0
+1795366272250,5,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272250,3,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366272258,7,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/79,7,0,0
+1795366272260,9,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/80,9,0,0
+1795366272261,8,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272265,3,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,3,0,0
+1795366272269,3,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,3,0,0
+1795366272276,6,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,6,0,0
+1795366272277,5,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272283,5,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272284,5,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272286,8,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,8,0,0
+1795366272294,9,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/81,8,0,0
+1795366272297,12,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,12,0,0
+1795366272300,13,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,12,0,0
+1795366272303,4,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366272310,8,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,8,0,0
+1795366272314,9,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,8,0,0
+1795366272320,8,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272320,6,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366272321,4,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366272330,9,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/82,9,0,0
+1795366272332,9,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/83,9,0,0
+1795366272333,12,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,12,0,0
+1795366272336,2,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,2,0,0
+1795366272344,6,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,6,0,0
+1795366272350,4,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366272358,9,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366272361,11,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,11,0,0
+1795366272362,10,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/84,10,0,0
+1795366272367,7,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,7,0,0
+1795366272371,8,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,8,0,0
+1795366272375,6,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272378,5,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272388,11,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,11,0,0
+1795366272391,11,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,11,0,0
+1795366272395,12,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,12,0,0
+1795366272400,10,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,10,0,0
+1795366272404,11,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,11,0,0
+1795366272406,9,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,9,0,0
+1795366272418,14,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/85,14,0,0
+1795366272420,15,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/86,15,0,0
+1795366272421,12,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,12,0,0
+1795366272430,8,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,8,0,0
+1795366272437,5,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272444,8,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272447,8,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/87,8,0,0
+1795366272448,9,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366272453,7,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,7,0,0
+1795366272457,8,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,8,0,0
+1795366272465,10,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,10,0,0
+1795366272468,9,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366272472,8,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272479,12,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,12,0,0
+1795366272485,16,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,16,0,0
+1795366272487,13,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,13,0,0
+1795366272490,9,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366272493,6,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,6,0,0
+1795366272496,7,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366272503,11,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/88,11,0,0
+1795366272507,12,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/89,12,0,0
+1795366272510,12,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,12,0,0
+1795366272516,4,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1032,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366272531,13,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/90,13,0,0
+1795366272531,11,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,11,0,0
+1795366272533,7,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366272538,5,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,5,0,0
+1795366272542,8,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,8,0,0
+1795366272548,8,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272551,7,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,7,0,0
+1795366272554,8,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272559,9,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,9,0,0
+1795366272565,12,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,12,0,0
+1795366272567,11,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,11,0,0
+1795366272570,9,04 Verify Coupon Created,200,OK,Spike baseline 1-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366272574,8,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272578,10,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1189,319,1,3,http://localhost:3000/api/coupons,10,0,0
+1795366272585,14,05 Delete Coupon,200,OK,Spike baseline 1-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/91,14,0,0
+1795366272588,13,05 Delete Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/92,13,0,0
+1795366272590,10,03 Create Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,10,0,0
+1795366272595,4,04 Verify Coupon Created,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1031,319,1,3,http://localhost:3000/api/coupons,4,0,0
+1795366272604,7,05 Delete Coupon,200,OK,Spike burst 2 additive 2x 3-1,text,true,,295,350,1,3,http://localhost:3000/api/admin/coupons/93,7,0,0
+1795366272607,8,06 Verify Coupon Deleted,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,8,0,0
+1795366272608,5,06 Verify Coupon Deleted,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,5,0,0
+1795366272615,6,01 Login,200,OK,Spike burst 1 additive 2x 2-1,text,true,,640,229,1,3,http://localhost:3000/api/login,6,0,0
+1795366272619,10,01 Login,200,OK,Spike baseline 1-1,text,true,,640,229,1,3,http://localhost:3000/api/login,9,0,0
+1795366272627,10,02 Coupons List - Baseline,200,OK,Spike burst 1 additive 2x 2-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366272626,9,06 Verify Coupon Deleted,200,OK,Spike burst 2 additive 2x 3-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366272629,9,02 Coupons List - Baseline,200,OK,Spike baseline 1-1,text,true,,874,319,1,3,http://localhost:3000/api/coupons,9,0,0
+1795366272641,13,03 Create Coupon,200,OK,Spike burst 1 additive 2x 2-1,text,true,,303,482,1,3,http://localhost:3000/api/admin/coupons,13,0,0
+1795366272646,18,01 Login,200,OK,Spike burst 2 additive 2x 3-1,text,true,,640,229,1,3,http://localhost:3000/api/login,18,0,0
+1795366272647,16,03 Create Coupon,200,OK,Spike baseline 1-1,text,true,,303,481,1,3,http://localhost:3000/api/admin/coupons,16,0,0
+1795366272652,7,04 Verify Coupon Created,200,OK,Spike burst 1 additive 2x 2-1,text,true,,1189,319,1,2,http://localhost:3000/api/coupons,7,0,0
+1795366272652,4,02 Coupons List - Baseline,200,OK,Spike burst 2 additive 2x 3-1,text,true,,1189,319,1,2,http://localhost:3000/api/coupons,4,0,0

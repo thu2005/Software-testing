@@ -749,14 +749,117 @@ Không cần chỉnh sửa. Giữ cả native PNG local, raw JTL và URL comment
 
 ---
 
+## Entry #14
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex + Apache JMeter 5.6.3 |
+| **Timestamp**     | 11:52 PM 22/11/2026 |
+| **Artifact type** | M2 — calibration, workload model, ba JMX plan, analyzer và human review |
+
+**Full prompt:**
+
+```text
+tiếp tục làm M2 trong PLAN của HW05 giúp mình. Mọi output đều nằm ở HW05. đề bài [2026.HW05.Performance Testing_En.pdf](<Software-testing/2026.HW05.Performance Testing_En.pdf>) . repo EShop là @CSC13003-eshop/, repo bài tập là @Software-testing/. issue sẽ push lên repo eshop
+```
+
+### (2) AI Output
+
+```text
+Đã hoàn tất M2 trong `Software-testing/HW05`; chưa commit/push và chưa chạy graded M3.
+
+- Calibration chốt knee khoảng 12–16 VU. Load dùng 8 VU; Stress 4→8→12→16 VU; Spike dùng nền 8 VU và burst thêm 16 VU, tổng 24 VU.
+- Ba plan final `23120170_{Load|Stress|Spike}_20261122.jmx` đều parse và smoke-pass: 0 failed sample, 0 `EXTRACTION_FAILED`; tearDown đưa catalogue về đúng 4 coupon seed.
+- CSV đã tăng lên 25.000 row duy nhất, đủ ước lượng Load 6 phút cộng 20% safety margin.
+- Báo cáo calibration/human review: [m2-calibration-and-plan-review.md](/D:/testing/CSC13003/Software-testing/HW05/reports/m2-calibration-and-plan-review.md).
+- Plan và script nằm tại [perf/plans/jmeter](/D:/testing/CSC13003/Software-testing/HW05/perf/plans/jmeter) và [perf/scripts](/D:/testing/CSC13003/Software-testing/HW05/perf/scripts).
+
+Skill cục bộ `perf-test-workflow` được dùng để giữ quy tắc raw JTL, extractor/assertion và CSV không collision; human review đã sửa các lỗi concurrency, PowerShell argument, credential logging và cleanup ở biên duration. Backend hiện đã dừng. Bước kế tiếp là M3 để chạy ba scenario graded và thu HTML/resource/screenshot evidence.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Artifact cuối đạt gate M2, nhưng output AI ban đầu không thể dùng nguyên trạng. Assertion dựa trên
+tổng số coupon tạo false failure dưới concurrency; `couponCode` được dựng trước khi CSV gán suffix
+nên gây HTTP 500 do trùng dữ liệu; cách truyền mảng PowerShell tạo hàng nghìn thread và OOM; và
+scheduler có thể dừng giữa Create/Delete làm sót coupon. Ngoài ra, `-Jadmin_password` bị JMeter ghi
+vào log. Các lỗi này chỉ được phát hiện bằng dry-run, raw JTL, kiểm tra catalogue và human review.
+
+### (5) Student Fix
+
+Đổi oracle sang ID/code riêng từng thread, dựng code bằng preprocessor sau CSV, chạy confirmation
+với ramp cố định, thêm tearDown cleanup theo `run_id`, chuyển password sang environment variable,
+loại run harness sai, tăng CSV lên 25.000 row và smoke lại cả ba plan. Không dùng các run lỗi làm
+evidence hiệu năng hoặc bug SUT.
+
+---
+
+## Entry #15
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 12:04 AM 23/11/2026 |
+| **Artifact type** | M2 — independent evidence review, plan-date correction and finalization |
+
+**Full prompt:**
+
+```text
+đóng vai mình, edit như human luôn nhé, để done luôn task M2 đã, nhớ commit với prefix [HW05]
+```
+
+### (2) AI Output
+
+```text
+M2 đã được human-review và đóng hoàn tất.
+
+- Raw calibration metrics đã được tái tính và khớp báo cáo.
+- Ba plan đã đổi sang `23120170_{Load|Stress|Spike}_20261123.jmx` và validate XML/marker thành công.
+- Báo cáo đã sửa phần CSV sizing cho cả ba scenario và hạ nhận định SQLite/request serialization thành giả thuyết chưa được profiling chứng minh.
+- CSV vẫn có 25.000 suffix duy nhất; ba dry-run cũ vẫn là evidence vì nội dung JMX không thay đổi.
+- Commit: `[HW05] test: finalize M2 calibration and test plans`.
+- Không push.
+
+Video chưa cần quay trong M2. Hãy bắt đầu quay khi chạy M3, với JMeter và resource monitor trong cùng frame, narration tiếng Việt và tổng thời lượng ít nhất 6 phút.
+```
+
+### (3) Verdict
+
+**`VALID`**
+
+### (4) Reasoning
+
+Review tái tính trực tiếp p95, p99, error count và throughput từ toàn bộ raw JTL;
+kết quả khớp summary trong sai số làm tròn. Ba JMX parse thành công, không còn
+marker; CSV có 25.000 suffix duy nhất và ba dry-run không có failure/extraction
+sentinel. Tuy nhiên, review phát hiện claim nguyên nhân SQLite chưa có profiling và phần
+sizing chỉ trình bày Load. Hai claim đã được thu hẹp theo evidence thật; tên plan
+được chốt theo ngày final-review và execution timestamp được tách sang M3 manifest.
+
+### (5) Student Fix
+
+Đổi tên ba final plan sang `20261123`, sửa report/PLAN/checklist cho nhất quán, tính
+safety margin của Stress thay vì chỉ Load, và đổi SQLite/request serialization thành giả
+thuyết cần profiling. Không chạy lại calibration vì nội dung JMX không thay đổi.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 13 | 100% |
-| VALID | 3 | 23.1% |
-| INVALID | 2 | 15.4% |
-| INCOMPLETE | 8 | 61.5% |
+| Tổng entry đã audit | 15 | 100% |
+| VALID | 4 | 26.7% |
+| INVALID | 2 | 13.3% |
+| INCOMPLETE | 9 | 60.0% |
 
 ## 5. Kết luận
 
@@ -766,6 +869,9 @@ của SUT. M1 kỹ thuật đã đóng và bug được theo dõi bằng
 [CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65). Native JMeter
 PNG và raw JTL đã có; PNG đã được upload thành công bằng GitHub CLI trong
 [comment `7081654450`](https://github.com/thu2005/CSC13003_eshop/issues/65#issuecomment-7081654450).
+
+M2 đã hoàn tất sau calibration thật và nhiều vòng human review. Ba plan cuối dùng workload suy ra
+từ knee đo được, còn các run do harness/assertion sai đã bị loại và không được gán thành lỗi SUT.
 
 ## 6. Mandatory Disclosure
 

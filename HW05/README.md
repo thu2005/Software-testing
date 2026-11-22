@@ -26,7 +26,7 @@ Management, or Admin Orders/User Management workflows.
 | Milestone | Status | Evidence |
 |---|---|---|
 | M1 — Baseline, contract and data model | **Complete**; known defect `BUG-FR12-001` | [M1 baseline](reports/m1-baseline.md) |
-| M2 — Calibration and three plans | Not started | — |
+| M2 — Calibration and three plans | **Complete** | [M2 calibration and review](reports/m2-calibration-and-plan-review.md) |
 | M3 — Load / Stress / Spike execution | Not started | — |
 | M4 — Endurance and AI analysis | Not started | — |
 | M5 — Continuous proposal and demo | Not started | — |
@@ -56,3 +56,11 @@ Management, or Admin Orders/User Management workflows.
 - [AI audit report](reports/ai-audit-report.md)
 
 The final self-assessment and test summary will be completed only after real scenario runs.
+
+## Current M2 result
+
+- Calibration knee: approximately 12–16 VU; 8 VU selected as the stable Load level.
+- Final models: Load 8 VU; Stress 4→8→12→16 VU; Spike baseline 8 VU with two 24-VU bursts.
+- Three dated JMX plans parse and pass controlled smoke runs with 0 failed samples.
+- Coupon data contains 25,000 unique rows; post-smoke cleanup returns to four seeded coupons.
+- Calibration/dry-run evidence is not presented as the graded M3 scenario result.

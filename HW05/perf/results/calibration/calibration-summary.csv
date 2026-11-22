@@ -1,0 +1,7 @@
+﻿"virtual_users","ramp_seconds","duration_seconds","think_delay_ms","think_range_ms","samples","p95_ms","p99_ms","error_pct","throughput_rps","backend_cpu_peak_pct_total_capacity","backend_rss_peak_mb","jtl","resource_csv"
+"1","1","15","50","100","503","18","33","0.0","34.2877","4.13","67.531","perf/results/calibration/cal-vu001-t050.jtl","perf/results/calibration/cal-vu001-t050-resource.csv"
+"2","2","15","50","100","854","22","44","0.0","57.6676","7.561","71.762","perf/results/calibration/cal-vu002-t050.jtl","perf/results/calibration/cal-vu002-t050-resource.csv"
+"4","4","15","50","100","2097","14","21","0.0","142.0924","8.913","83.105","perf/results/calibration/cal-vu004-t050.jtl","perf/results/calibration/cal-vu004-t050-resource.csv"
+"8","8","15","50","100","3633","16","23","0.0","245.8384","13.248","84.676","perf/results/calibration/cal-vu008-t050.jtl","perf/results/calibration/cal-vu008-t050-resource.csv"
+"16","10","15","50","100","1956","98","135","0.0","132.332","18.289","84.188","perf/results/calibration/cal-vu016-t050.jtl","perf/results/calibration/cal-vu016-t050-resource.csv"
+"32","10","15","50","100","2435","286","494","0.0","160.673","15.67","86.68","perf/results/calibration/cal-vu032-t050.jtl","perf/results/calibration/cal-vu032-t050-resource.csv"

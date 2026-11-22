@@ -471,3 +471,101 @@ và AI audit đã được cập nhật và commit với prefix [HW05], không p
 ```
 
 ---
+
+## [14] OpenAI Codex — 11:52 PM 22/11/2026
+
+**Prompt:**
+
+```text
+tiếp tục làm M2 trong PLAN của HW05 giúp mình. Mọi output đều nằm ở HW05. đề bài [2026.HW05.Performance Testing_En.pdf](<Software-testing/2026.HW05.Performance Testing_En.pdf>) . repo EShop là @CSC13003-eshop/, repo bài tập là @Software-testing/. issue sẽ push lên repo eshop
+```
+
+**Output:**
+
+```text
+Đã hoàn tất M2 trong `Software-testing/HW05`; chưa commit/push và chưa chạy graded M3.
+
+- Calibration chốt knee khoảng 12–16 VU. Load dùng 8 VU; Stress 4→8→12→16 VU; Spike dùng nền 8 VU và burst thêm 16 VU, tổng 24 VU.
+- Ba plan final `23120170_{Load|Stress|Spike}_20261122.jmx` đều parse và smoke-pass: 0 failed sample, 0 `EXTRACTION_FAILED`; tearDown đưa catalogue về đúng 4 coupon seed.
+- CSV đã tăng lên 25.000 row duy nhất, đủ ước lượng Load 6 phút cộng 20% safety margin.
+- Báo cáo calibration/human review: [m2-calibration-and-plan-review.md](/D:/testing/CSC13003/Software-testing/HW05/reports/m2-calibration-and-plan-review.md).
+- Plan và script nằm tại [perf/plans/jmeter](/D:/testing/CSC13003/Software-testing/HW05/perf/plans/jmeter) và [perf/scripts](/D:/testing/CSC13003/Software-testing/HW05/perf/scripts).
+
+Skill cục bộ `perf-test-workflow` được dùng để giữ quy tắc raw JTL, extractor/assertion và CSV không collision; human review đã sửa các lỗi concurrency, PowerShell argument, credential logging và cleanup ở biên duration. Backend hiện đã dừng. Bước kế tiếp là M3 để chạy ba scenario graded và thu HTML/resource/screenshot evidence.
+```
+
+---
+
+## [15] OpenAI Codex — 11:59 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m2-calibration-and-plan-review.md: Software-testing/HW05/reports/m2-calibration-and-plan-review.md
+
+## My request:
+con AI nó làm xong rồi, output nó nè: "Đã hoàn tất M2 trong `Software-testing/HW05`; chưa commit/push và chưa chạy graded M3.
+
+- Calibration chốt knee khoảng 12–16 VU. Load dùng 8 VU; Stress 4→8→12→16 VU; Spike dùng nền 8 VU và burst thêm 16 VU, tổng 24 VU.
+- Ba plan final `23120170_{Load|Stress|Spike}_20261122.jmx` đều parse và smoke-pass: 0 failed sample, 0 `EXTRACTION_FAILED`; tearDown đưa catalogue về đúng 4 coupon seed.
+- CSV đã tăng lên 25.000 row duy nhất, đủ ước lượng Load 6 phút cộng 20% safety margin.
+- Báo cáo calibration/human review: [m2-calibration-and-plan-review.md](D:/testing/CSC13003/Software-testing/HW05/reports/m2-calibration-and-plan-review.md).
+- Plan và script nằm tại [perf/plans/jmeter](D:/testing/CSC13003/Software-testing/HW05/perf/plans/jmeter) và [perf/scripts](D:/testing/CSC13003/Software-testing/HW05/perf/scripts).
+
+Skill cục bộ `perf-test-workflow` được dùng để giữ quy tắc raw JTL, extractor/assertion và CSV không collision; human review đã sửa các lỗi concurrency, PowerShell argument, credential logging và cleanup ở biên duration. Backend hiện đã dừng. Bước kế tiếp là M3 để chạy ba scenario graded và thu HTML/resource/screenshot evidence."
+
+Bạn đóng vai trò human review cho mình luôn nha. Với tới đoạn quay video chưa, tới thì nói mình
+```
+
+**Output:**
+
+```text
+M2 về kỹ thuật là đạt. Mình đã kiểm tra độc lập raw JTL, ba JMX và CSV; không chỉ dựa vào output của AI.
+
+Kết quả human review:
+
+- Các metric calibration tái tính khớp báo cáo, kể cả p95/p99/throughput.
+- Knee 12–16 VU là kết luận hợp lý.
+- Ba dry-run đều 0 failure và không có `EXTRACTION_FAILED`.
+- Ba JMX parse hợp lệ, không còn marker.
+- CSV có đúng 25.000 `couponSuffix` duy nhất; `recycle=false`, `stopThread=true`.
+- Login, `couponId`, assertion semantic và tearDown cleanup được cấu hình đúng.
+- Ba listener khác nhau đúng yêu cầu.
+- Không cần chạy lại calibration.
+
+Có ba điểm cần xử lý trước M3: cập nhật ngày final plan sang 23/11/2026, sửa cách diễn giải dung lượng CSV cho cả Stress, và hạ nhận định nguyên nhân SQLite/request serialization thành giả thuyết chưa được profiling chứng minh.
+
+Về video: đã tới lúc chuẩn bị quay. M2 chưa cần quay, nhưng M3 chính là lúc nên quay vì đề yêu cầu video có JMeter và resource monitor trong cùng frame, narration tiếng Việt và tổng thời lượng ít nhất 6 phút.
+
+Kết luận: M2 được human-review là `VALID WITH MINOR CORRECTIONS`. Sửa ba điểm trên rồi có thể chuyển sang M3; không cần làm lại M2 từ đầu.
+```
+
+---
+
+## [16] OpenAI Codex — 12:04 AM 23/11/2026
+
+**Prompt:**
+
+```text
+đóng vai mình, edit như human luôn nhé, để done luôn task M2 đã, nhớ commit với prefix [HW05]
+```
+
+**Output:**
+
+```text
+M2 đã được human-review và đóng hoàn tất.
+
+- Raw calibration metrics đã được tái tính và khớp báo cáo.
+- Ba plan đã đổi sang `23120170_{Load|Stress|Spike}_20261123.jmx` và validate XML/marker thành công.
+- Báo cáo đã sửa phần CSV sizing cho cả ba scenario và hạ nhận định SQLite/request serialization thành giả thuyết chưa được profiling chứng minh.
+- CSV vẫn có 25.000 suffix duy nhất; ba dry-run cũ vẫn là evidence vì nội dung JMX không thay đổi.
+- Commit: `[HW05] test: finalize M2 calibration and test plans`.
+- Không push.
+
+Video chưa cần quay trong M2. Hãy bắt đầu quay khi chạy M3, với JMeter và resource monitor trong cùng frame, narration tiếng Việt và tổng thời lượng ít nhất 6 phút.
+```
+
+---

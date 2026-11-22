@@ -1,0 +1,4 @@
+﻿"virtual_users","ramp_seconds","duration_seconds","think_delay_ms","think_range_ms","samples","p95_ms","p99_ms","error_pct","throughput_rps","backend_cpu_peak_pct_total_capacity","backend_rss_peak_mb","jtl","resource_csv"
+"8","2","20","50","100","6064","16","23","0.0","306.0771","14.759","84.125","perf/results/calibration/confirm-vu008-t050.jtl","perf/results/calibration/confirm-vu008-t050-resource.csv"
+"12","2","20","50","100","7788","24","43","0.0","392.9364","16.489","85.805","perf/results/calibration/confirm-vu012-t050.jtl","perf/results/calibration/confirm-vu012-t050-resource.csv"
+"16","2","20","50","100","7645","35","64","0.0","385.255","17.053","85.891","perf/results/calibration/confirm-vu016-t050.jtl","perf/results/calibration/confirm-vu016-t050-resource.csv"

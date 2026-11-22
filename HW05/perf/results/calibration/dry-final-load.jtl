@@ -1,0 +1,130 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795366207034,89,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,88,0,43
+1795366207318,6,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,6,0,0
+1795366207453,20,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,302,481,1,1,http://localhost:3000/api/admin/coupons,20,0,0
+1795366207517,5,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1030,319,1,1,http://localhost:3000/api/coupons,5,0,0
+1795366207688,16,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,349,1,1,http://localhost:3000/api/admin/coupons/5,16,0,0
+1795366207733,5,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,5,0,0
+1795366207779,5,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,5,0,0
+1795366207788,4,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795366207803,11,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,302,482,1,1,http://localhost:3000/api/admin/coupons,11,0,0
+1795366207809,4,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1031,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795366207820,8,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,349,1,1,http://localhost:3000/api/admin/coupons/6,8,0,0
+1795366207842,6,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,6,0,0
+1795366207849,5,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,5,0,0
+1795366207853,3,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366207861,6,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,302,481,1,1,http://localhost:3000/api/admin/coupons,6,0,0
+1795366207867,4,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1030,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795366207875,5,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,349,1,1,http://localhost:3000/api/admin/coupons/7,5,0,0
+1795366207893,3,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366207900,5,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,5,0,0
+1795366207904,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366207913,7,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,302,482,1,1,http://localhost:3000/api/admin/coupons,7,0,0
+1795366207918,3,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1031,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366207925,5,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,349,1,1,http://localhost:3000/api/admin/coupons/8,5,0,0
+1795366207950,4,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795366207956,4,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,4,0,0
+1795366207960,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366207969,6,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,302,481,1,1,http://localhost:3000/api/admin/coupons,6,0,0
+1795366207973,2,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1030,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366207980,5,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,349,1,1,http://localhost:3000/api/admin/coupons/9,5,0,0
+1795366207995,3,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208000,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208003,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208009,4,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,482,1,1,http://localhost:3000/api/admin/coupons,4,0,0
+1795366208013,3,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1032,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208019,5,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/10,5,0,0
+1795366208042,4,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795366208047,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208050,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208056,4,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,481,1,1,http://localhost:3000/api/admin/coupons,4,0,0
+1795366208060,2,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1031,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208066,5,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/11,5,0,0
+1795366208082,2,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208087,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208091,3,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208098,6,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,482,1,1,http://localhost:3000/api/admin/coupons,6,0,0
+1795366208103,3,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1032,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208109,5,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/12,4,0,0
+1795366208127,2,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208132,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208135,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208142,5,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,481,1,1,http://localhost:3000/api/admin/coupons,5,0,0
+1795366208146,3,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1031,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208151,4,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/13,4,0,0
+1795366208176,3,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208181,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208184,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208192,7,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,482,1,1,http://localhost:3000/api/admin/coupons,7,0,0
+1795366208196,3,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1032,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208208,5,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/14,5,0,0
+1795366208231,3,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208234,2,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,2,0,0
+1795366208238,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208243,4,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,481,1,1,http://localhost:3000/api/admin/coupons,4,0,0
+1795366208247,2,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1031,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208253,4,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/15,4,0,0
+1795366208272,2,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208276,2,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,2,0,0
+1795366208280,3,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208287,6,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,482,1,1,http://localhost:3000/api/admin/coupons,6,0,0
+1795366208291,3,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1032,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208298,6,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/16,5,0,0
+1795366208313,3,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208317,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208321,3,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208327,5,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,481,1,1,http://localhost:3000/api/admin/coupons,5,0,0
+1795366208330,2,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1031,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208336,5,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/17,5,0,0
+1795366208354,4,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795366208358,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208361,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208368,5,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,482,1,1,http://localhost:3000/api/admin/coupons,5,0,0
+1795366208371,2,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1032,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208377,5,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/18,5,0,0
+1795366208395,3,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208399,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208403,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208408,4,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,481,1,1,http://localhost:3000/api/admin/coupons,4,0,0
+1795366208412,2,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1031,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208418,5,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/19,5,0,0
+1795366208433,2,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208438,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208442,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,1,0,0
+1795366208448,5,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,482,1,1,http://localhost:3000/api/admin/coupons,5,0,0
+1795366208451,2,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1032,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208457,4,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/20,4,0,0
+1795366208481,4,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208485,2,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,2,0,0
+1795366208488,2,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,2,0,0
+1795366208494,4,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,481,1,1,http://localhost:3000/api/admin/coupons,4,0,0
+1795366208499,3,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1031,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208504,4,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/21,4,0,0
+1795366208519,3,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208524,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208528,3,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208535,5,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,482,1,1,http://localhost:3000/api/admin/coupons,5,0,0
+1795366208540,3,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1032,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208548,6,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/22,6,0,0
+1795366208576,3,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208582,4,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,4,0,0
+1795366208587,4,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795366208595,6,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,481,1,1,http://localhost:3000/api/admin/coupons,6,0,0
+1795366208602,5,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1031,319,1,1,http://localhost:3000/api/coupons,5,0,0
+1795366208611,7,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/23,7,0,0
+1795366208633,4,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795366208639,4,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,4,0,0
+1795366208644,3,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208652,6,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,482,1,1,http://localhost:3000/api/admin/coupons,6,0,0
+1795366208657,4,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1032,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795366208666,7,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/24,7,0,0
+1795366208688,3,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,3,0,0
+1795366208693,3,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,3,0,0
+1795366208698,4,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,4,0,0
+1795366208707,7,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,481,1,1,http://localhost:3000/api/admin/coupons,7,0,0
+1795366208731,22,04 Verify Coupon Created,200,OK,Load - stable below knee 1-1,text,true,,1031,319,1,1,http://localhost:3000/api/coupons,22,0,0
+1795366208746,13,05 Delete Coupon,200,OK,Load - stable below knee 1-1,text,true,,295,350,1,1,http://localhost:3000/api/admin/coupons/25,13,0,0
+1795366208768,5,06 Verify Coupon Deleted,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,5,0,0
+1795366208775,5,01 Login,200,OK,Load - stable below knee 1-1,text,true,,640,229,1,1,http://localhost:3000/api/login,5,0,0
+1795366208782,5,02 Coupons List - Baseline,200,OK,Load - stable below knee 1-1,text,true,,874,319,1,1,http://localhost:3000/api/coupons,5,0,0
+1795366208792,7,03 Create Coupon,200,OK,Load - stable below knee 1-1,text,true,,303,482,1,1,http://localhost:3000/api/admin/coupons,7,0,0
