@@ -569,3 +569,40 @@ Video chưa cần quay trong M2. Hãy bắt đầu quay khi chạy M3, với JMe
 ```
 
 ---
+
+## [17] OpenAI Codex — 12:22 AM 23/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m2-calibration-and-plan-review.md: Software-testing/HW05/reports/m2-calibration-and-plan-review.md
+
+## My request:
+Chuẩn bị M3 theo `Software-testing/HW05/PLAN.md`, dùng skill `perf-test-workflow`. Chỉ tạo/review runner PowerShell, resource monitor, manifest và hướng dẫn chạy Load/Stress/Spike; chưa được bắt đầu graded run vì mình cần tự quay video. Runner phải dùng ba plan ngày `20261123`, không hiện password/JWT, tạo raw JTL, JMeter log, HTML dashboard, resource CSV và kiểm tra cleanup. Đưa cho mình đúng ba lệnh cần chạy thủ công
+```
+
+**Output:**
+
+```text
+Đã chuẩn bị xong M3 và chưa khởi chạy graded run nào.
+
+- [run-scenario.ps1](/D:/testing/CSC13003/Software-testing/HW05/perf/scripts/run-scenario.ps1) khóa đúng ba plan `20261123`, nhận password ẩn, không in password/JWT, chạy headless và tạo JTL/log/HTML/resource CSV/analysis.
+- [monitor-resource.ps1](/D:/testing/CSC13003/Software-testing/HW05/perf/scripts/monitor-resource.ps1) ghi CPU, RSS và private memory của backend mỗi giây.
+- [run-manifest.md](/D:/testing/CSC13003/Software-testing/HW05/reports/run-manifest.md) hiện chỉ có header, chưa có run row.
+- [m3-run-guide.md](/D:/testing/CSC13003/Software-testing/HW05/reports/m3-run-guide.md) mô tả quay video, screenshot, thứ tự chạy và gate cleanup.
+
+Review tĩnh đã PASS: hai PowerShell script parse được, ba JMX parse XML được, listener đúng ba loại khác nhau, không có literal password/JWT, manifest có 0 run và không có artifact graded `20261123` trong results.
+
+Chạy từ `Software-testing/HW05`, lần lượt từng lệnh sau và chỉ chuyển scenario khi manifest báo cleanup PASS:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\perf\scripts\run-scenario.ps1 -Scenario Load
+powershell -NoProfile -ExecutionPolicy Bypass -File .\perf\scripts\run-scenario.ps1 -Scenario Stress
+powershell -NoProfile -ExecutionPolicy Bypass -File .\perf\scripts\run-scenario.ps1 -Scenario Spike
+```
+```
+
+---

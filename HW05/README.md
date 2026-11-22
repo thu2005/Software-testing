@@ -27,7 +27,7 @@ Management, or Admin Orders/User Management workflows.
 |---|---|---|
 | M1 — Baseline, contract and data model | **Complete**; known defect `BUG-FR12-001` | [M1 baseline](reports/m1-baseline.md) |
 | M2 — Calibration and three plans | **Complete** | [M2 calibration and review](reports/m2-calibration-and-plan-review.md) |
-| M3 — Load / Stress / Spike execution | Not started | — |
+| M3 — Load / Stress / Spike execution | **Complete**; three valid graded runs | [Run manifest](reports/run-manifest.md) |
 | M4 — Endurance and AI analysis | Not started | — |
 | M5 — Continuous proposal and demo | Not started | — |
 | M6 — Finalization | Not started | — |
@@ -54,6 +54,8 @@ Management, or Admin Orders/User Management workflows.
 - [JMeter setup for this machine](reports/jmeter-setup.md)
 - [Prompt log](reports/prompt-log.md)
 - [AI audit report](reports/ai-audit-report.md)
+- [M3 manual run guide](reports/m3-run-guide.md)
+- [Run manifest](reports/run-manifest.md)
 
 The final self-assessment and test summary will be completed only after real scenario runs.
 

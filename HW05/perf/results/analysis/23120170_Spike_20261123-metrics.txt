@@ -1,0 +1,8 @@
+label	samples	p50_ms	p95_ms	p99_ms	error_pct	throughput_rps
+ALL	101157	8	46	61	0.0000	337.7416
+01 Login	16873	7	48	65	0.0000	56.3393
+02 Coupons List - Baseline	16870	6	44	57	0.0000	56.4497
+03 Create Coupon	16864	10	47	61	0.0000	56.5255
+04 Verify Coupon Created	16857	6	43	56	0.0000	56.5544
+05 Delete Coupon	16855	10	48	62	0.0000	56.6370
+06 Verify Coupon Deleted	16838	6	44	60	0.0000	56.6274

@@ -140,6 +140,10 @@ cleanup đưa catalogue về 4 coupon seed.
 
 ### M3 — Chạy Load, Stress và Spike, thu evidence
 
+**Trạng thái:** Hoàn tất ngày 23/11/2026. Cả ba graded run Load, Stress và Spike đều
+`complete`, không có failed sample, extraction marker hay CSV-exhaustion signal; cleanup
+đều PASS. Mỗi run có raw JTL, log, HTML, resource CSV, analyzer output, screenshot và video.
+
 **Mục tiêu:** tạo bộ execution evidence đầy đủ và có thể tái kiểm tra.
 
 - Chạy từng scenario qua một runner thống nhất: kiểm tra SUT, reset state/lockout, seed data,

@@ -1,0 +1,10 @@
+# HW05 Run Manifest
+
+> Graded execution completed on 23/11/2026. Rows were appended by
+> `perf/scripts/run-scenario.ps1` after each scenario and independently reviewed.
+
+| Scenario | Started (Asia/Bangkok) | Ended (Asia/Bangkok) | Status | Plan | Raw JTL | JMeter log | HTML | Resource CSV | Analysis | Samples | Failures | Extraction markers | Cleanup | Screenshot | Notes |
+|---|---|---|---|---|---|---|---|---|---|---:|---:|---:|---|---|---|
+| Load | 2026-11-23 00:58:01 +07:00 | 2026-11-23 01:05:00 +07:00 | complete | perf/plans/jmeter/23120170_Load_20261123.jmx | perf/results/jtl/23120170_Load_20261123.jtl | perf/results/logs/23120170_Load_20261123.log | perf/results/html/23120170_Load_20261123/ | perf/results/resource/23120170_Load_20261123.csv | perf/results/analysis/23120170_Load_20261123-metrics.txt | 114736 | 0 | 0 | PASS (4->4, owned=0) | present | Tool and matching backend PID resource usage are visible in `reports/screenshots/23120170_Load_20261123.png`. |
+| Stress | 2026-11-23 01:23:06 +07:00 | 2026-11-23 01:29:59 +07:00 | complete | perf/plans/jmeter/23120170_Stress_20261123.jmx | perf/results/jtl/23120170_Stress_20261123.jtl | perf/results/logs/23120170_Stress_20261123.log | perf/results/html/23120170_Stress_20261123/ | perf/results/resource/23120170_Stress_20261123.csv | perf/results/analysis/23120170_Stress_20261123-metrics.txt | 109853 | 0 | 0 | PASS (4->4, owned=0) | present | Active Stress threads and backend resource usage are visible in `reports/screenshots/23120170_Stress_20261123.png`. |
+| Spike | 2026-11-23 01:32:55 +07:00 | 2026-11-23 01:38:40 +07:00 | complete | perf/plans/jmeter/23120170_Spike_20261123.jmx | perf/results/jtl/23120170_Spike_20261123.jtl | perf/results/logs/23120170_Spike_20261123.log | perf/results/html/23120170_Spike_20261123/ | perf/results/resource/23120170_Spike_20261123.csv | perf/results/analysis/23120170_Spike_20261123-metrics.txt | 101157 | 0 | 0 | PASS (4->4, owned=0) | present | The 24-VU burst and backend resource usage are visible in `reports/screenshots/23120170_Spike_20261123.png`. |

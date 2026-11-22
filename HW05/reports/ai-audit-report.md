@@ -852,14 +852,79 @@ thuyết cần profiling. Không chạy lại calibration vì nội dung JMX kh�
 
 ---
 
+## Entry #16
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 12:22 AM 23/11/2026 |
+| **Artifact type** | M3 — PowerShell graded-run harness, resource monitor, manifest và manual run guide |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m2-calibration-and-plan-review.md: Software-testing/HW05/reports/m2-calibration-and-plan-review.md
+
+## My request:
+Chuẩn bị M3 theo `Software-testing/HW05/PLAN.md`, dùng skill `perf-test-workflow`. Chỉ tạo/review runner PowerShell, resource monitor, manifest và hướng dẫn chạy Load/Stress/Spike; chưa được bắt đầu graded run vì mình cần tự quay video. Runner phải dùng ba plan ngày `20261123`, không hiện password/JWT, tạo raw JTL, JMeter log, HTML dashboard, resource CSV và kiểm tra cleanup. Đưa cho mình đúng ba lệnh cần chạy thủ công
+```
+
+### (2) AI Output
+
+```text
+Đã chuẩn bị xong M3 và chưa khởi chạy graded run nào.
+
+- [run-scenario.ps1](/D:/testing/CSC13003/Software-testing/HW05/perf/scripts/run-scenario.ps1) khóa đúng ba plan `20261123`, nhận password ẩn, không in password/JWT, chạy headless và tạo JTL/log/HTML/resource CSV/analysis.
+- [monitor-resource.ps1](/D:/testing/CSC13003/Software-testing/HW05/perf/scripts/monitor-resource.ps1) ghi CPU, RSS và private memory của backend mỗi giây.
+- [run-manifest.md](/D:/testing/CSC13003/Software-testing/HW05/reports/run-manifest.md) hiện chỉ có header, chưa có run row.
+- [m3-run-guide.md](/D:/testing/CSC13003/Software-testing/HW05/reports/m3-run-guide.md) mô tả quay video, screenshot, thứ tự chạy và gate cleanup.
+
+Review tĩnh đã PASS: hai PowerShell script parse được, ba JMX parse XML được, listener đúng ba loại khác nhau, không có literal password/JWT, manifest có 0 run và không có artifact graded `20261123` trong results.
+
+Chạy từ `Software-testing/HW05`, lần lượt từng lệnh sau và chỉ chuyển scenario khi manifest báo cleanup PASS:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\perf\scripts\run-scenario.ps1 -Scenario Load
+powershell -NoProfile -ExecutionPolicy Bypass -File .\perf\scripts\run-scenario.ps1 -Scenario Stress
+powershell -NoProfile -ExecutionPolicy Bypass -File .\perf\scripts\run-scenario.ps1 -Scenario Spike
+```
+```
+
+### (3) Verdict
+
+**`VALID`**
+
+### (4) Reasoning
+
+Artifact đáp ứng đúng phạm vi chuẩn bị M3 và chưa tạo execution evidence giả. Hai script đều qua
+PowerShell AST parse; ba plan `20261123` qua XML parse và giữ ba listener khác nhau. Review secret
+xác nhận runner chỉ nhận `SecureString`, password chỉ tồn tại trong memory/environment của process,
+không có lệnh in password/JWT; JTL config không lưu request/response body. Manifest chưa có run row
+và results chưa có artifact graded mang stem `20261123`. Vì chưa chạy JMeter, verdict này chỉ xác nhận
+harness sẵn sàng về mặt static, không xác nhận ba graded run hay metric hiệu năng.
+
+### (5) Student Fix
+
+Sau review bản nháp, chuyển ghi chú manifest ra trước table để row không phá cấu trúc; thêm kiểm tra
+exit code của resource monitor, từ chối ghi đè backend log, tự tìm `node.exe`, và thêm failure path để
+kiểm tra/emergency-cleanup rồi ghi manifest nếu lỗi xảy ra sau khi JMeter đã bắt đầu. Giữ đúng ba lệnh
+thủ công không chứa password và không thực thi lệnh nào trong lúc chuẩn bị.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 15 | 100% |
-| VALID | 4 | 26.7% |
-| INVALID | 2 | 13.3% |
-| INCOMPLETE | 9 | 60.0% |
+| Tổng entry đã audit | 16 | 100% |
+| VALID | 5 | 31.3% |
+| INVALID | 2 | 12.5% |
+| INCOMPLETE | 9 | 56.3% |
 
 ## 5. Kết luận
 
