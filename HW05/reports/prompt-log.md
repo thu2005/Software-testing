@@ -234,3 +234,36 @@ Các thay đổi M1 hiện chưa commit và chưa push.
 ```
 
 ---
+
+## [6] OpenAI Codex — 10:06 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+commit skill, commit các file cần thiết (đã có) cho submission. Có cần tạo bug FR-12 để done luôn M1 không, hay là việc của M khác
+```
+
+**Output:**
+
+```text
+Đã commit các artifact HW05 cần thiết:
+
+- `4c9e49f` — `[HW05] feat(skill): add performance testing workflow skills`
+- `1136e8c` — `[HW05] test: complete M1 coupon workflow baseline`
+
+Local report `BUG-FR12-001` và raw authorization evidence đã nằm trong commit M1. Việc phát hiện/triage bug thuộc M1 vì nó xuất hiện khi verify contract và quyền admin. Native screenshot + public GitHub Issue là lifecycle tiếp theo của bug: nên hoàn tất sớm, nhưng không chặn đóng M1 hoặc bắt đầu M2.
+
+Mình chưa tạo GitHub Issue vì còn cần screenshot thật và xác nhận trước thao tác công khai. Audit log của interaction commit này cũng đã được commit riêng. Không push; các thay đổi ngoài HW05 được giữ nguyên.
+```
+
+---

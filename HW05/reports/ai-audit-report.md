@@ -375,20 +375,78 @@ public GitHub Issue.
 
 ---
 
+## Entry #6
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 10:06 PM 22/11/2026 |
+| **Artifact type** | Commit Agent Skills/M1 artifacts và quyết định lifecycle `BUG-FR12-001` |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+commit skill, commit các file cần thiết (đã có) cho submission. Có cần tạo bug FR-12 để done luôn M1 không, hay là việc của M khác
+```
+
+### (2) AI Output
+
+```text
+Đã commit các artifact HW05 cần thiết:
+
+- `4c9e49f` — `[HW05] feat(skill): add performance testing workflow skills`
+- `1136e8c` — `[HW05] test: complete M1 coupon workflow baseline`
+
+Local report `BUG-FR12-001` và raw authorization evidence đã nằm trong commit M1. Việc phát hiện/triage bug thuộc M1 vì nó xuất hiện khi verify contract và quyền admin. Native screenshot + public GitHub Issue là lifecycle tiếp theo của bug: nên hoàn tất sớm, nhưng không chặn đóng M1 hoặc bắt đầu M2.
+
+Mình chưa tạo GitHub Issue vì còn cần screenshot thật và xác nhận trước thao tác công khai. Audit log của interaction commit này cũng đã được commit riêng. Không push; các thay đổi ngoài HW05 được giữ nguyên.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Hai commit tách đúng trách nhiệm: reusable skills và M1 execution artifacts. Báo cáo bug cục
+bộ cùng raw evidence được commit theo thời điểm phát hiện, giữ chronology thật. Tuy nhiên
+public issue chưa có native screenshot và sinh viên chưa xác nhận thao tác công khai, nên
+không thể xem lifecycle bug là hoàn tất.
+
+### (5) Student Fix
+
+Giữ M1 ở trạng thái complete với known defect; không trì hoãn M2. Sinh viên cần capture
+screenshot request/response thật, review severity `Major / P1`, rồi xác nhận tạo GitHub Issue.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 5 | 100% |
+| Tổng entry đã audit | 6 | 100% |
 | VALID | 0 | 0% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 5 | 100% |
+| INCOMPLETE | 6 | 100% |
 
 ## 5. Kết luận
 
-Kế hoạch, scope và M1 đã có positive smoke evidence cùng data/JMeter validation. Quá trình
-review đã bắt được lỗi script do AI tạo và một defect FR-12 thật của SUT. M1 kỹ thuật đã đóng;
-sinh viên vẫn cần review audit verdict và hoàn tất screenshot/GitHub lifecycle của bug.
+Kế hoạch, scope và M1 đã có positive smoke evidence cùng data/JMeter validation và lịch sử
+commit tách biệt. Quá trình review đã bắt được lỗi script do AI tạo và một defect FR-12 thật
+của SUT. M1 kỹ thuật đã đóng; sinh viên vẫn cần review audit verdict và hoàn tất
+screenshot/GitHub lifecycle của bug.
 
 ## 6. Mandatory Disclosure
 
