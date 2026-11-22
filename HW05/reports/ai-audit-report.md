@@ -174,20 +174,221 @@ và cập nhật verdict dựa trên execution evidence.
 
 ---
 
+## Entry #3
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 9:28 PM 22/11/2026 |
+| **Artifact type** | M1 — contract map, collision-free CSV model, smoke runner và environment baseline |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+- SKILL.md: Software-testing/HW05/.agents/skills/ai-audit-log/SKILL.md
+
+## My request:
+commit với prefix [HW05], sau đó bắt đầu thực hiện M1
+```
+
+### (2) AI Output
+
+```text
+Đã commit `b0f83ad` với message `[HW05] docs: add performance testing plan and preflight checklist`; không push.
+
+M1 đã hoàn tất phần contract, data model, environment baseline và positive smoke:
+
+- Workflow 6 request PASS; coupon count `4 → 5 → 4`, cleanup thành công.
+- CSV có 1.000 rows, 1.000 suffix duy nhất, 0 malformed rows.
+- Đã tạo smoke/data scripts, JMeter properties, README và báo cáo M1.
+- Backend đã dừng; không lưu password/JWT trong deliverable.
+
+Blocker trước M2: chưa tìm thấy Apache JMeter trên `PATH` hoặc các thư mục cài đặt phổ biến. Negative admin-role authorization check cũng được ghi lại để xác minh trước graded runs.
+
+Các thay đổi M1 chưa commit và chưa push, chờ review.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Contract đã được đối chiếu với source/API spec/FR-17 và positive smoke có evidence thật.
+Validation cũng phát hiện output AI ban đầu sai ở hai điểm: generator export
+`OrderedDictionary` thay vì sáu cột CSV, và smoke script có lỗi PowerShell interpolation tại
+`$couponId:`. Hai lỗi đã được sửa, sau đó script parse sạch và CSV đạt 1.000/1.000 row duy
+nhất. Tuy nhiên chưa thể gắn `VALID` vì sinh viên chưa review và JMeter chưa sẵn sàng cho M2.
+
+### (5) Student Fix
+
+Đã thêm `[pscustomobject]` trước ordered hashtable, đổi interpolation thành `${couponId}:`,
+regenerate CSV và chạy lại smoke. Sinh viên cần review M1, cung cấp/cài JMeter và xác nhận
+negative admin-role check trước graded runs.
+
+---
+
+## Entry #4
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 9:36 PM 22/11/2026 |
+| **Artifact type** | Git noise triage, EShop `.gitignore` và hướng dẫn cài/validate JMeter |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+- SKILL.md: Software-testing/HW05/.agents/skills/ai-audit-log/SKILL.md
+
+## My request:
+mình thấy git đang 1K+ file. gitignore nếu cần nhé. Và chỉ mình JMeter sao để pass, mình nhớ từng cài cái đó rồi, không nhớ đã xóa hay chưa
+```
+
+### (2) AI Output
+
+```text
+Đã xử lý phần 1K+ file: nguyên nhân là `CSC13003-eshop/backend/node_modules/` với 1.794 file untracked. Mình thêm `node_modules/` vào `.gitignore` của repo EShop; status giảm từ 1.803 xuống 10 dòng. Không ignore database hoặc evidence HW05.
+
+JMeter hiện không còn trên máy ở các vị trí đã kiểm tra. Java 17 đã đạt yêu cầu; để pass:
+
+1. Tải **binary ZIP** `apache-jmeter-5.6.3.zip` từ [Apache JMeter](https://jmeter.apache.org/download_jmeter.cgi).
+2. Giải nén vào `C:\tools\apache-jmeter-5.6.3`.
+3. Chạy trong PowerShell:
+
+   ```powershell
+   $env:JAVA_HOME = 'C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot'
+   $env:JMETER_HOME = 'C:\tools\apache-jmeter-5.6.3'
+   $env:Path = "$env:JMETER_HOME\bin;$env:JAVA_HOME\bin;$env:Path"
+   Test-Path "$env:JMETER_HOME\bin\jmeter.bat"
+   & "$env:JMETER_HOME\bin\jmeter.bat" --version
+   ```
+
+Pass khi lệnh đầu trả `True` và lệnh sau in `Apache JMeter 5.6.3`. JDK 17 hiện có tương thích vì JMeter yêu cầu Java 8+. Graded runs sẽ dùng CLI/non-GUI theo [hướng dẫn chính thức](https://jmeter.apache.org/usermanual/get-started.html).
+
+Hướng dẫn đầy đủ đã lưu ở `Software-testing/HW05/reports/jmeter-setup.md`. `.gitignore` và các thay đổi M1 hiện chưa commit, chưa push.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Kết luận về Git dựa trên số đếm trực tiếp: 1.794/1.803 status entries là
+`backend/node_modules`, và rule mới làm số dòng còn 10 mà không che file tracked. Hướng dẫn
+JMeter dựa trên tài liệu Apache chính thức và JDK 17 thực tế trên máy. Tuy nhiên chưa thể
+gắn `VALID` cho đến khi sinh viên tải ZIP, kiểm tra hash và chạy `jmeter.bat --version`.
+
+### (5) Student Fix
+
+Đã giới hạn `.gitignore` ở `node_modules/`, không ignore database/JTL/HTML. Sinh viên cần
+cài JMeter theo guide và gửi output version để cập nhật M1 baseline cùng verdict.
+
+---
+
+## Entry #5
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 9:59 PM 22/11/2026 |
+| **Artifact type** | M1 closure — JMeter validation, negative authorization evidence và bug draft |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+JMeter đã được setup thành công:
+
+- JMeter: `5.6.3`
+- `JMETER_HOME`: `C:\Users\X1 Carbon\apache-jmeter-5.6.3`
+- `JAVA_HOME`: `C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot`
+- Đã thêm JMeter `bin` vào User PATH.
+- Đã xác nhận lệnh `jmeter -v` chạy được.
+
+Done M1 chưa
+```
+
+### (2) AI Output
+
+```text
+Rồi, **M1 đã hoàn tất**.
+
+- JMeter 5.6.3 đã được xác minh bằng `C:\Users\X1 Carbon\apache-jmeter-5.6.3\bin\jmeter.bat -v` với JDK 17.
+- Positive coupon workflow PASS đủ 6 request; count `4 → 5 → 4`, cleanup thành công.
+- CSV đạt 1.000 rows, 1.000 suffix duy nhất, 0 malformed rows.
+- Contract, hardware/toolchain baseline, scripts và evidence đã được ghi đầy đủ.
+- Negative authorization check phát hiện `BUG-FR12-001`: role `user` gọi `POST /api/admin/coupons` vẫn nhận HTTP 200. Coupon test đã được xóa và backend đã dừng.
+
+M2 có thể bắt đầu. Riêng bug FR-12 còn cần native screenshot và GitHub Issue trước submission; mình chưa tạo public issue khi chưa có xác nhận của bạn.
+
+Các thay đổi M1 hiện chưa commit và chưa push.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+JMeter 5.6.3 đã chạy thật qua đường dẫn cài đặt, positive smoke và CSV validation đều có
+evidence. Negative authorization check dùng tài khoản role `user` cho kết quả HTTP 200,
+cleanup thành công và tái hiện đúng thiếu sót middleware nhìn thấy trong source. M1 đủ điều
+kiện kỹ thuật để đóng, nhưng bug report chưa có native screenshot/GitHub Issue và sinh viên
+chưa review verdict cuối.
+
+### (5) Student Fix
+
+Đã cập nhật PLAN/README/M1 baseline, lưu raw authorization evidence, thêm reproduction script
+và draft `BUG-FR12-001`. Sinh viên cần capture screenshot thật và xác nhận trước khi tạo
+public GitHub Issue.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 2 | 100% |
+| Tổng entry đã audit | 5 | 100% |
 | VALID | 0 | 0% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 2 | 100% |
+| INCOMPLETE | 5 | 100% |
 
 ## 5. Kết luận
 
-Kế hoạch và scope Coupon Management đã được đối chiếu với đề, source SUT và danh sách
-workflow của nhóm, nhưng vẫn cần sinh viên xác nhận cùng smoke execution trước khi chuyển
-sang thiết kế workload.
+Kế hoạch, scope và M1 đã có positive smoke evidence cùng data/JMeter validation. Quá trình
+review đã bắt được lỗi script do AI tạo và một defect FR-12 thật của SUT. M1 kỹ thuật đã đóng;
+sinh viên vẫn cần review audit verdict và hoàn tất screenshot/GitHub lifecycle của bug.
 
 ## 6. Mandatory Disclosure
 

@@ -46,8 +46,6 @@ API endpoints:\
 Chưa commit và không push. Các thay đổi sẵn có trong hai repo được giữ nguyên.
 ```
 
----
-
 ## [2] OpenAI Codex — 9:16 PM 22/11/2026
 
 **Prompt:**
@@ -108,6 +106,131 @@ POST /api/login, GET /api/products, GET /api/products?search=${keyword}, GET /ap
 Các endpoint dùng đúng contract hiện có: `POST /api/login`, `GET /api/coupons`, `POST /api/admin/coupons`, `DELETE /api/admin/coupons/${couponId}`. PLAN và checklist đã được cập nhật; Dashboard và Update Coupon được bỏ vì SUT/API spec/FR-17 không có hai operation này.
 
 Chưa commit và không push.
+```
+
+---
+
+## [3] OpenAI Codex — 9:28 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+- SKILL.md: Software-testing/HW05/.agents/skills/ai-audit-log/SKILL.md
+
+## My request:
+commit với prefix [HW05], sau đó bắt đầu thực hiện M1
+```
+
+**Output:**
+
+```text
+Đã commit `b0f83ad` với message `[HW05] docs: add performance testing plan and preflight checklist`; không push.
+
+M1 đã hoàn tất phần contract, data model, environment baseline và positive smoke:
+
+- Workflow 6 request PASS; coupon count `4 → 5 → 4`, cleanup thành công.
+- CSV có 1.000 rows, 1.000 suffix duy nhất, 0 malformed rows.
+- Đã tạo smoke/data scripts, JMeter properties, README và báo cáo M1.
+- Backend đã dừng; không lưu password/JWT trong deliverable.
+
+Blocker trước M2: chưa tìm thấy Apache JMeter trên `PATH` hoặc các thư mục cài đặt phổ biến. Negative admin-role authorization check cũng được ghi lại để xác minh trước graded runs.
+
+Các thay đổi M1 chưa commit và chưa push, chờ review.
+```
+
+---
+
+## [4] OpenAI Codex — 9:36 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+- SKILL.md: Software-testing/HW05/.agents/skills/ai-audit-log/SKILL.md
+
+## My request:
+mình thấy git đang 1K+ file. gitignore nếu cần nhé. Và chỉ mình JMeter sao để pass, mình nhớ từng cài cái đó rồi, không nhớ đã xóa hay chưa
+```
+
+**Output:**
+
+```text
+Đã xử lý phần 1K+ file: nguyên nhân là `CSC13003-eshop/backend/node_modules/` với 1.794 file untracked. Mình thêm `node_modules/` vào `.gitignore` của repo EShop; status giảm từ 1.803 xuống 10 dòng. Không ignore database hoặc evidence HW05.
+
+JMeter hiện không còn trên máy ở các vị trí đã kiểm tra. Java 17 đã đạt yêu cầu; để pass:
+
+1. Tải **binary ZIP** `apache-jmeter-5.6.3.zip` từ [Apache JMeter](https://jmeter.apache.org/download_jmeter.cgi).
+2. Giải nén vào `C:\tools\apache-jmeter-5.6.3`.
+3. Chạy trong PowerShell:
+
+   ```powershell
+   $env:JAVA_HOME = 'C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot'
+   $env:JMETER_HOME = 'C:\tools\apache-jmeter-5.6.3'
+   $env:Path = "$env:JMETER_HOME\bin;$env:JAVA_HOME\bin;$env:Path"
+   Test-Path "$env:JMETER_HOME\bin\jmeter.bat"
+   & "$env:JMETER_HOME\bin\jmeter.bat" --version
+   ```
+
+Pass khi lệnh đầu trả `True` và lệnh sau in `Apache JMeter 5.6.3`. JDK 17 hiện có tương thích vì JMeter yêu cầu Java 8+. Graded runs sẽ dùng CLI/non-GUI theo [hướng dẫn chính thức](https://jmeter.apache.org/usermanual/get-started.html).
+
+Hướng dẫn đầy đủ đã lưu ở `Software-testing/HW05/reports/jmeter-setup.md`. `.gitignore` và các thay đổi M1 hiện chưa commit, chưa push.
+```
+
+---
+
+## [5] OpenAI Codex — 9:59 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+JMeter đã được setup thành công:
+
+- JMeter: `5.6.3`
+- `JMETER_HOME`: `C:\Users\X1 Carbon\apache-jmeter-5.6.3`
+- `JAVA_HOME`: `C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot`
+- Đã thêm JMeter `bin` vào User PATH.
+- Đã xác nhận lệnh `jmeter -v` chạy được.
+
+Done M1 chưa
+```
+
+**Output:**
+
+```text
+Rồi, **M1 đã hoàn tất**.
+
+- JMeter 5.6.3 đã được xác minh bằng `C:\Users\X1 Carbon\apache-jmeter-5.6.3\bin\jmeter.bat -v` với JDK 17.
+- Positive coupon workflow PASS đủ 6 request; count `4 → 5 → 4`, cleanup thành công.
+- CSV đạt 1.000 rows, 1.000 suffix duy nhất, 0 malformed rows.
+- Contract, hardware/toolchain baseline, scripts và evidence đã được ghi đầy đủ.
+- Negative authorization check phát hiện `BUG-FR12-001`: role `user` gọi `POST /api/admin/coupons` vẫn nhận HTTP 200. Coupon test đã được xóa và backend đã dừng.
+
+M2 có thể bắt đầu. Riêng bug FR-12 còn cần native screenshot và GitHub Issue trước submission; mình chưa tạo public issue khi chưa có xác nhận của bạn.
+
+Các thay đổi M1 hiện chưa commit và chưa push.
 ```
 
 ---

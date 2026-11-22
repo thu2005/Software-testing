@@ -83,6 +83,11 @@ evidence.
 
 ### M1 — Baseline, contract và data model
 
+**Trạng thái:** Hoàn tất ngày 22/11/2026. Positive smoke PASS với sáu request, coupon count
+`4 → 5 → 4`, cleanup verified; CSV có 1.000 row duy nhất và 0 row sai schema. JMeter 5.6.3
+đã chạy thành công với JDK 17. Negative authorization check phát hiện `BUG-FR12-001`:
+role `user` tạo coupon qua admin endpoint và nhận HTTP 200; test data đã cleanup.
+
 **Mục tiêu:** chốt một workflow có thể chạy đúng trên SUT trước khi tạo tải.
 
 - Đối chiếu PDF, `README.md`, `api_specification.md`, backend routes và frontend calls.

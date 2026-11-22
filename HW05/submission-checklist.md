@@ -6,27 +6,30 @@
 ## 1. Scope và traceability
 
 - [ ] Mọi output HW05 nằm trong `Software-testing/HW05/`.
-- [ ] Coupon Management không trùng ba workflow Products/Checkout, Category Management
+- [x] Coupon Management không trùng ba workflow Products/Checkout, Category Management
       và Admin Orders/User Management của các thành viên khác.
 - [ ] Cùng một end-to-end workflow được dùng cho Load, Stress và Spike.
-- [ ] Workflow bao phủ auth-heavy, read-heavy và transactional.
-- [ ] Contract table khớp source/branch SUT thực tế, gồm method, path, auth, payload,
+- [x] Workflow bao phủ auth-heavy, read-heavy và transactional.
+- [x] Contract table khớp source/branch SUT thực tế, gồm method, path, auth, payload,
       response, extractor và expected status của từng sampler.
-- [ ] Workflow chỉ dùng contract có thật: `POST /api/login`, `GET /api/coupons`,
+- [x] Workflow chỉ dùng contract có thật: `POST /api/login`, `GET /api/coupons`,
       `POST /api/admin/coupons`, `DELETE /api/admin/coupons/${couponId}`.
-- [ ] Report giải thích vì sao bỏ Dashboard/Update: source, API spec và FR-17 hiện không có
+- [x] Report giải thích vì sao bỏ Dashboard/Update: source, API spec và FR-17 hiện không có
       hai operation này; không tự sửa SUT để khớp workflow giả định.
-- [ ] SUT branch/commit, dirty-tree caveat và base URL được ghi trong report.
+- [x] SUT branch/commit, dirty-tree caveat và base URL được ghi trong report.
 
 ## 2. Data-driven workflow và test-plan quality
 
-- [ ] CSV parameterize credential/coupon payload và có header/schema rõ ràng.
-- [ ] Mỗi concurrent iteration có coupon code riêng; không recycle mutable row.
+- [x] CSV parameterize coupon payload và có header/schema rõ ràng; credential được cấp lúc
+      chạy để không lưu password trong deliverable.
+- [x] Mỗi iteration có coupon suffix riêng; data model quy định `recycle=false`,
+      `stopThread=true`, `shareMode.all` cho JMeter CSV Data Set.
 - [ ] Create extract JSON `id` vào biến `couponId`; Delete dùng ID của cùng iteration/thread.
 - [ ] Mọi sampler có HTTP assertion và assertion nội dung phù hợp.
 - [ ] Mọi extractor có failure sentinel; không còn silent extraction failure.
 - [ ] Authorization header dùng JWT được extract từ Login, không hardcode token.
-- [ ] GET sau Create chứng minh coupon tồn tại; GET sau Delete chứng minh cleanup thành công.
+- [x] Smoke evidence: GET sau Create chứng minh coupon tồn tại; GET sau Delete chứng minh
+      cleanup thành công. JMeter assertions sẽ được kiểm tra riêng ở M2.
 - [ ] Account lockout/state reset được xử lý và ghi lại giữa các run khi cần.
 - [ ] Các thông số threads/VU, ramp-up, duration và think-time có calibration evidence và
       justification, không copy nguyên template.

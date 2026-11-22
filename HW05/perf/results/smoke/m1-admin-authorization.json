@@ -1,0 +1,12 @@
+﻿{
+    "executedAt":  "2026-11-22T21:57:08.2817603+07:00",
+    "baseUrl":  "http://localhost:3000",
+    "accountRole":  "user",
+    "request":  "POST /api/admin/coupons",
+    "expectedStatus":  "401 or 403",
+    "actualStatus":  200,
+    "responseBody":  "{\"message\":\"Coupon created\",\"id\":6}",
+    "createdCouponId":  6,
+    "cleanupVerified":  true,
+    "result":  "FAIL_ACCESS_CONTROL"
+}

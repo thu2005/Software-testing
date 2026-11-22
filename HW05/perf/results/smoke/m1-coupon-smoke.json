@@ -1,0 +1,46 @@
+﻿{
+    "executedAt":  "2026-11-22T21:26:01.6907131+07:00",
+    "baseUrl":  "http://localhost:3000",
+    "workflow":  "Admin Login -\u003e Coupons List -\u003e Create Coupon -\u003e Verify Coupons List -\u003e Delete Coupon -\u003e Verify Deletion",
+    "couponCode":  "H5M1202611221426013881",
+    "couponId":  5,
+    "counts":  {
+                   "before":  4,
+                   "afterCreate":  5,
+                   "afterDelete":  4
+               },
+    "cleanupVerified":  true,
+    "steps":  [
+                  {
+                      "name":  "POST /api/login",
+                      "success":  true,
+                      "elapsedMs":  109
+                  },
+                  {
+                      "name":  "GET /api/coupons (baseline)",
+                      "success":  true,
+                      "elapsedMs":  25
+                  },
+                  {
+                      "name":  "POST /api/admin/coupons",
+                      "success":  true,
+                      "elapsedMs":  24
+                  },
+                  {
+                      "name":  "GET /api/coupons (verify create)",
+                      "success":  true,
+                      "elapsedMs":  6
+                  },
+                  {
+                      "name":  "DELETE /api/admin/coupons/:id",
+                      "success":  true,
+                      "elapsedMs":  21
+                  },
+                  {
+                      "name":  "GET /api/coupons (verify delete)",
+                      "success":  true,
+                      "elapsedMs":  5
+                  }
+              ],
+    "result":  "PASS"
+}
