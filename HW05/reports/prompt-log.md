@@ -423,3 +423,32 @@ chỉ cần đăng nhập github.com trong Chrome rồi yêu cầu retry, hoặc
 ```
 
 ---
+
+## [12] OpenAI Codex — 10:44 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+plugins github không push image, vậy gh thì push được hả để mình cài nó
+```
+
+**Output:**
+
+```text
+Có. GitHub CLI hiện hỗ trợ `gh issue comment --attach <file>` để upload ảnh/video vào issue;
+đây là upload attachment, không phải `git push`. Máy hiện có WinGet shim `gh.exe` bị hỏng,
+nên cần reinstall/upgrade GitHub CLI rồi chạy `gh auth login`. Sau đó có thể dùng `--attach`
+để đưa native JMeter PNG vào issue #65.
+```
+
+---

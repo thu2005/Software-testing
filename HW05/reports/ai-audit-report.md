@@ -664,14 +664,57 @@ Sinh viên đăng nhập `github.com` trong Chrome đang mở, sau đó yêu c�
 
 ---
 
+## Entry #12
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex + official GitHub CLI documentation |
+| **Timestamp**     | 10:44 PM 22/11/2026 |
+| **Artifact type** | Correction về khả năng upload issue attachment bằng GitHub CLI |
+
+**Full prompt:**
+
+```text
+plugins github không push image, vậy gh thì push được hả để mình cài nó
+```
+
+### (2) AI Output
+
+```text
+Có. GitHub CLI hiện hỗ trợ `gh issue comment --attach <file>` để upload ảnh/video vào issue;
+đây là upload attachment, không phải `git push`. Máy hiện có WinGet shim `gh.exe` bị hỏng,
+nên cần reinstall/upgrade GitHub CLI rồi chạy `gh auth login`. Sau đó có thể dùng `--attach`
+để đưa native JMeter PNG vào issue #65.
+```
+
+### (3) Verdict
+
+**`VALID`**
+
+### (4) Reasoning
+
+Tài liệu chính thức hiện tại của GitHub CLI ghi rõ `gh issue comment` có cờ `--attach` để
+upload ảnh hoặc video và chèn URL asset vào comment. Kiểm tra máy cho thấy `gh.exe` trỏ tới
+WinGet link nhưng không chạy được, nên kết luận cần repair/reinstall là phù hợp. Attachment
+upload không cập nhật Git ref và không phải thao tác `git push`.
+
+### (5) Student Fix
+
+Sửa hiểu nhầm trước đó: giới hạn thuộc GitHub connector đang dùng, không áp dụng cho GitHub
+CLI hiện tại. Cài/repair `gh`, đăng nhập bằng web và dùng `--attach` cho PNG thật.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 11 | 100% |
-| VALID | 1 | 9.1% |
-| INVALID | 2 | 18.2% |
-| INCOMPLETE | 8 | 72.7% |
+| Tổng entry đã audit | 12 | 100% |
+| VALID | 2 | 16.7% |
+| INVALID | 2 | 16.7% |
+| INCOMPLETE | 8 | 66.7% |
 
 ## 5. Kết luận
 
@@ -679,8 +722,8 @@ Kế hoạch, scope và M1 đã có positive smoke evidence cùng data/JMeter va
 commit tách biệt. Quá trình review đã bắt được lỗi script do AI tạo và một defect FR-12 thật
 của SUT. M1 kỹ thuật đã đóng và bug được theo dõi bằng
 [CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65). Native JMeter
-PNG và raw JTL đã có; PNG còn cần được kéo thủ công vào issue do connector không hỗ trợ binary
-attachment.
+PNG và raw JTL đã có; connector không hỗ trợ upload binary, nhưng GitHub CLI hiện có thể
+upload PNG bằng `gh issue comment --attach` sau khi CLI được repair và xác thực.
 
 ## 6. Mandatory Disclosure
 
