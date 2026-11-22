@@ -41,7 +41,8 @@ Management, or Admin Orders/User Management workflows.
   in the M1 baseline.
 - JMeter 5.6.3: verified at `C:\Users\X1 Carbon\apache-jmeter-5.6.3` with JDK 17.
 - Access-control finding: a non-admin user can create coupons through an admin endpoint;
-  evidence is retained as `BUG-FR12-001`, and the test coupon was cleaned up.
+  evidence is retained as `BUG-FR12-001`, the test coupon was cleaned up, and the defect is
+  tracked in [CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65).
 
 ## Working documents
 

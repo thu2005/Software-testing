@@ -143,4 +143,5 @@ at runtime; the JWT is extracted from the login response.
       coupon cleanup verified.
 
 M1 is complete. M2 calibration may begin; `BUG-FR12-001` remains an open functional defect
-whose screenshot/GitHub Issue lifecycle is handled separately from the performance runs.
+tracked in [CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65).
+Its native screenshot still needs to be attached separately from the performance runs.

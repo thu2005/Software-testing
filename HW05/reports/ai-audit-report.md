@@ -479,19 +479,18 @@ Sau khi `gh auth status` báo đăng nhập thành công, nhắn mình retry. M�
 
 ### (3) Verdict
 
-**`INCOMPLETE`**
+**`INVALID`**
 
 ### (4) Reasoning
 
-Repo và duplicate check đều đúng, nhưng write call bị GitHub integration từ chối bằng HTTP
-403. GitHub CLI fallback cũng không thể dùng vì chưa có authenticated host. Không được claim
-issue thành công hoặc tạo URL giả khi external mutation chưa xảy ra.
+Không có issue rỗng hoặc URL giả được tạo, nhưng repo và duplicate check không đúng: thao
+tác đã nhắm vào repo bài tập `thu2005/Software-testing` thay vì repo SUT
+`thu2005/CSC13003_eshop`. Vì vậy kết luận connector thiếu quyền Issues write là sai.
 
 ### (5) Student Fix
 
-Sinh viên cần cấp `Issues: write` cho connector hoặc chạy `gh auth login` với git protocol
-SSH, sau đó yêu cầu retry. Không cần push code để tạo issue; evidence links sẽ resolve sau
-khi sinh viên tự push các commit hiện có.
+Agent phải lấy đúng GitHub remote từ `CSC13003-eshop`, kiểm tra duplicate và tạo issue trên
+`thu2005/CSC13003_eshop` bằng connector đã được cấp quyền.
 
 ---
 
@@ -520,18 +519,58 @@ The GitHub plugin retried issue creation on `thu2005/Software-testing` and recei
 
 ### (3) Verdict
 
-**`INCOMPLETE`**
+**`INVALID`**
 
 ### (4) Reasoning
 
-The connector can identify the repository, but GitHub rejects the mutation because the app
-installation lacks `Issues: write`. Repository access and Codex low-risk-action approval do
-not grant this GitHub permission. No duplicate or partial issue was created.
+The mutation correctly failed without creating a duplicate, but the retry targeted the
+course repo `thu2005/Software-testing`. The defect belongs to the SUT repository
+`thu2005/CSC13003_eshop`, which was the repository authorized by the student. Therefore the
+permission diagnosis was incorrect.
 
 ### (5) Student Fix
 
-Reconnect or update the GitHub app installation, select `thu2005/Software-testing`, and grant
-read/write access to Issues. Then request another retry through the plugin.
+Use the EShop remote to derive `thu2005/CSC13003_eshop`, check for duplicates there, and
+create the issue through the connected GitHub plugin.
+
+---
+
+## [9] Correct repository and create GitHub Issue — 10:18 PM 22/11/2026
+
+### (1) Prompt & Purpose
+
+| Field | Value |
+|---|---|
+| **Tool / Model** | OpenAI Codex |
+| **Purpose** | Correct issue ownership and create the defect on the SUT repository |
+| **Artifact type** | GitHub Issue plus local evidence reconciliation |
+
+**Full prompt:**
+
+```text
+bug đó có phải của repo Eshop không, vì chỉ có issue trên repo CSC13003-eshop thôi nha, bạn lưu ý, mình chỉ cấp quyền trên đó
+```
+
+### (2) AI Output
+
+```text
+Confirmed that the defect belongs to EShop, verified the local remote as
+`thu2005/CSC13003_eshop`, checked for duplicates, and created GitHub Issue #65 successfully.
+```
+
+### (3) Verdict
+
+**`VALID`**
+
+### (4) Reasoning
+
+The repository was derived from the SUT's actual Git remote, duplicate search returned no
+matching issue, and post-creation search verified issue #65 with the expected title and body.
+The local report now records the correct cause of the earlier 403 responses.
+
+### (5) Student Fix
+
+Attach a native JMeter or Postman request/response screenshot to issue #65 before submission.
 
 ---
 
@@ -539,17 +578,18 @@ read/write access to Issues. Then request another retry through the plugin.
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 8 | 100% |
-| VALID | 0 | 0% |
-| INVALID | 0 | 0% |
-| INCOMPLETE | 8 | 100% |
+| Tổng entry đã audit | 9 | 100% |
+| VALID | 1 | 11.1% |
+| INVALID | 2 | 22.2% |
+| INCOMPLETE | 6 | 66.7% |
 
 ## 5. Kết luận
 
 Kế hoạch, scope và M1 đã có positive smoke evidence cùng data/JMeter validation và lịch sử
 commit tách biệt. Quá trình review đã bắt được lỗi script do AI tạo và một defect FR-12 thật
-của SUT. M1 kỹ thuật đã đóng; GitHub lifecycle của bug đang chờ quyền Issues write hoặc
-GitHub CLI authentication, cùng native screenshot.
+của SUT. M1 kỹ thuật đã đóng và bug được theo dõi bằng
+[CSC13003_eshop issue #65](https://github.com/thu2005/CSC13003_eshop/issues/65). Native
+request/response screenshot vẫn cần bổ sung trước submission.
 
 ## 6. Mandatory Disclosure
 

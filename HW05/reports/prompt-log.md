@@ -335,3 +335,30 @@ No issue was created.
 ```
 
 ---
+
+## [9] OpenAI Codex — 10:18 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+bug đó có phải của repo Eshop không, vì chỉ có issue trên repo CSC13003-eshop thôi nha, bạn lưu ý, mình chỉ cấp quyền trên đó
+```
+
+**Output:**
+
+```text
+Đúng. Bug thuộc SUT EShop. Hai lần trước đã nhắm nhầm repo bài tập. GitHub Issue #65 đã
+được tạo thành công trên `thu2005/CSC13003_eshop` và local HW05 evidence đã được cập nhật.
+```
+
+---
