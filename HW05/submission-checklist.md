@@ -1,0 +1,128 @@
+# HW05 Submission / Preflight Checklist
+
+> Chỉ đánh dấu `[x]` sau khi đã mở file/link và đối chiếu evidence thật. Checklist này
+> không thay thế deliverable và không cho phép đánh dấu trước một run chưa thực hiện.
+
+## 1. Scope và traceability
+
+- [ ] Mọi output HW05 nằm trong `Software-testing/HW05/`.
+- [ ] Coupon Management không trùng ba workflow Products/Checkout, Category Management
+      và Admin Orders/User Management của các thành viên khác.
+- [ ] Cùng một end-to-end workflow được dùng cho Load, Stress và Spike.
+- [ ] Workflow bao phủ auth-heavy, read-heavy và transactional.
+- [ ] Contract table khớp source/branch SUT thực tế, gồm method, path, auth, payload,
+      response, extractor và expected status của từng sampler.
+- [ ] Workflow chỉ dùng contract có thật: `POST /api/login`, `GET /api/coupons`,
+      `POST /api/admin/coupons`, `DELETE /api/admin/coupons/${couponId}`.
+- [ ] Report giải thích vì sao bỏ Dashboard/Update: source, API spec và FR-17 hiện không có
+      hai operation này; không tự sửa SUT để khớp workflow giả định.
+- [ ] SUT branch/commit, dirty-tree caveat và base URL được ghi trong report.
+
+## 2. Data-driven workflow và test-plan quality
+
+- [ ] CSV parameterize credential/coupon payload và có header/schema rõ ràng.
+- [ ] Mỗi concurrent iteration có coupon code riêng; không recycle mutable row.
+- [ ] Create extract JSON `id` vào biến `couponId`; Delete dùng ID của cùng iteration/thread.
+- [ ] Mọi sampler có HTTP assertion và assertion nội dung phù hợp.
+- [ ] Mọi extractor có failure sentinel; không còn silent extraction failure.
+- [ ] Authorization header dùng JWT được extract từ Login, không hardcode token.
+- [ ] GET sau Create chứng minh coupon tồn tại; GET sau Delete chứng minh cleanup thành công.
+- [ ] Account lockout/state reset được xử lý và ghi lại giữa các run khi cần.
+- [ ] Các thông số threads/VU, ramp-up, duration và think-time có calibration evidence và
+      justification, không copy nguyên template.
+- [ ] Không còn `{{...}}`, placeholder sống hoặc hardcoded execution date trong plan.
+
+## 3. Load / Stress / Spike plans
+
+- [ ] Có đúng ba graded plans: Load, Stress và Spike.
+- [ ] Tên file đúng `23120170_{ScenarioType}_{YYYYMMDD}.jmx`, với ngày chạy thật.
+- [ ] Ba plan dùng ba listener/report type khác nhau, không lặp.
+- [ ] Load thể hiện sustained workload ổn định dưới knee.
+- [ ] Stress tăng tải theo bậc và cho phép xác định degradation/break point.
+- [ ] Spike có burst và recovery window rõ ràng.
+- [ ] Cả ba JMX parse được, mở được trong JMeter và smoke-run thành công.
+- [ ] Human review ghi rõ AI sai/thiếu gì về workload, assertion, lockout hoặc data model,
+      nguyên nhân và cách sửa.
+
+## 4. Execution evidence
+
+- [ ] Load, Stress và Spike đều được chạy non-GUI bằng runner có kiểm soát.
+- [ ] Mỗi graded run có raw `.jtl` đầy đủ và không rỗng.
+- [ ] Mỗi graded run có HTML report folder mở được.
+- [ ] Mỗi graded run có JMeter log và resource-monitor CSV có dữ liệu.
+- [ ] Mỗi graded run có screenshot JMeter/tool và backend resource usage trong cùng frame.
+- [ ] Có hardware screenshot/report và spec table; hostname nhất quán với bài trước.
+- [ ] Không run nào bị sleep/hibernate hoặc có gap timeline không giải thích được.
+- [ ] `EXTRACTION_FAILED = 0`, CSV không cạn và cleanup không collision ở các run được dùng.
+- [ ] Analyzer tái tạo per-label p50/p95/p99, throughput và error rate từ từng raw JTL.
+- [ ] Run manifest liên kết đúng JMX, JTL, HTML, resource CSV, screenshot và thời gian chạy.
+- [ ] Test/harness/data error đã được loại khỏi bug SUT và được rerun nếu cần.
+
+## 5. Endurance và issues
+
+- [ ] Endurance/soak chạy thực tế khoảng 10–15 phút ở sustained load.
+- [ ] Báo cáo concrete threshold: maximum stable RPS, p95, error rate, CPU và memory ceiling.
+- [ ] Endurance threshold được chứng minh bằng raw JTL/resource evidence, không suy đoán.
+- [ ] Bug/performance issue thật có Markdown report, screenshot, raw JTL row/metric và
+      matching GitHub Issue với labels phù hợp.
+- [ ] Không tạo bug cho CSV exhaustion, extractor lỗi, lockout do plan, SUT tắt hoặc harness
+      saturation.
+- [ ] Nếu không có issue thật, report nói rõ kết quả thay vì tạo issue giả.
+
+## 6. Task 2 — AI analysis và misinterpretation hunt
+
+- [ ] AI đã phân tích raw JTL, không chỉ screenshot/graph/summary copy-paste.
+- [ ] Threshold do AI đề xuất được lưu nguyên output và được human review.
+- [ ] Mỗi misinterpretation ghi claim của AI, giá trị đúng, sampler/run/JTL nguồn và giải thích.
+- [ ] Mọi số trong main report tái tính được từ raw logs trong sai số làm tròn.
+- [ ] Các optimization do AI đề xuất được phân loại feasible / cần kiểm chứng / hallucinated
+      và có reasoning dựa trên kiến trúc SUT.
+- [ ] Không claim optimization đã cải thiện performance nếu chưa có before/after experiment.
+
+## 7. Task 3, Agent Skill và video
+
+- [ ] Continuous performance-testing proposal có trigger theo commit/change/risk.
+- [ ] Proposal có p95 baseline/regression gate, confirmation run và artifact retention.
+- [ ] Có flow chart hợp lệ và discussion về cost, runtime, noise và false alarms.
+- [ ] `perf-test-workflow` skill phản ánh workflow đã kiểm chứng, không chứa claim giả.
+- [ ] Có demo Agent Skill end-to-end trên một endpoint group.
+- [ ] Video YouTube ở chế độ unlisted, tổng thời lượng ít nhất 6 phút.
+- [ ] Video có narration tiếng Việt của sinh viên và cho thấy tool + resource monitor cùng frame.
+- [ ] Link video mở được từ README và main report.
+
+## 8. AI evidence
+
+- [ ] `reports/prompt-log.md` ghi nguyên văn mọi prompt/response theo thứ tự thời gian.
+- [ ] `reports/ai-audit-report.md` audit các artifact/quyết định quan trọng với Tool,
+      Timestamp, Prompt, Output, Verdict, Reasoning và Student Fix.
+- [ ] Verdict phản ánh human review thật; không tự động gắn `VALID`.
+- [ ] Summary counts/percentages của AI Audit khớp toàn bộ entry.
+- [ ] AI Audit có mandatory disclosure, conclusion và signature/student confirmation.
+- [ ] `reports/ai-critique.md` dài 200–300 words, bám lỗi/thiếu sót cụ thể trong audit.
+- [ ] AI Audit Report và AI Critique có cả Markdown và PDF, export lại sau chỉnh sửa cuối.
+
+## 9. Report, Git và repository
+
+- [ ] `reports/main-report.md` bao phủ process, ba scenario, endurance, Task 2, Task 3,
+      limitation và conclusion; PDF khớp bản Markdown cuối.
+- [ ] README có public GitHub repository link, self-assessment table và test summary:
+      scenarios, endpoint groups, endurance threshold, số bugs/issues và demo link.
+- [ ] Có commit thật theo các milestone/scenario/analysis/proposal; không backdate/amend để
+      giả lập quy trình.
+- [ ] `git-log.txt` được export từ lịch sử thật sau commit cuối cần nộp.
+- [ ] Agent không push; sinh viên tự push qua SSH và xác nhận public links sau khi push.
+- [ ] Không commit secret/JWT, credential cá nhân, database runtime, dependency folder hoặc
+      evidence ngoài scope.
+
+## 10. Final package
+
+- [ ] Đã mở lại Markdown, PDF, JMX, JTL, HTML reports, CSV, screenshots và video links.
+- [ ] Tên/date/scenario nhất quán giữa JMX, JTL, HTML, manifest, screenshot và report.
+- [ ] Không còn TODO bắt buộc, placeholder sống, broken link hoặc claim không có evidence.
+- [ ] ZIP chứa main report MD+PDF, ba JMX, ba raw JTL, ba HTML report folders, data files,
+      resource/hardware evidence, README, video link, AI Audit/Critique MD+PDF, Git log,
+      bug evidence nếu có và supporting materials.
+- [ ] Tên ZIP đúng `23120170_HW05_AI_Performance_<grade>.zip`, trong đó grade là ba chữ số
+      từ `000` đến `100`.
+- [ ] ZIP giải nén và mở được; self-assessed grade trong filename khớp README.
+- [ ] Sinh viên đã push bằng SSH, kiểm tra public repository, rồi tự nộp đúng file lên Moodle.

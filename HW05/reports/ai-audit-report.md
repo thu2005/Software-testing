@@ -1,0 +1,200 @@
+# AI Audit Report (AI-02)
+
+## 1. Thông tin Sinh viên
+
+| Trường | Nội dung |
+|---|---|
+| Họ và tên | Nguyễn Đoàn Xuân Thu |
+| MSSV | 23120170 |
+| Lớp / Khoá | CQ2023/31 |
+| Ngày làm bài | 22/11/2026 |
+| Công cụ AI | OpenAI Codex |
+
+## 2. Hướng dẫn
+
+Báo cáo này lưu các interaction AI tạo artifact hoặc quyết định quan trọng cho HW05. Prompt
+và output được giữ nguyên văn; `Verdict`, `Reasoning` và `Student Fix` phải phản ánh review
+thật của sinh viên. Raw interaction đầy đủ nằm trong `reports/prompt-log.md`.
+
+## 3. Audit Entries
+
+## Entry #1
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 8:59 PM 22/11/2026 |
+| **Artifact type** | Khởi tạo kế hoạch milestone và submission preflight checklist cho HW05 |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+- SKILL.md: Software-testing/HW05/.agents/skills/ai-audit-log/SKILL.md
+
+## My request:
+[2026.HW05.Performance Testing_En.pdf](<Software-testing/2026.HW05.Performance Testing_En.pdf>) là đề bài homework 5. Chúng ta làm workflow: Workflow:\
+Admin Login -> Admin Dashboard / Coupons List -> Create Coupon -> Update Coupon -> Delete Coupon\
+\
+API endpoints:\
+\- POST /api/login\
+\- GET /api/admin/dashboard\
+\- GET /api/coupons\
+\- POST /api/coupons\
+\- PUT /api/coupons/${couponId}\
+\- DELETE /api/coupons/${couponId}\
+\
+3 nhóm API:\
+\- Auth-heavy: Admin Login\
+\- Read-heavy: Admin Dashboard, Coupons List\
+\- Transactional: Create / Update / Delete Coupon
+@CSC13003-eshop/ là repo EShop. @Software-testing/ là repo bài tập course này. Mọi output của HW05 đều làm trong @Software-testing/HW05/. Như cách các HW trước đã làm (có thể tham khảo thử). Tạo PLAN như cách HW03 đã làm, PLAN gọn và follow các milestone đủ lớn, không quá lắt nhắt. checklist submission nữa. Đối với commit, mình có connect plugin github trong codex, commit bằng cái đó, không push, vì mình dùng SSH.
+```
+
+### (2) AI Output
+
+```text
+Đã tạo PLAN và submission checklist cho HW05 trong `Software-testing/HW05/`, đồng thời khởi tạo hai log AI bắt buộc theo skill cục bộ.
+
+Điểm cần chốt trước M2: source SUT hiện không có `GET /api/admin/dashboard` hoặc Coupon Update; Create/Delete đang dùng `/api/admin/coupons`. Mình đã đặt contract verification thành quality gate M1 để không tạo test plan dựa trên endpoint không tồn tại.
+
+Chưa commit và không push. Các thay đổi sẵn có trong hai repo được giữ nguyên.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+PLAN và checklist đã được đối chiếu với đề HW05 và source SUT, đồng thời phát hiện contract
+gap thay vì giả định endpoint tồn tại. Tuy nhiên sinh viên chưa review/chấp thuận artifact ở
+thời điểm khởi tạo log, nên chưa đủ cơ sở gắn `VALID`.
+
+### (5) Student Fix
+
+Sinh viên cần review M1–M6, xác nhận cách xử lý Dashboard/Coupon Update và cập nhật verdict
+cùng Student Fix sau khi chốt contract thực tế.
+
+---
+
+## Entry #2
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 9:16 PM 22/11/2026 |
+| **Artifact type** | Chọn workflow không trùng nhóm và chuẩn hóa scope theo contract SUT |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+- SKILL.md: Software-testing/HW05/.agents/skills/ai-audit-log/SKILL.md
+
+## My request:
+workflow các thành viên trước đã chọn, chọn sao cho tránh trùng nhé:&#x20;
+
+1\. Login → Products List → Products Search → Product Detail → Add to Cart → Checkout\
+POST /api/login, GET /api/products, GET /api/products?search=${keyword}, GET /api/products/${productId}, POST /api/cart, POST /api/checkout
+
+2. Workflow:\
+   Admin Login → Categories List → Products List → Create Category → Update Category → Delete Category\
+   API endpoints:\
+   &#x20;   POST /api/login\
+   &#x20;   GET /api/categories\
+   &#x20;   GET /api/products\
+   &#x20;   POST /api/categories\
+   &#x20;   PUT /api/categories/${categoryId}\
+   &#x20;   DELETE /api/categories/${categoryId}\
+   3 nhóm API:\
+   &#x20;   Auth-heavy: Admin Login\
+   &#x20;   Read-heavy: Categories List, Products List\
+   &#x20;   Transactional: Create / Update / Delete Category
+3. &#x20;luồng Admin Order & User Management nha:                                                          \
+   &#x20;                                                                                                                  \
+   &#x20;   Workflow:                                                                                                      \
+   &#x20;   Admin Login -> View Admin Orders List -> View Users List -> Update Order Status                                \
+   &#x20;                                                                                                                  \
+   &#x20;   API endpoints:                                                                                                 \
+   &#x20;   \- POST /api/login                                                                                              \
+   &#x20;   \- GET /api/admin/orders                                                                                        \
+   &#x20;   \- GET /api/admin/users                                                                                         \
+   &#x20;   \- PUT /api/admin/orders/${orderId}/status                                                                      \
+   &#x20;                                                                                                                  \
+   &#x20;   3 nhóm API:                                                                                                    \
+   &#x20;   \- Auth-heavy: Admin Login (POST /api/login)                                                                    \
+   &#x20;   \- Read-heavy: Orders List (GET /api/admin/orders), Users List (GET /api/admin/users)                           \
+   &#x20;   \- Transactional: Update Order Status (PUT /api/admin/orders/${orderId}/status - FR-10 / FR-18)\
+```
+
+### (2) AI Output
+
+```text
+Đã chốt workflow Coupon Management vì không trùng ba scope của các thành viên khác:
+
+`Admin Login → Coupons List → Create Coupon → Verify Coupons List → Delete Coupon → Verify Deletion`
+
+Các endpoint dùng đúng contract hiện có: `POST /api/login`, `GET /api/coupons`, `POST /api/admin/coupons`, `DELETE /api/admin/coupons/${couponId}`. PLAN và checklist đã được cập nhật; Dashboard và Update Coupon được bỏ vì SUT/API spec/FR-17 không có hai operation này.
+
+Chưa commit và không push.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Coupon Management tách biệt với Products/Checkout, Category Management và Admin
+Orders/User Management. Endpoint đã được đối chiếu trực tiếp với backend routes,
+`api_specification.md` và FR-17. Tuy nhiên sinh viên vẫn cần xác nhận lựa chọn scope cuối
+cùng trước khi dùng nó để generate ba graded plan.
+
+### (5) Student Fix
+
+Sinh viên xác nhận workflow Coupon Management đã chọn; sau đó smoke-test toàn bộ sequence
+và cập nhật verdict dựa trên execution evidence.
+
+---
+
+## 4. Tổng hợp độ chính xác của AI
+
+| Chỉ số | Số lượng | Tỷ lệ |
+|---|---:|---:|
+| Tổng entry đã audit | 2 | 100% |
+| VALID | 0 | 0% |
+| INVALID | 0 | 0% |
+| INCOMPLETE | 2 | 100% |
+
+## 5. Kết luận
+
+Kế hoạch và scope Coupon Management đã được đối chiếu với đề, source SUT và danh sách
+workflow của nhóm, nhưng vẫn cần sinh viên xác nhận cùng smoke execution trước khi chuyển
+sang thiết kế workload.
+
+## 6. Mandatory Disclosure
+
+I use AI tools for the following tasks: lập kế hoạch thực hiện HW05, xây dựng checklist
+submission và hỗ trợ các bước thiết kế, phân tích performance testing sẽ được audit tiếp.
+
+## 7. Xác nhận
+
+- Sinh viên review: **Chưa xác nhận**
+- Chữ ký / ngày xác nhận: **Chưa có**
