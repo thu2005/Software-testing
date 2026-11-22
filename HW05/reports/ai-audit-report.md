@@ -495,14 +495,54 @@ khi sinh viên tự push các commit hiện có.
 
 ---
 
+## [8] Retry tạo GitHub Issue bằng connected plugin — 10:14 PM 22/11/2026
+
+### (1) Prompt & Purpose
+
+| Field | Value |
+|---|---|
+| **Tool / Model** | OpenAI Codex |
+| **Purpose** | Retry tạo public GitHub Issue từ local `BUG-FR12-001` |
+| **Artifact type** | External issue creation attempt |
+
+**Full prompt:**
+
+```text
+bạn tạo bằng plugin Github mình đã connect trong codex và cấp quyền với repo đó nhé
+```
+
+### (2) AI Output
+
+```text
+The GitHub plugin retried issue creation on `thu2005/Software-testing` and received HTTP 403:
+`Resource not accessible by integration`. No issue was created.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+The connector can identify the repository, but GitHub rejects the mutation because the app
+installation lacks `Issues: write`. Repository access and Codex low-risk-action approval do
+not grant this GitHub permission. No duplicate or partial issue was created.
+
+### (5) Student Fix
+
+Reconnect or update the GitHub app installation, select `thu2005/Software-testing`, and grant
+read/write access to Issues. Then request another retry through the plugin.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 7 | 100% |
+| Tổng entry đã audit | 8 | 100% |
 | VALID | 0 | 0% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 7 | 100% |
+| INCOMPLETE | 8 | 100% |
 
 ## 5. Kết luận
 

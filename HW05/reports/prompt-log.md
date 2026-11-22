@@ -306,3 +306,32 @@ Sau khi `gh auth status` báo đăng nhập thành công, nhắn mình retry. M�
 ```
 
 ---
+
+## [8] OpenAI Codex — 10:14 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+bạn tạo bằng plugin Github mình đã connect trong codex và cấp quyền với repo đó nhé
+```
+
+**Output:**
+
+```text
+GitHub plugin was retried directly against `thu2005/Software-testing`, but issue creation
+still returned HTTP 403: `Resource not accessible by integration`. Repository selection
+alone is insufficient because the GitHub App installation does not have `Issues: write`.
+No issue was created.
+```
+
+---
