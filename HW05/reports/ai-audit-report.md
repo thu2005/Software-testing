@@ -432,21 +432,84 @@ screenshot request/response thật, review severity `Major / P1`, rồi xác nh�
 
 ---
 
+## Entry #7
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex + GitHub connector |
+| **Timestamp**     | 10:10 PM 22/11/2026 |
+| **Artifact type** | Attempt tạo GitHub Issue cho `BUG-FR12-001` |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+mình cho phép bạn tạo github issue
+```
+
+### (2) AI Output
+
+```text
+Chưa tạo được GitHub Issue.
+
+- GitHub connector trả HTTP 403: integration hiện không có quyền `Issues: write`.
+- GitHub CLI 2.103.3 đã cài nhưng chưa đăng nhập.
+- Không có issue rỗng/trùng được tạo; local `BUG-FR12-001` và raw evidence vẫn an toàn.
+
+Bạn chạy trong terminal của mình:
+
+```powershell
+gh auth login --hostname github.com --git-protocol ssh --web
+gh auth status
+```
+
+Sau khi `gh auth status` báo đăng nhập thành công, nhắn mình retry. Mình sẽ tạo issue `[BUG][Admin] BUG-FR12-001 — Tài khoản thường có thể tạo coupon qua API Admin`, không push code. Screenshot thật vẫn cần bổ sung sau; issue body đã ghi rõ evidence links chỉ resolve sau khi bạn tự push bằng SSH.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Repo và duplicate check đều đúng, nhưng write call bị GitHub integration từ chối bằng HTTP
+403. GitHub CLI fallback cũng không thể dùng vì chưa có authenticated host. Không được claim
+issue thành công hoặc tạo URL giả khi external mutation chưa xảy ra.
+
+### (5) Student Fix
+
+Sinh viên cần cấp `Issues: write` cho connector hoặc chạy `gh auth login` với git protocol
+SSH, sau đó yêu cầu retry. Không cần push code để tạo issue; evidence links sẽ resolve sau
+khi sinh viên tự push các commit hiện có.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 6 | 100% |
+| Tổng entry đã audit | 7 | 100% |
 | VALID | 0 | 0% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 6 | 100% |
+| INCOMPLETE | 7 | 100% |
 
 ## 5. Kết luận
 
 Kế hoạch, scope và M1 đã có positive smoke evidence cùng data/JMeter validation và lịch sử
 commit tách biệt. Quá trình review đã bắt được lỗi script do AI tạo và một defect FR-12 thật
-của SUT. M1 kỹ thuật đã đóng; sinh viên vẫn cần review audit verdict và hoàn tất
-screenshot/GitHub lifecycle của bug.
+của SUT. M1 kỹ thuật đã đóng; GitHub lifecycle của bug đang chờ quyền Issues write hoặc
+GitHub CLI authentication, cùng native screenshot.
 
 ## 6. Mandatory Disclosure
 

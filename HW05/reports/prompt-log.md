@@ -267,3 +267,42 @@ Mình chưa tạo GitHub Issue vì còn cần screenshot thật và xác nhận 
 ```
 
 ---
+
+## [7] OpenAI Codex — 10:10 PM 22/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- AuthContext.jsx: CSC13003-eshop/frontend-web/src/context/AuthContext.jsx
+- git-log.txt: Software-testing/HW03/git-log.txt
+- SKILL.md: Software-testing/HW05/.agents/skills/prompt-log/SKILL.md
+- SKILL.md: Software-testing/HW05/.agents/skills/perf-test-workflow/SKILL.md
+- journey.jmx.template: Software-testing/HW05/.agents/skills/perf-test-workflow/templates/journey.jmx.template
+
+## My request:
+mình cho phép bạn tạo github issue
+```
+
+**Output:**
+
+```text
+Chưa tạo được GitHub Issue.
+
+- GitHub connector trả HTTP 403: integration hiện không có quyền `Issues: write`.
+- GitHub CLI 2.103.3 đã cài nhưng chưa đăng nhập.
+- Không có issue rỗng/trùng được tạo; local `BUG-FR12-001` và raw evidence vẫn an toàn.
+
+Bạn chạy trong terminal của mình:
+
+```powershell
+gh auth login --hostname github.com --git-protocol ssh --web
+gh auth status
+```
+
+Sau khi `gh auth status` báo đăng nhập thành công, nhắn mình retry. Mình sẽ tạo issue `[BUG][Admin] BUG-FR12-001 — Tài khoản thường có thể tạo coupon qua API Admin`, không push code. Screenshot thật vẫn cần bổ sung sau; issue body đã ghi rõ evidence links chỉ resolve sau khi bạn tự push bằng SSH.
+```
+
+---
