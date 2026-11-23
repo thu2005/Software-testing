@@ -820,3 +820,57 @@ git-log.txt được refresh để chứa commit M6 và commit bằng một comm
 ```
 
 ---
+
+## [26] OpenAI Codex — 10:19 AM 23/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m5-agent-skill-demo-guide.md: Software-testing/HW05/reports/m5-agent-skill-demo-guide.md
+- proposal.md: Software-testing/HW05/continuous-testing/proposal.md
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+mình đã review, commit. bạn xem ok chưa. không tự zip file nhé mình sẽ tự zip
+```
+
+**Output:**
+
+```text
+Ổn rồi — M6 đạt conditional pass; không còn blocker nội dung/evidence trước bước ZIP thủ công.
+
+- Bốn scenario đủ JMX/JTL/log/HTML/resource/analyzer/screenshot, JMX parse PASS, `EXTRACTION_FAILED = 0`.
+- Ba PDF đọc được; AI Critique 286 từ; 28 local link không gãy; không phát hiện JWT/password trong execution evidence.
+- Hai ảnh hardware thật hiển thị `DESKTOP-S4URBC7`, Windows 11 Pro, Lenovo 20XW00QNUS, i7-1185G7 và 32 GB RAM.
+- Public repo, hai video và GitHub issue đều trả HTTP 200.
+- Lịch sử Git hợp lệ: M6 content ở `418a02a`, metadata refresh ở `1db985a`; không amend/backdate.
+
+Bạn chỉ còn tự tạo/giải nén kiểm tra `23120170_HW05_AI_Performance_100.zip`, sau đó push và nộp Moodle. Khi ZIP, hãy dùng danh sách trong [submission-checklist.md](/D:/testing/CSC13003/Software-testing/HW05/submission-checklist.md) và loại `HW05/jmeter.log` vì đây là log root untracked, không thuộc bộ graded evidence.
+
+Theo policy audit, mình vừa append lần review này vào `prompt-log.md`, `ai-audit-report.md` và export lại `ai-audit-report.pdf`; ba file đó hiện cần một commit cuối của bạn. Mình không tạo ZIP, không commit và không push.
+```
+
+---
+
+## [27] OpenAI Codex — 10:30 AM 23/11/2026
+
+**Prompt:**
+
+```text
+bạn check ai-audit, sao những phần student fix hiện tại vẫn đang chờ sinh viên
+```
+
+**Output:**
+
+```text
+Đúng là các Student Fix cũ đang mô tả hành động tương lai dù những việc đó đã hoàn tất. Các mục
+được đổi sang trạng thái thực tế: contract/scope đã chốt, JMeter đã cài, M1 đã review, issue #65
+và attachment đã hoàn thành, hardware/M6/commit/Git log/PDF đã hoàn thành. Verdict lịch sử được
+giữ nguyên vì phản ánh chất lượng output ban đầu. Không còn Student Fix chứa “chờ sinh viên”,
+“sinh viên cần/sẽ” hoặc pending; ZIP/push chỉ được ghi là bước submission ngoài correction.
+```
+
+---

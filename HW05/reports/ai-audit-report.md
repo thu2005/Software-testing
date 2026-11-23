@@ -81,8 +81,9 @@ thời điểm khởi tạo log, nên chưa đủ cơ sở gắn `VALID`.
 
 ### (5) Student Fix
 
-Sinh viên cần review M1–M6, xác nhận cách xử lý Dashboard/Coupon Update và cập nhật verdict
-cùng Student Fix sau khi chốt contract thực tế.
+Đã review M1–M6 và chốt contract thực tế: Dashboard/Update Coupon bị loại vì không tồn tại
+trong source/API spec/FR-17; Coupon Management được dùng xuyên suốt. Verdict gốc vẫn
+`INCOMPLETE` để phản ánh trạng thái output tại thời điểm Entry #1.
 
 ---
 
@@ -169,8 +170,8 @@ cùng trước khi dùng nó để generate ba graded plan.
 
 ### (5) Student Fix
 
-Sinh viên xác nhận workflow Coupon Management đã chọn; sau đó smoke-test toàn bộ sequence
-và cập nhật verdict dựa trên execution evidence.
+Đã xác nhận workflow Coupon Management, smoke-test toàn bộ sequence và hoàn thành bốn graded
+run với raw evidence. Không cần hành động review bổ sung cho scope này.
 
 ---
 
@@ -231,9 +232,8 @@ nhất. Tuy nhiên chưa thể gắn `VALID` vì sinh viên chưa review và JMe
 
 ### (5) Student Fix
 
-Đã thêm `[pscustomobject]` trước ordered hashtable, đổi interpolation thành `${couponId}:`,
-regenerate CSV và chạy lại smoke. Sinh viên cần review M1, cung cấp/cài JMeter và xác nhận
-negative admin-role check trước graded runs.
+Đã thêm `[pscustomobject]`, sửa interpolation `${couponId}:`, regenerate CSV và chạy lại smoke.
+JMeter 5.6.3 đã được cài/xác minh; M1 và negative admin-role check đã review trước graded runs.
 
 ---
 
@@ -300,8 +300,8 @@ gắn `VALID` cho đến khi sinh viên tải ZIP, kiểm tra hash và chạy `j
 
 ### (5) Student Fix
 
-Đã giới hạn `.gitignore` ở `node_modules/`, không ignore database/JTL/HTML. Sinh viên cần
-cài JMeter theo guide và gửi output version để cập nhật M1 baseline cùng verdict.
+Đã giới hạn `.gitignore` ở `node_modules/`, không ignore database/JTL/HTML. JMeter 5.6.3 và
+OpenJDK 17 đã được xác minh bằng execution thật và ghi vào M1 baseline.
 
 ---
 
@@ -369,9 +369,8 @@ chưa review verdict cuối.
 
 ### (5) Student Fix
 
-Đã cập nhật PLAN/README/M1 baseline, lưu raw authorization evidence, thêm reproduction script
-và draft `BUG-FR12-001`. Sinh viên cần capture screenshot thật và xác nhận trước khi tạo
-public GitHub Issue.
+Đã cập nhật PLAN/README/M1 baseline, lưu raw authorization evidence, reproduction script và
+native screenshot. Public issue #65 đã được tạo trên repo SUT và evidence PNG đã được đính kèm.
 
 ---
 
@@ -427,8 +426,8 @@ không thể xem lifecycle bug là hoàn tất.
 
 ### (5) Student Fix
 
-Giữ M1 ở trạng thái complete với known defect; không trì hoãn M2. Sinh viên cần capture
-screenshot request/response thật, review severity `Major / P1`, rồi xác nhận tạo GitHub Issue.
+M1 được giữ complete với known defect; severity `Major / P1` đã review. Screenshot thật,
+GitHub issue #65 và attachment comment đã hoàn tất trước submission.
 
 ---
 
@@ -570,7 +569,8 @@ The local report now records the correct cause of the earlier 403 responses.
 
 ### (5) Student Fix
 
-Attach a native JMeter or Postman request/response screenshot to issue #65 before submission.
+Native JMeter screenshot was attached to issue #65 in
+[comment `7081654450`](https://github.com/thu2005/CSC13003_eshop/issues/65#issuecomment-7081654450).
 
 ---
 
@@ -614,9 +614,9 @@ thêm được comment văn bản, không có thao tác upload binary attachment
 
 ### (5) Student Fix
 
-Giữ nguyên evidence thật và comment đã tạo. Sinh viên cần kéo file
-`perf/results/screenshots/BUG-FR12-001-jmeter.png` vào issue #65 để hoàn tất attachment; không
-tạo ảnh thay thế bằng AI.
+Giữ nguyên evidence thật, sau đó upload
+`perf/results/screenshots/BUG-FR12-001-jmeter.png` bằng GitHub CLI vào issue #65. Không tạo ảnh
+thay thế bằng AI; attachment công khai đã được kiểm tra lại.
 
 ---
 
@@ -659,8 +659,8 @@ tự động nhập thông tin đăng nhập của sinh viên.
 
 ### (5) Student Fix
 
-Sinh viên đăng nhập `github.com` trong Chrome đang mở, sau đó yêu cầu agent retry; hoặc kéo
-`perf/results/screenshots/BUG-FR12-001-jmeter.png` trực tiếp vào issue #65.
+Không dùng browser token hay tự động đăng nhập. Phương án cuối dùng GitHub CLI đã xác thực để
+upload PNG thật vào issue #65; attachment hoàn tất và có URL comment đối chiếu được.
 
 ---
 
@@ -1340,8 +1340,9 @@ sinh viên, và lịch sử Git chưa thể chứa commit M6 trước khi sinh v
 
 ### (5) Student Fix
 
-Chờ sinh viên bổ sung ảnh hardware thật có hostname, review M6 và commit. Sau đó phải refresh
-`git-log.txt`, cập nhật confirmation/signature, export lại PDF và chỉ tạo ZIP khi preflight đạt.
+Đã chụp System Information và `dxdiag` thật có hostname, review/commit M6 tại `418a02a`, refresh
+`git-log.txt`, cập nhật confirmation và export lại ba PDF A4. Preflight hiện đạt conditional pass;
+chỉ còn packaging/push là bước submission, không phải correction của Entry #23.
 
 ### (6) Human Confirmation — 23/11/2026
 
@@ -1354,14 +1355,78 @@ commit/Git-log refresh had not occurred at the time of the output.
 
 ---
 
+## Entry #24
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 10:19 AM 23/11/2026 |
+| **Artifact type** | M6 — final post-commit evidence and submission-readiness review |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m5-agent-skill-demo-guide.md: Software-testing/HW05/reports/m5-agent-skill-demo-guide.md
+- proposal.md: Software-testing/HW05/continuous-testing/proposal.md
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+mình đã review, commit. bạn xem ok chưa. không tự zip file nhé mình sẽ tự zip
+```
+
+### (2) AI Output
+
+```text
+Ổn rồi — M6 đạt conditional pass; không còn blocker nội dung/evidence trước bước ZIP thủ công.
+
+- Bốn scenario đủ JMX/JTL/log/HTML/resource/analyzer/screenshot, JMX parse PASS, `EXTRACTION_FAILED = 0`.
+- Ba PDF đọc được; AI Critique 286 từ; 28 local link không gãy; không phát hiện JWT/password trong execution evidence.
+- Hai ảnh hardware thật hiển thị `DESKTOP-S4URBC7`, Windows 11 Pro, Lenovo 20XW00QNUS, i7-1185G7 và 32 GB RAM.
+- Public repo, hai video và GitHub issue đều trả HTTP 200.
+- Lịch sử Git hợp lệ: M6 content ở `418a02a`, metadata refresh ở `1db985a`; không amend/backdate.
+
+Bạn chỉ còn tự tạo/giải nén kiểm tra `23120170_HW05_AI_Performance_100.zip`, sau đó push và nộp Moodle. Khi ZIP, hãy dùng danh sách trong [submission-checklist.md](/D:/testing/CSC13003/Software-testing/HW05/submission-checklist.md) và loại `HW05/jmeter.log` vì đây là log root untracked, không thuộc bộ graded evidence.
+
+Theo policy audit, mình vừa append lần review này vào `prompt-log.md`, `ai-audit-report.md` và export lại `ai-audit-report.pdf`; ba file đó hiện cần một commit cuối của bạn. Mình không tạo ZIP, không commit và không push.
+```
+
+### (3) Verdict
+
+**`VALID`**
+
+### (4) Reasoning
+
+Review sau commit kiểm tra lại artifact set, XML JMX, sentinel, secret pattern, local/external
+link, nội dung PDF, hardware PNG và lịch sử Git. Tất cả gate trong phạm vi trước ZIP đều đạt;
+bốn checkbox còn mở đúng là ZIP và push/submission do sinh viên tự thực hiện. File root
+`HW05/jmeter.log` được nhận diện là untracked và phải loại khỏi package thủ công.
+
+### (5) Student Fix
+
+Không cần sửa nội dung performance report. Review đã xác nhận allowlist phải loại
+`HW05/jmeter.log`; interaction đã được append vào hai log bắt buộc và AI Audit PDF đã export lại.
+ZIP/push/Moodle là thao tác submission còn lại, không phải `Student Fix` chưa hoàn thành.
+
+### (6) Human Confirmation — 23/11/2026
+
+**Student-confirmed review and commit before final Codex verification.** The student explicitly
+retains ownership of ZIP creation; Codex did not create, commit or push the package.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 23 | 100% |
-| VALID | 8 | 34.8% |
-| INVALID | 2 | 8.7% |
-| INCOMPLETE | 13 | 56.5% |
+| Tổng entry đã audit | 24 | 100% |
+| VALID | 9 | 37.5% |
+| INVALID | 2 | 8.3% |
+| INCOMPLETE | 13 | 54.2% |
 
 ## 5. Kết luận
 

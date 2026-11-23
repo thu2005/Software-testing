@@ -49,19 +49,15 @@ Management, or Admin Orders/User Management workflows.
 ## Working documents
 
 - [Execution plan](PLAN.md)
-- [Submission checklist](submission-checklist.md)
 - [M1 baseline](reports/m1-baseline.md)
-- [JMeter setup for this machine](reports/jmeter-setup.md)
 - [Prompt log](reports/prompt-log.md)
 - [AI audit report](reports/ai-audit-report.md)
-- [M3 manual run guide](reports/m3-run-guide.md)
 - [Run manifest](reports/run-manifest.md)
 - [M4 Endurance analysis](reports/m4-endurance-analysis.md)
 - [Continuous performance-testing proposal](continuous-testing/proposal.md)
-- [Agent Skill demo guide](reports/m5-agent-skill-demo-guide.md)
 - [Main report](reports/main-report.md)
 - [AI Critique](reports/ai-critique.md)
-- [M6 submission preflight](reports/m6-preflight.md)
+- [Video links](reports/video-links.md)
 
 ## Demo video
 
