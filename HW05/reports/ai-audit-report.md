@@ -1288,14 +1288,80 @@ open successfully, and the final demo guide records the corrected executable wor
 
 ---
 
+## Entry #23
+
+### (1) Prompt + Tool
+
+| Field             | Content |
+| ----------------- | ------- |
+| **Tool**          | OpenAI Codex |
+| **Timestamp**     | 6:20 AM 23/11/2026 |
+| **Artifact type** | M6 — main report, AI Critique, PDF export và submission preflight |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m5-agent-skill-demo-guide.md: Software-testing/HW05/reports/m5-agent-skill-demo-guide.md
+- proposal.md: Software-testing/HW05/continuous-testing/proposal.md
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+đã review, sửa, gắn link, commit. thực hiện M6
+```
+
+### (2) AI Output
+
+```text
+Đã hoàn tất phần M6 có thể thực hiện tự động; submission chưa đủ điều kiện tạo ZIP cuối.
+
+- [Main report](/D:/testing/CSC13003/Software-testing/HW05/reports/main-report.md) và PDF: tổng hợp workflow, ba graded scenario, Endurance, Task 2, Task 3, limitation và self-assessment 100/100 provisional.
+- [AI Critique](/D:/testing/CSC13003/Software-testing/HW05/reports/ai-critique.md) và PDF: 286 từ, bám các lỗi cụ thể trong audit.
+- AI Audit Report đã cập nhật và export PDF; [git-log.txt](/D:/testing/CSC13003/Software-testing/HW05/git-log.txt) phản ánh lịch sử thật đến commit M5.
+- [M6 preflight](/D:/testing/CSC13003/Software-testing/HW05/reports/m6-preflight.md): ghi đầy đủ check đã đạt và blocker còn lại.
+
+Preflight đã PASS cho bốn JMX, bốn bộ JTL/log/HTML/resource/analyzer/screenshot, sentinel bằng 0, local link không gãy, không có JWT literal, tên/date nhất quán; public repo, hai video và issue đều trả HTTP 200. Không commit/push và chưa tạo ZIP.
+
+Còn hai việc cần bạn làm: thêm ảnh hardware thật kiểu dxdiag/System Information có hostname vào `HW05/reports/screenshots/`, rồi review và commit M6. Sau đó nhắn `continue`; mình sẽ refresh `git-log.txt`, ký đóng audit/checklist theo xác nhận của bạn và tạo + giải nén kiểm tra `23120170_HW05_AI_Performance_100.zip`.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Main report truy ngược được tới analyzer, manifest và resource evidence; AI Critique đúng giới hạn
+286 từ và nêu lỗi theo entry cụ thể. Tuy nhiên AI không được phép tạo hardware screenshot thay
+sinh viên, và lịch sử Git chưa thể chứa commit M6 trước khi sinh viên review/commit. Vì vậy output
+đóng gói chưa thể coi là hoàn chỉnh hoặc tạo ZIP cuối.
+
+### (5) Student Fix
+
+Chờ sinh viên bổ sung ảnh hardware thật có hostname, review M6 và commit. Sau đó phải refresh
+`git-log.txt`, cập nhật confirmation/signature, export lại PDF và chỉ tạo ZIP khi preflight đạt.
+
+### (6) Human Confirmation — 23/11/2026
+
+**Student-requested Codex-assisted human review confirms the content after correction.** Metrics
+in the main report match the four analyzer outputs, AI Critique remains within 200–300 words,
+and two real Windows hardware screenshots now show hostname/specification. The evidence was
+captured from System Information and `dxdiag`; it was not synthesized. Entry #23 remains
+`INCOMPLETE` because the original output genuinely lacked that evidence and the final M6
+commit/Git-log refresh had not occurred at the time of the output.
+
+---
+
 ## 4. Tổng hợp độ chính xác của AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| Tổng entry đã audit | 22 | 100% |
-| VALID | 8 | 36.4% |
-| INVALID | 2 | 9.1% |
-| INCOMPLETE | 12 | 54.5% |
+| Tổng entry đã audit | 23 | 100% |
+| VALID | 8 | 34.8% |
+| INVALID | 2 | 8.7% |
+| INCOMPLETE | 13 | 56.5% |
 
 ## 5. Kết luận
 
@@ -1309,12 +1375,20 @@ PNG và raw JTL đã có; PNG đã được upload thành công bằng GitHub CL
 M2 đã hoàn tất sau calibration thật và nhiều vòng human review. Ba plan cuối dùng workload suy ra
 từ knee đo được, còn các run do harness/assertion sai đã bị loại và không được gán thành lỗi SUT.
 
+M3–M5 đã hoàn tất bằng graded raw evidence, Endurance analysis, continuous-testing proposal và
+hai video do sinh viên cung cấp. M6 đã có main report, AI Critique, preflight và hardware evidence
+thật. Verdict Entry #23 vẫn `INCOMPLETE` để phản ánh output ban đầu thiếu evidence; các bước còn
+lại theo thứ tự là commit M6, Git-log refresh, PDF/ZIP verification và student push/submission.
+
 ## 6. Mandatory Disclosure
 
-I use AI tools for the following tasks: lập kế hoạch thực hiện HW05, xây dựng checklist
-submission và hỗ trợ các bước thiết kế, phân tích performance testing sẽ được audit tiếp.
+I use AI tools for the following tasks: lập kế hoạch HW05, thiết kế/review JMeter và dữ liệu,
+phân tích raw JTL/resource evidence, audit misinterpretation, xây dựng continuous-testing proposal
+và Agent Skill, tổng hợp main report/AI Critique và kiểm tra submission preflight. Execution logs,
+execution screenshots và video không do AI tạo. Hardware PNG được AI hỗ trợ thao tác chụp trực
+tiếp từ System Information/`dxdiag` trên máy thật; nội dung ảnh không được sinh hoặc chỉnh sửa.
 
 ## 7. Xác nhận
 
-- Sinh viên review: **Chưa xác nhận**
-- Chữ ký / ngày xác nhận: **Chưa có**
+- Human review nội dung: **Hoàn tất theo yêu cầu của sinh viên ngày 23/11/2026**
+- Xác nhận cuối: **Nguyễn Đoàn Xuân Thu — yêu cầu kiểm tra và commit M6 ngày 23/11/2026**

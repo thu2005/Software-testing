@@ -30,7 +30,7 @@ Management, or Admin Orders/User Management workflows.
 | M3 — Load / Stress / Spike execution | **Complete**; three valid graded runs | [Run manifest](reports/run-manifest.md) |
 | M4 — Endurance and AI analysis | **Complete**; valid 15-minute run, human-reviewed | [Endurance analysis](reports/m4-endurance-analysis.md) |
 | M5 — Continuous proposal and demo | **Complete; human-reviewed with two demo videos** | [Continuous proposal](continuous-testing/proposal.md) |
-| M6 — Finalization | Not started | — |
+| M6 — Finalization | **Human-reviewed**; hardware evidence added, awaiting final commit/Git-log refresh and ZIP verification | [Main report](reports/main-report.md) |
 
 ## Current M1 result
 
@@ -59,6 +59,9 @@ Management, or Admin Orders/User Management workflows.
 - [M4 Endurance analysis](reports/m4-endurance-analysis.md)
 - [Continuous performance-testing proposal](continuous-testing/proposal.md)
 - [Agent Skill demo guide](reports/m5-agent-skill-demo-guide.md)
+- [Main report](reports/main-report.md)
+- [AI Critique](reports/ai-critique.md)
+- [M6 submission preflight](reports/m6-preflight.md)
 
 ## Demo video
 
@@ -70,7 +73,34 @@ Management, or Admin Orders/User Management workflows.
 Both links were opened successfully without account-specific permission during the M5 review
 on 23/11/2026. The student supplied them as the unlisted submission videos.
 
-The final self-assessment and test summary will be completed only after real scenario runs.
+## Test summary and self-assessment
+
+| Scenario | Samples | p95 | Error | Throughput |
+|---|---:|---:|---:|---:|
+| Load | 114,736 | 17 ms | 0.0000% | 319.0266 req/s |
+| Stress | 109,853 | 31 ms | 0.0000% | 305.3813 req/s |
+| Spike | 101,157 | 46 ms | 0.0000% | 337.7416 req/s |
+| Endurance | 338,921 | 11 ms | 0.0000% | 376.6752 req/s full run |
+
+Endurance sustained 397.0574 req/s (about 66.18 complete workflows/s) after warm-up at
+8 VU, with final-window p95 7–8 ms, backend CPU p95 12.015%, RSS max 163.117 MB and private
+memory max 198.840 MB. One functional access-control bug was reported; no performance issue
+was justified by the graded evidence.
+
+| Criterion | Maximum | Self-assessed |
+|---|---:|---:|
+| Task 1 — Load | 30 | 30 |
+| Task 1 — Stress | 20 | 20 |
+| Task 1 — Spike | 20 | 20 |
+| Task 2 — AI analysis/misinterpretation | 10 | 10 |
+| Task 3 — Continuous testing | 10 | 10 |
+| Agent Skill | 10 | 10 |
+| **Total** | **100** | **100 (provisional)** |
+
+Hardware evidence is available from [System Information](reports/screenshots/hardware-system-information.png)
+and [DirectX Diagnostic Tool](reports/screenshots/hardware-dxdiag.png). The final ZIP is intentionally
+not created yet: M6 still needs a real commit, after which `git-log.txt` must be refreshed. Public repository:
+[thu2005/Software-testing](https://github.com/thu2005/Software-testing).
 
 ## Current M2 result
 

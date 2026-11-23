@@ -1,0 +1,19 @@
+HW05 Git commit log — exported 23/11/2026 before the final M6 commit
+
+0e118fe	2026-11-23T05:30:51+07:00	thu	[HW05] feat: complete M5 continuous performance workflow
+3d699a7	2026-11-23T04:58:20+07:00	thu	[HW05] test: complete M4 endurance analysis
+77901c4	2026-11-23T01:45:56+07:00	thu	[HW05] test: complete M3 performance scenarios
+0b0f2e4	2026-11-23T00:08:48+07:00	thu	[HW05] test: finalize M2 calibration and test plans
+85798de	2026-11-22T22:55:10+07:00	thu	[HW05] docs: record FR12 evidence attachment
+61b2a19	2026-11-22T22:44:54+07:00	thu	[HW05] docs: correct GitHub CLI attachment guidance
+7ad0beb	2026-11-22T22:36:58+07:00	thu	[HW05] docs: audit image upload retry
+109605d	2026-11-22T22:31:26+07:00	thu	[HW05] test: add FR12 JMeter evidence
+95c46cc	2026-11-22T22:19:49+07:00	thu	[HW05] docs: link FR12 bug to EShop issue
+df5369d	2026-11-22T22:16:30+07:00	thu	[HW05] docs: record GitHub plugin issue retry
+1e79ff3	2026-11-22T22:11:37+07:00	thu	[HW05] docs: record blocked FR12 issue creation
+24581df	2026-11-22T22:07:05+07:00	thu	[HW05] docs: record M1 commits and bug triage
+1136e8c	2026-11-22T22:06:16+07:00	thu	[HW05] test: complete M1 coupon workflow baseline
+4c9e49f	2026-11-22T22:05:55+07:00	thu	[HW05] feat(skill): add performance testing workflow skills
+b0f83ad	2026-11-22T21:23:11+07:00	thu	[HW05] docs: add performance testing plan and preflight checklist
+
+Refresh this file after committing M6 so the final submission includes that real commit.

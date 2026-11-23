@@ -746,3 +746,77 @@ PLAN và demo guide. Không commit/push.
 ```
 
 ---
+
+## [23] OpenAI Codex — 6:20 AM 23/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- m5-agent-skill-demo-guide.md: Software-testing/HW05/reports/m5-agent-skill-demo-guide.md
+- proposal.md: Software-testing/HW05/continuous-testing/proposal.md
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+đã review, sửa, gắn link, commit. thực hiện M6
+```
+
+**Output:**
+
+```text
+Đã hoàn tất phần M6 có thể thực hiện tự động; submission chưa đủ điều kiện tạo ZIP cuối.
+
+- [Main report](/D:/testing/CSC13003/Software-testing/HW05/reports/main-report.md) và PDF: tổng hợp workflow, ba graded scenario, Endurance, Task 2, Task 3, limitation và self-assessment 100/100 provisional.
+- [AI Critique](/D:/testing/CSC13003/Software-testing/HW05/reports/ai-critique.md) và PDF: 286 từ, bám các lỗi cụ thể trong audit.
+- AI Audit Report đã cập nhật và export PDF; [git-log.txt](/D:/testing/CSC13003/Software-testing/HW05/git-log.txt) phản ánh lịch sử thật đến commit M5.
+- [M6 preflight](/D:/testing/CSC13003/Software-testing/HW05/reports/m6-preflight.md): ghi đầy đủ check đã đạt và blocker còn lại.
+
+Preflight đã PASS cho bốn JMX, bốn bộ JTL/log/HTML/resource/analyzer/screenshot, sentinel bằng 0, local link không gãy, không có JWT literal, tên/date nhất quán; public repo, hai video và issue đều trả HTTP 200. Không commit/push và chưa tạo ZIP.
+
+Còn hai việc cần bạn làm: thêm ảnh hardware thật kiểu dxdiag/System Information có hostname vào `HW05/reports/screenshots/`, rồi review và commit M6. Sau đó nhắn `continue`; mình sẽ refresh `git-log.txt`, ký đóng audit/checklist theo xác nhận của bạn và tạo + giải nén kiểm tra `23120170_HW05_AI_Performance_100.zip`.
+```
+
+---
+
+## [24] OpenAI Codex — 10:00 AM 23/11/2026
+
+**Prompt:**
+
+```text
+AI đã hoàn tất phần M6 có thể tự động và báo còn thiếu hardware screenshot cùng human review.
+Bạn đóng vai trò human review và sửa, chụp các ảnh cần thiết giúp mình.
+```
+
+**Output:**
+
+```text
+Human review đối chiếu main report với bốn analyzer output và kiểm tra AI Critique 286 từ.
+Hai evidence PNG thật được chụp trực tiếp từ Windows System Information và dxdiag; cùng hiển thị
+hostname DESKTOP-S4URBC7, còn dxdiag hiển thị Windows 11 Pro, Lenovo 20XW00QNUS,
+i7-1185G7 và 32768 MB RAM. Main report, README, PLAN, checklist, preflight và AI Audit được
+cập nhật. Entry #23 giữ verdict INCOMPLETE để phản ánh output ban đầu thiếu hardware evidence;
+bản đã sửa đạt conditional pass, còn chờ commit M6, refresh Git log và ZIP verification.
+```
+
+---
+
+## [25] OpenAI Codex — 10:15 AM 23/11/2026
+
+**Prompt:**
+
+```text
+check lại coi còn chỗ nào đang còn chờ human review không, nếu ổn rồi thì commit nhé
+```
+
+**Output:**
+
+```text
+Không còn blocker human review. Các verdict INCOMPLETE/chưa có trong AI Audit là lịch sử output
+và được giữ nguyên; provisional chỉ giới hạn threshold/self-assessment trước ZIP. Xác nhận cuối
+M6 và checkbox phạm vi output được chốt theo yêu cầu của sinh viên. M6 được commit riêng, sau đó
+git-log.txt được refresh để chứa commit M6 và commit bằng một commit metadata riêng. Không push.
+```
+
+---

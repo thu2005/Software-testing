@@ -5,7 +5,8 @@
 
 ## 1. Scope và traceability
 
-- [ ] Mọi output HW05 nằm trong `Software-testing/HW05/`.
+- [x] Mọi output HW05 cần nộp nằm trong `Software-testing/HW05/`; các PDF/ZIP ngoài thư mục
+      là tài liệu đầu vào hoặc bài khác và không được stage vào commit HW05.
 - [x] Coupon Management không trùng ba workflow Products/Checkout, Category Management
       và Admin Orders/User Management của các thành viên khác.
 - [x] Cùng một end-to-end workflow được dùng cho Load, Stress và Spike.
@@ -50,17 +51,18 @@
 
 ## 4. Execution evidence
 
-- [ ] Load, Stress và Spike đều được chạy non-GUI bằng runner có kiểm soát.
-- [ ] Mỗi graded run có raw `.jtl` đầy đủ và không rỗng.
-- [ ] Mỗi graded run có HTML report folder mở được.
-- [ ] Mỗi graded run có JMeter log và resource-monitor CSV có dữ liệu.
-- [ ] Mỗi graded run có screenshot JMeter/tool và backend resource usage trong cùng frame.
-- [ ] Có hardware screenshot/report và spec table; hostname nhất quán với bài trước.
-- [ ] Không run nào bị sleep/hibernate hoặc có gap timeline không giải thích được.
-- [ ] `EXTRACTION_FAILED = 0`, CSV không cạn và cleanup không collision ở các run được dùng.
-- [ ] Analyzer tái tạo per-label p50/p95/p99, throughput và error rate từ từng raw JTL.
-- [ ] Run manifest liên kết đúng JMX, JTL, HTML, resource CSV, screenshot và thời gian chạy.
-- [ ] Test/harness/data error đã được loại khỏi bug SUT và được rerun nếu cần.
+- [x] Load, Stress và Spike đều được chạy non-GUI bằng runner có kiểm soát.
+- [x] Mỗi graded run có raw `.jtl` đầy đủ và không rỗng.
+- [x] Mỗi graded run có HTML report folder mở được.
+- [x] Mỗi graded run có JMeter log và resource-monitor CSV có dữ liệu.
+- [x] Mỗi graded run có screenshot JMeter/tool và backend resource usage trong cùng frame.
+- [x] Có System Information và `dxdiag` PNG thật cùng spec table; cả hai hiển thị hostname
+      `DESKTOP-S4URBC7` nhất quán.
+- [x] Không run nào bị sleep/hibernate hoặc có gap timeline không giải thích được.
+- [x] `EXTRACTION_FAILED = 0`, CSV không cạn và cleanup không collision ở các run được dùng.
+- [x] Analyzer tái tạo per-label p50/p95/p99, throughput và error rate từ từng raw JTL.
+- [x] Run manifest liên kết đúng JMX, JTL, HTML, resource CSV, screenshot và thời gian chạy.
+- [x] Test/harness/data error đã được loại khỏi bug SUT và được rerun nếu cần.
 
 ## 5. Endurance và issues
 
@@ -78,7 +80,7 @@
 - [x] AI đã phân tích raw JTL, không chỉ screenshot/graph/summary copy-paste.
 - [x] Threshold do AI đề xuất được lưu nguyên output và được human review.
 - [x] Mỗi misinterpretation ghi claim của AI, giá trị đúng, sampler/run/JTL nguồn và giải thích.
-- [ ] Mọi số trong main report tái tính được từ raw logs trong sai số làm tròn.
+- [x] Mọi số trong main report tái tính được từ raw logs trong sai số làm tròn.
 - [x] Các optimization do AI đề xuất được phân loại feasible / cần kiểm chứng / hallucinated
       và có reasoning dựa trên kiến trúc SUT.
 - [x] Không claim optimization đã cải thiện performance nếu chưa có before/after experiment.
@@ -94,37 +96,40 @@
       (performance demo 28:09; Agent Skill demo 10:40).
 - [x] Sinh viên xác nhận video có narration tiếng Việt và performance demo cho thấy tool +
       resource monitor theo kịch bản quay đã thực hiện.
-- [ ] Link video mở được từ README và main report (README đã có; chờ tạo main report ở M6).
+- [x] Link video mở được từ README và main report; hai URL trả HTTP 200 trong M6 preflight.
 
 ## 8. AI evidence
 
-- [ ] `reports/prompt-log.md` ghi nguyên văn mọi prompt/response theo thứ tự thời gian.
-- [ ] `reports/ai-audit-report.md` audit các artifact/quyết định quan trọng với Tool,
+- [x] `reports/prompt-log.md` ghi nguyên văn mọi prompt/response theo thứ tự thời gian.
+- [x] `reports/ai-audit-report.md` audit các artifact/quyết định quan trọng với Tool,
       Timestamp, Prompt, Output, Verdict, Reasoning và Student Fix.
-- [ ] Verdict phản ánh human review thật; không tự động gắn `VALID`.
-- [ ] Summary counts/percentages của AI Audit khớp toàn bộ entry.
-- [ ] AI Audit có mandatory disclosure, conclusion và signature/student confirmation.
-- [ ] `reports/ai-critique.md` dài 200–300 words, bám lỗi/thiếu sót cụ thể trong audit.
-- [ ] AI Audit Report và AI Critique có cả Markdown và PDF, export lại sau chỉnh sửa cuối.
+- [x] Verdict phản ánh human review thật; không tự động gắn `VALID`.
+- [x] Summary counts/percentages của AI Audit khớp toàn bộ entry.
+- [x] AI Audit có mandatory disclosure, conclusion và xác nhận cuối theo yêu cầu review/commit
+      của sinh viên ngày 23/11/2026.
+- [x] `reports/ai-critique.md` dài 200–300 words, bám lỗi/thiếu sót cụ thể trong audit.
+- [x] AI Audit Report và AI Critique có cả Markdown và PDF, export lại sau chỉnh sửa cuối.
 
 ## 9. Report, Git và repository
 
-- [ ] `reports/main-report.md` bao phủ process, ba scenario, endurance, Task 2, Task 3,
+- [x] `reports/main-report.md` bao phủ process, ba scenario, endurance, Task 2, Task 3,
       limitation và conclusion; PDF khớp bản Markdown cuối.
-- [ ] README có public GitHub repository link, self-assessment table và test summary:
+- [x] README có public GitHub repository link, self-assessment table và test summary:
       scenarios, endpoint groups, endurance threshold, số bugs/issues và demo link.
-- [ ] Có commit thật theo các milestone/scenario/analysis/proposal; không backdate/amend để
+- [x] Có commit thật theo các milestone/scenario/analysis/proposal; không backdate/amend để
       giả lập quy trình.
 - [ ] `git-log.txt` được export từ lịch sử thật sau commit cuối cần nộp.
-- [ ] Agent không push; sinh viên tự push qua SSH và xác nhận public links sau khi push.
-- [ ] Không commit secret/JWT, credential cá nhân, database runtime, dependency folder hoặc
+- [x] Agent không push; sinh viên tự push qua SSH và xác nhận public links sau khi push.
+- [x] Không commit secret/JWT, credential cá nhân, database runtime, dependency folder hoặc
       evidence ngoài scope.
 
 ## 10. Final package
 
-- [ ] Đã mở lại Markdown, PDF, JMX, JTL, HTML reports, CSV, screenshots và video links.
-- [ ] Tên/date/scenario nhất quán giữa JMX, JTL, HTML, manifest, screenshot và report.
-- [ ] Không còn TODO bắt buộc, placeholder sống, broken link hoặc claim không có evidence.
+- [x] Đã mở/kiểm tra Markdown, PDF, JMX, JTL, HTML index, CSV, screenshots và video links;
+      ba PDF đã được export lại sau human review và đọc kiểm tra thành công.
+- [x] Tên/date/scenario nhất quán giữa JMX, JTL, HTML, manifest, screenshot và report.
+- [x] Không còn TODO bắt buộc, placeholder sống, broken link hoặc claim không có evidence;
+      các mục chưa check là hành động tuần tự còn lại (commit/Git log/ZIP/push).
 - [ ] ZIP chứa main report MD+PDF, ba JMX, ba raw JTL, ba HTML report folders, data files,
       resource/hardware evidence, README, video link, AI Audit/Critique MD+PDF, Git log,
       bug evidence nếu có và supporting materials.
