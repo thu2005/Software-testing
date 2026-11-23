@@ -1,5 +1,8 @@
-HW05 Git commit log — refreshed 23/11/2026 after the M6 human-review commit
+HW05 Git commit log — refreshed 23/11/2026 after final human-confirmation commit
 
+d16b98f	2026-11-23T10:49:59+07:00	thu	[HW05] docs: close final human confirmations
+b25f42c	2026-11-23T10:43:43+07:00	thu	[HW05] docs: finalize submission artifacts
+1db985a	2026-11-23T10:14:35+07:00	thu	[HW05] chore: refresh M6 submission metadata
 418a02a	2026-11-23T10:11:28+07:00	thu	[HW05] docs: complete M6 report and human review
 0e118fe	2026-11-23T05:30:51+07:00	thu	[HW05] feat: complete M5 continuous performance workflow
 3d699a7	2026-11-23T04:58:20+07:00	thu	[HW05] test: complete M4 endurance analysis
@@ -17,5 +20,5 @@ df5369d	2026-11-22T22:16:30+07:00	thu	[HW05] docs: record GitHub plugin issue re
 4c9e49f	2026-11-22T22:05:55+07:00	thu	[HW05] feat(skill): add performance testing workflow skills
 b0f83ad	2026-11-22T21:23:11+07:00	thu	[HW05] docs: add performance testing plan and preflight checklist
 
-This snapshot intentionally ends at the M6 content commit. The metadata commit that stores this
-file cannot include itself without creating a self-referential history artifact.
+This snapshot intentionally ends at the final content/human-confirmation commit. The metadata
+commit that stores this file cannot include itself without creating a self-referential history artifact.
