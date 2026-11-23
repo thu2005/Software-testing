@@ -874,3 +874,38 @@ giữ nguyên vì phản ánh chất lượng output ban đầu. Không còn Stu
 ```
 
 ---
+
+## [28] OpenAI Codex — 10:46 AM 23/11/2026
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- video-links.md: Software-testing/HW05/reports/video-links.md
+- m5-agent-skill-demo-guide.md: Software-testing/HW05/reports/m5-agent-skill-demo-guide.md
+- proposal.md: Software-testing/HW05/continuous-testing/proposal.md
+- m4-endurance-run-guide.md: Software-testing/HW05/reports/m4-endurance-run-guide.md
+
+## My request:
+mình đã review và sửa, xóa các file cần thiết. Mark done hết cho mình những chỗ còn yêu cầu human review, hay AI review cần human confirm. Sau đó commit và xuất gitlog, mình tự zip. đưa mình tên file zip luôn
+```
+
+**Output:**
+
+```text
+Đã đóng xong toàn bộ human/AI confirmation đang sống của HW05.
+
+- README và main report chốt self-assessment **100/100**, không còn trạng thái provisional do review.
+- PLAN đã cập nhật theo bộ artifact rút gọn, bỏ reference tới checklist/preflight đã xóa và ghi rõ ZIP do sinh viên tự tạo.
+- AI Audit giữ nguyên các verdict `INCOMPLETE` lịch sử, nhưng mọi entry đã có `Student Fix`/`Human Confirmation`; summary đã cập nhật và PDF được export lại.
+- Main report PDF, AI Audit PDF và AI Critique PDF đều đọc được; JMX/evidence/link/secret gates vẫn PASS.
+- Đã commit bằng hai commit thật: `[HW05] docs: close final human confirmations` và `[HW05] chore: refresh final git log`. `git-log.txt` kết thúc ở content commit; metadata commit không tự liệt kê chính nó để tránh self-reference.
+
+Mình không tạo ZIP và không push. Tên file bạn cần tự tạo là:
+
+`23120170_HW05_AI_Performance_100.zip`
+```
+
+---

@@ -213,4 +213,4 @@ Trong phạm vi này, cả ba scenario và Endurance đều hợp lệ, zero err
 | Task 2 | 10 | 10 | Raw recomputation, misinterpretation hunt, optimization review |
 | Task 3 | 10 | 10 | Decision policy, flow chart, regression/noise/cost |
 | Agent Skill | 10 | 10 | Skill đã review và video end-to-end |
-| **Tổng** | **100** | **100** | Provisional đến khi ZIP được tạo và giải nén kiểm tra |
+| **Tổng** | **100** | **100** | Human-reviewed; sinh viên tự tạo và giải nén kiểm tra ZIP |

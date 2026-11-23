@@ -56,7 +56,6 @@ khi tạo tải.
 HW05/
 ├── PLAN.md
 ├── README.md
-├── submission-checklist.md
 ├── perf/
 │   ├── config/
 │   ├── data/
@@ -212,10 +211,10 @@ thật và video đáp ứng format đề bài.
 
 ### M6 — Báo cáo, audit và submission preflight
 
-**Trạng thái:** Đã human review ngày 23/11/2026. Main report, AI Critique và preflight được
-đối chiếu với raw evidence; public repo, hai video và issue trả HTTP 200. Hardware evidence thật
-từ System Information và `dxdiag` đã có. M6 content đã commit tại `418a02a` và Git log đã
-refresh; còn chờ tạo/giải nén kiểm tra ZIP và final push của sinh viên.
+**Trạng thái:** Hoàn tất human/AI review ngày 23/11/2026. Main report, AI Critique, audit,
+raw evidence và hardware evidence thật từ System Information/`dxdiag` đã được đối chiếu; public
+repo, hai video và issue trả HTTP 200. Mọi xác nhận nội dung đã đóng. Sinh viên tự tạo/giải nén
+kiểm tra ZIP, push và nộp Moodle.
 
 **Mục tiêu:** đóng gói một submission tự nhất quán và mở kiểm tra được.
 
@@ -224,11 +223,12 @@ refresh; còn chờ tạo/giải nén kiểm tra ZIP và final push của sinh v
 - Đối chiếu tên scenario/date giữa JMX, JTL, HTML, screenshot, manifest và report.
 - Mở thử Markdown/PDF/JMX/JTL/HTML/images/video links; quét TODO, placeholder, secret và
   broken link; xác nhận public GitHub repository link.
-- Đóng gói `23120170_HW05_AI_Performance_<grade-3-digits>.zip` chỉ sau khi checklist đạt.
+- Đóng gói thủ công `23120170_HW05_AI_Performance_<grade-3-digits>.zip` chỉ sau khi artifact
+  review đạt; agent không tự tạo ZIP.
 - Agent không push. Sinh viên tự push bằng SSH và tự nộp Moodle.
 
-**Quality gate:** `submission-checklist.md` được kiểm tra bằng evidence thật; mọi mục bắt
-buộc có file/link tương ứng và ZIP mở được.
+**Quality gate:** mọi mục bắt buộc có file/link và human confirmation tương ứng. ZIP cuối phải
+do sinh viên tạo và tự giải nén kiểm tra trước khi nộp.
 
 ## 5. Thứ tự rút gọn
 

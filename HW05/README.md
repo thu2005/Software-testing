@@ -30,7 +30,7 @@ Management, or Admin Orders/User Management workflows.
 | M3 — Load / Stress / Spike execution | **Complete**; three valid graded runs | [Run manifest](reports/run-manifest.md) |
 | M4 — Endurance and AI analysis | **Complete**; valid 15-minute run, human-reviewed | [Endurance analysis](reports/m4-endurance-analysis.md) |
 | M5 — Continuous proposal and demo | **Complete; human-reviewed with two demo videos** | [Continuous proposal](continuous-testing/proposal.md) |
-| M6 — Finalization | **Complete and committed**; Git log refreshed, final ZIP verification remains | [Main report](reports/main-report.md) |
+| M6 — Finalization | **Complete and human-reviewed**; student owns ZIP/push/submission | [Main report](reports/main-report.md) |
 
 ## Current M1 result
 
@@ -91,12 +91,11 @@ was justified by the graded evidence.
 | Task 2 — AI analysis/misinterpretation | 10 | 10 |
 | Task 3 — Continuous testing | 10 | 10 |
 | Agent Skill | 10 | 10 |
-| **Total** | **100** | **100 (provisional)** |
+| **Total** | **100** | **100** |
 
 Hardware evidence is available from [System Information](reports/screenshots/hardware-system-information.png)
-and [DirectX Diagnostic Tool](reports/screenshots/hardware-dxdiag.png). The final ZIP is intentionally
-not created yet: M6 content is committed and `git-log.txt` is refreshed; ZIP creation and
-extract-test remain. Public repository:
+and [DirectX Diagnostic Tool](reports/screenshots/hardware-dxdiag.png). Human/AI review is closed;
+the student will manually create and extract-test the final ZIP, then push and submit it. Public repository:
 [thu2005/Software-testing](https://github.com/thu2005/Software-testing).
 
 ## Current M2 result
