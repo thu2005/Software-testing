@@ -214,8 +214,8 @@ thật và video đáp ứng format đề bài.
 
 **Trạng thái:** Đã human review ngày 23/11/2026. Main report, AI Critique và preflight được
 đối chiếu với raw evidence; public repo, hai video và issue trả HTTP 200. Hardware evidence thật
-từ System Information và `dxdiag` đã có. Chưa tạo ZIP cuối vì còn chờ commit M6, refresh Git log
-và final push của sinh viên.
+từ System Information và `dxdiag` đã có. M6 content đã commit tại `418a02a` và Git log đã
+refresh; còn chờ tạo/giải nén kiểm tra ZIP và final push của sinh viên.
 
 **Mục tiêu:** đóng gói một submission tự nhất quán và mở kiểm tra được.
 

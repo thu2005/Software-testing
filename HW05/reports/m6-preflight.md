@@ -2,10 +2,10 @@
 
 ## Verdict
 
-**CONDITIONAL PASS — do not create the final ZIP until the M6 commit is recorded.** Technical
-artifacts, external links and hardware evidence pass human review. The remaining ordered steps
-are commit M6, refresh `git-log.txt`, create/extract-test the ZIP, then let the student push and
-submit it. The three PDFs were re-exported and read-checked after human review.
+**CONDITIONAL PASS — ready for final ZIP creation.** Technical artifacts, external links,
+hardware evidence and human review pass. M6 content is committed at `418a02a` and `git-log.txt`
+has been refreshed through that commit. The remaining steps are create/extract-test the ZIP,
+then let the student push and submit it. The three PDFs were re-exported and read-checked.
 
 ## Automated and manual checks
 
@@ -22,7 +22,7 @@ submit it. The three PDFs were re-exported and read-checked after human review.
 | Scenario/date consistency | PASS | `23120170_{Load|Stress|Spike|Endurance}_20261123` across plans and evidence |
 | Main report traceability | PASS | metric table matches four analyzer outputs and manifest |
 | Standalone hardware screenshot | PASS | `hardware-system-information.png` and `hardware-dxdiag.png`; hostname `DESKTOP-S4URBC7` |
-| Final M6 commit and refreshed Git log | **PENDING** | latest real commit is M5 `0e118fe` |
+| Final M6 commit and refreshed Git log | PASS | M6 content `418a02a`; log snapshot refreshed through that commit |
 | Final push/public branch verification | **PENDING — student action** | agent did not push |
 
 `TODO`/`placeholder` wording in PLAN/checklist is instructional text, not a live substitution.
@@ -38,12 +38,10 @@ they are evidence and must not be rewritten.
   four analyzer outputs and four same-frame screenshots.
 - Test assets: three required graded JMX plans plus Endurance/supporting plans, CSV/config/scripts.
 - Continuous testing: proposal, policy, decision helper, regression evaluator, baseline and fixture.
-- History: `git-log.txt` through M5; refresh required after M6 commit.
+- History: `git-log.txt` refreshed through M6 content commit `418a02a`.
 
 ## Remaining student steps
 
-1. Commit the human-reviewed M6 Markdown, re-exported PDFs and hardware evidence.
-2. Refresh `git-log.txt` so the M6 commit appears.
-3. Rerun preflight, create `23120170_HW05_AI_Performance_100.zip`, extract-test it, then commit if
+1. Create `23120170_HW05_AI_Performance_100.zip` and extract-test it, then commit if
    desired.
-4. Push via SSH, verify the public branch and submit the ZIP to Moodle.
+2. Push via SSH, verify the public branch and submit the ZIP to Moodle.

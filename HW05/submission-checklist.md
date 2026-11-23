@@ -118,7 +118,8 @@
       scenarios, endpoint groups, endurance threshold, số bugs/issues và demo link.
 - [x] Có commit thật theo các milestone/scenario/analysis/proposal; không backdate/amend để
       giả lập quy trình.
-- [ ] `git-log.txt` được export từ lịch sử thật sau commit cuối cần nộp.
+- [x] `git-log.txt` được export từ lịch sử thật qua commit M6 `418a02a`; metadata commit chứa
+      snapshot không thể tự liệt kê chính nó.
 - [x] Agent không push; sinh viên tự push qua SSH và xác nhận public links sau khi push.
 - [x] Không commit secret/JWT, credential cá nhân, database runtime, dependency folder hoặc
       evidence ngoài scope.

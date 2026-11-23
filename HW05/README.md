@@ -30,7 +30,7 @@ Management, or Admin Orders/User Management workflows.
 | M3 — Load / Stress / Spike execution | **Complete**; three valid graded runs | [Run manifest](reports/run-manifest.md) |
 | M4 — Endurance and AI analysis | **Complete**; valid 15-minute run, human-reviewed | [Endurance analysis](reports/m4-endurance-analysis.md) |
 | M5 — Continuous proposal and demo | **Complete; human-reviewed with two demo videos** | [Continuous proposal](continuous-testing/proposal.md) |
-| M6 — Finalization | **Human-reviewed**; hardware evidence added, awaiting final commit/Git-log refresh and ZIP verification | [Main report](reports/main-report.md) |
+| M6 — Finalization | **Complete and committed**; Git log refreshed, final ZIP verification remains | [Main report](reports/main-report.md) |
 
 ## Current M1 result
 
@@ -99,7 +99,8 @@ was justified by the graded evidence.
 
 Hardware evidence is available from [System Information](reports/screenshots/hardware-system-information.png)
 and [DirectX Diagnostic Tool](reports/screenshots/hardware-dxdiag.png). The final ZIP is intentionally
-not created yet: M6 still needs a real commit, after which `git-log.txt` must be refreshed. Public repository:
+not created yet: M6 content is committed and `git-log.txt` is refreshed; ZIP creation and
+extract-test remain. Public repository:
 [thu2005/Software-testing](https://github.com/thu2005/Software-testing).
 
 ## Current M2 result

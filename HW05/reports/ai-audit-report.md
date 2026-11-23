@@ -1377,8 +1377,9 @@ từ knee đo được, còn các run do harness/assertion sai đã bị loại 
 
 M3–M5 đã hoàn tất bằng graded raw evidence, Endurance analysis, continuous-testing proposal và
 hai video do sinh viên cung cấp. M6 đã có main report, AI Critique, preflight và hardware evidence
-thật. Verdict Entry #23 vẫn `INCOMPLETE` để phản ánh output ban đầu thiếu evidence; các bước còn
-lại theo thứ tự là commit M6, Git-log refresh, PDF/ZIP verification và student push/submission.
+thật. Verdict Entry #23 vẫn `INCOMPLETE` để phản ánh output ban đầu thiếu evidence. M6 content
+đã commit tại `418a02a`, Git log đã refresh và PDF đã kiểm tra; còn lại ZIP verification cùng
+student push/submission.
 
 ## 6. Mandatory Disclosure
 
