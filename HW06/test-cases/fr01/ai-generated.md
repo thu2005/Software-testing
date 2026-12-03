@@ -3,8 +3,8 @@
 > Generated through Stages 1–5 of `api-test-generator`. Human Stage 6 audit is intentionally pending.
 > `INCOMPLETE` identifies a missing requirement oracle, not an observed SUT result.
 
-**AI-generated inventory:** 50 distinct cases  
-**Student-added inventory:** 0 (Stage 7 not started)  
+**AI-generated inventory:** 50 distinct cases
+**Student-added inventory:** 0 (Stage 7 not started)
 **Execution status:** Not run
 
 | ID | Category | Requirement | Input / risk | Precondition | Expected status | Expected body / postcondition | Cleanup | Audit | Reasoning | Student fix |
@@ -68,4 +68,3 @@
 - SEC-04 needs a UI rendering check; an API response alone cannot prove safe escaping.
 - SEC-06 is not assigned to registration role injection because SEC-06 is specifically about profile update.
 - No actual result, evidence, bug ID, or human verdict is recorded before execution/review.
-

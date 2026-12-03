@@ -216,6 +216,7 @@ commit nhé, prefix [HW06]. xong thì làm M2: thực hiện stage generation, s
 
 - M1: commit `529ed9d` — `[HW06] Complete M1 API testing baseline`.
 - M2 generation: commit `[HW06] Generate FR-01 M2 test inventory`.
+- M2 formatting validation fix: commit `[HW06] Normalize FR-01 generated artifacts`.
 
 M2 FR-01 hiện có 50 AI-generated case khác nhau, từ `TC-FR01-001` đến `TC-FR01-050`, gồm 37 normative oracle và 13 case `INCOMPLETE`/exploratory. Các artifact chính:
 

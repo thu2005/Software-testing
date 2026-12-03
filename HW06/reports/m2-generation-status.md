@@ -39,4 +39,3 @@ expected-oracle fields needed for that later collection.
 2. Student adds at least five genuinely new cases with “Why AI missed this”.
 3. Generate/validate the final data-driven Postman collection from the audited inventory.
 4. Execute only against a disposable database, save real Newman console/HTML evidence, triage genuine failures and clean every created account.
-

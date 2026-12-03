@@ -292,8 +292,8 @@ function renderCases(rows) {
     "> Generated through Stages 1–5 of `api-test-generator`. Human Stage 6 audit is intentionally pending.",
     "> `INCOMPLETE` identifies a missing requirement oracle, not an observed SUT result.",
     "",
-    `**AI-generated inventory:** ${rows.length} distinct cases  `,
-    "**Student-added inventory:** 0 (Stage 7 not started)  ",
+    `**AI-generated inventory:** ${rows.length} distinct cases`,
+    "**Student-added inventory:** 0 (Stage 7 not started)",
     "**Execution status:** Not run",
     "",
     "| ID | Category | Requirement | Input / risk | Precondition | Expected status | Expected body / postcondition | Cleanup | Audit | Reasoning | Student fix |",
@@ -308,7 +308,7 @@ function renderCases(rows) {
     "- SEC-01 storage inspection is restricted to a disposable database and must be disclosed as diagnostic evidence.",
     "- SEC-04 needs a UI rendering check; an API response alone cannot prove safe escaping.",
     "- SEC-06 is not assigned to registration role injection because SEC-06 is specifically about profile update.",
-    "- No actual result, evidence, bug ID, or human verdict is recorded before execution/review.", "");
+    "- No actual result, evidence, bug ID, or human verdict is recorded before execution/review.");
   return lines.join("\n");
 }
 
