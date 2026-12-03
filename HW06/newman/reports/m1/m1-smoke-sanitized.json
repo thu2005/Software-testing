@@ -1,0 +1,357 @@
+{
+  "reportType": "Sanitized projection of a real Newman JSON reporter output",
+  "redaction": "Request/response bodies, tokens, credentials, cookies, and authorization headers omitted",
+  "collection": "HW06 M1 Contract Smoke",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 26,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 19,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 16,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 10,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 77.875,
+    "responseMin": 19,
+    "responseMax": 399,
+    "responseSd": 121.94203284757886,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1796318207903,
+    "completed": 1796318209855
+  },
+  "transfers": {
+    "responseTotal": 1763
+  },
+  "failures": [],
+  "executions": [
+    {
+      "item": "00 Support Login Admin",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120170"
+          }
+        ]
+      },
+      "response": {
+        "status": "OK",
+        "code": 200,
+        "responseTimeMs": 399,
+        "responseSizeBytes": 371
+      },
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "Admin login status is 200",
+          "skipped": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": "01 Support Login User",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120170"
+          }
+        ]
+      },
+      "response": {
+        "status": "OK",
+        "code": 200,
+        "responseTimeMs": 58,
+        "responseSizeBytes": 366
+      },
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "User login status is 200",
+          "skipped": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": "02 FR-01 Register Smoke",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/register",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120170"
+          }
+        ]
+      },
+      "response": {
+        "status": "OK",
+        "code": 200,
+        "responseTimeMs": 38,
+        "responseSizeBytes": 49
+      },
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "FR-01 smoke status is 200",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "FR-01 documented success schema",
+          "skipped": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": "03 FR-09 Apply Coupon Smoke",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120170"
+          }
+        ]
+      },
+      "response": {
+        "status": "OK",
+        "code": 200,
+        "responseTimeMs": 25,
+        "responseSizeBytes": 128
+      },
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "FR-09 smoke status is 200",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "FR-09 documented response fields exist",
+          "skipped": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": "04 FR-17 Create Coupon Smoke",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/admin/coupons",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120170"
+          }
+        ]
+      },
+      "response": {
+        "status": "OK",
+        "code": 200,
+        "responseTimeMs": 36,
+        "responseSizeBytes": 35
+      },
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "FR-17 transport smoke status is 200",
+          "skipped": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": "05 Verify Created Coupon",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/api/coupons",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120170"
+          }
+        ]
+      },
+      "response": {
+        "status": "OK",
+        "code": 200,
+        "responseTimeMs": 19,
+        "responseSizeBytes": 760
+      },
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "Coupon list status is 200",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "Created coupon is visible",
+          "skipped": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": "06 Cleanup Created Coupon",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:3000/api/admin/coupons/5",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120170"
+          }
+        ]
+      },
+      "response": {
+        "status": "OK",
+        "code": 200,
+        "responseTimeMs": 28,
+        "responseSizeBytes": 28
+      },
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "Coupon cleanup status is 200",
+          "skipped": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": "07 Cleanup Registered User",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:3000/api/admin/users/3",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120170"
+          }
+        ]
+      },
+      "response": {
+        "status": "OK",
+        "code": 200,
+        "responseTimeMs": 20,
+        "responseSizeBytes": 26
+      },
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "skipped": false,
+          "error": null
+        },
+        {
+          "assertion": "User cleanup status is 200",
+          "skipped": false,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
