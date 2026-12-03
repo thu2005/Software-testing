@@ -177,7 +177,9 @@ generator diagram + pseudocode bản đầu và data-isolation plan.
 
 ### M2 — Full pipeline API Pool A: FR-01 Account Registration
 
-**Trạng thái:** Chưa bắt đầu; chỉ chạy sau M1.
+**Trạng thái:** Generation hoàn thành ngày 04/12/2026: 50 AI-generated case khác nhau, Stage 1–5
+traceability và Newman data JSON đã được tạo/validate. Stage 6 human audit, Stage 7 student extension,
+collection execution, evidence và bug triage vẫn chưa thực hiện.
 
 **Mục tiêu:** hoàn thành trọn gói một API đầu tiên và dùng kết quả để ổn định template chung.
 

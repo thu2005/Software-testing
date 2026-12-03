@@ -190,3 +190,46 @@ Verdict `INCOMPLETE` chỉ đánh giá output AI trước khi bạn bổ sung, k
 ```
 
 ---
+
+## [7] OpenAI Codex — 01:46 AM 04/12/2026
+
+**Task / artifact:** Commit M1 và thực hiện Stage 1–5 generation cho M2 FR-01.
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- ai-audit-report.md: Software-testing/HW06/reports/ai-audit-report.md
+- diagram (1).drawio: Software-testing/HW06/diagrams/diagram (1).drawio
+- prompt-log.md: Software-testing/HW06/reports/prompt-log.md
+
+## My request:
+commit nhé, prefix [HW06]. xong thì làm M2: thực hiện stage generation, sinh tối thiểu 35 test case không padding, tạo data Newman và các artifact liên quan. review và sửa lại nếu cần
+```
+
+**Output:**
+
+```text
+Đã hoàn thành và commit hai mốc với prefix `[HW06]`:
+
+- M1: commit `529ed9d` — `[HW06] Complete M1 API testing baseline`.
+- M2 generation: commit `[HW06] Generate FR-01 M2 test inventory`.
+
+M2 FR-01 hiện có 50 AI-generated case khác nhau, từ `TC-FR01-001` đến `TC-FR01-050`, gồm 37 normative oracle và 13 case `INCOMPLETE`/exploratory. Các artifact chính:
+
+- [ai-generated.md](D:/testing/CSC13003/Software-testing/HW06/test-cases/fr01/ai-generated.md)
+- [fr01-cases.json](D:/testing/CSC13003/Software-testing/HW06/api-tests/data/fr01-cases.json)
+- [generation-stages.md](D:/testing/CSC13003/Software-testing/HW06/test-cases/fr01/generation-stages.md)
+- [generation-review.md](D:/testing/CSC13003/Software-testing/HW06/test-cases/fr01/generation-review.md)
+- [m2-generation-status.md](D:/testing/CSC13003/Software-testing/HW06/reports/m2-generation-status.md)
+
+Vòng review đã sửa oracle về sensitive response thành `INCOMPLETE`, không gán nhầm role injection cho SEC-06, tách XSS API khỏi UI oracle, và bổ sung hai partition mật khẩu có rủi ro riêng: boundary đúng 8 ký tự và ký tự đặc biệt ngoài danh sách cho phép.
+
+Validation đạt: 50 JSON case = 50 Markdown row, ID/risk đều unique, không có status lỗi tự bịa, không có human verdict hay execution evidence giả. Chưa chạy SUT/Newman ở M2.
+
+Các gate tiếp theo vẫn để đúng chủ thể: bạn audit 50 case ở Stage 6 và thêm ít nhất 5 student case ở Stage 7; sau đó mới build collection cuối, chạy trên disposable database và thu evidence. File policy PDF ngoài HW06 vẫn không được đưa vào commit.
+```
+
+---
