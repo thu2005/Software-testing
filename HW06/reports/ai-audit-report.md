@@ -10,9 +10,9 @@
 |---|---:|
 | VALID | 0 |
 | INVALID | 0 |
-| INCOMPLETE | 4 |
-| PENDING HUMAN REVIEW | 1 |
-| **Finalized total** | **4** |
+| INCOMPLETE | 5 |
+| PENDING HUMAN REVIEW | 0 |
+| **Finalized total** | **5** |
 
 ## Entry #1 — M1 baseline, contracts, smoke test and generator design
 
@@ -279,12 +279,12 @@ Harness FR-09 (collection, engine, fixture helper, finalize script) và disposab
 
 ### (3) Verdict
 
-**`PENDING HUMAN REVIEW`**
+**`INCOMPLETE`**
 
 ### (4) Reasoning
 
-Chưa có — sinh viên chưa đánh giá entry này.
+Tôi đối chiếu output với evidence thật: console Newman ghi 58 iteration, 915 request, 856 assertion, 53 failure; `fr09-case-results.json` cho 21 PASS / 20 FAIL / 16 CAPTURED / 1 INCOMPLETE; bốn bug report `BUG-FR09-001..004` tồn tại. Các con số của AI đều đúng, bốn bug đều bám FR-09 C3/C4/C5, SEC-02 và công thức, và AI không hạ oracle hay giả screenshot/issue. Tuy vậy entry chưa đạt `VALID` vì tại thời điểm bàn giao còn thiếu screenshot bug, GitHub Issue URL và UI evidence cho `TC-FR09-047` (SEC-04); output cũng chỉ tóm tắt, chưa nói các case exploratory (16 CAPTURED) không được tính là bug và `TC-FR09-057` bước no-body trả HTTP 500 nhưng vẫn thoả oracle "non-2xx, không có trường giảm giá".
 
 ### (5) Student Fix
 
-Chưa có — verdict, reasoning và student fix là human-only.
+Tôi đã chụp screenshot cho bốn bug từ khung Failed của `fr09-newman-report.html` (`reports/screenshots/BUG-FR09-001..004`), rồi cập nhật đường dẫn vào bug report. Tôi duyệt payload bốn GitHub Issue (không chứa token/secret; `X-Student-Id: 23120170` được giữ vì là yêu cầu của bài) trước khi tạo issue. Tôi đã tạo bốn issue (#69–#72) và ghi URL vào bug report; `TC-FR09-047` vẫn `INCOMPLETE` cho đến khi có bằng chứng UI. Tôi giữ nguyên output AI gốc, các bổ sung nằm ở phần Student Fix này.

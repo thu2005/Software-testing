@@ -59,8 +59,10 @@ discount fields satisfies the documented rule, and the following valid request w
 
 ## Still human-owned
 
-- Screenshots for the four bug reports (from the real HTML report) and the GitHub Issue URLs. Issues are
-  public and mention student ID `23120170`, so they are created only after explicit approval. The bug files
-  and the workbook mark both fields `PENDING HUMAN`.
-- `TC-FR09-047` UI verification of SEC-04 (open the coupon code `<script>alert(1)</script>` rendering in the
-  UI if a coupon is ever displayed), and the verdict of the new AI-audit entry.
+- Header evidence: `reports/screenshots/m3-fr09-student-header.png` (Postman Console, `X-Student-Id=23120170` on
+  `POST /api/apply-coupon`, HTTP 200), captured by the student.
+- Screenshots (`reports/screenshots/BUG-FR09-00*.png`) and GitHub Issues #69–#72 are recorded in the bug
+  reports and the workbook.
+- `TC-FR09-047` UI evidence captured: `reports/screenshots/TC-FR09-047-checkout-xss-code.png` (web Checkout,
+  code `<script>alert(1)</script>`: shown only as input text, the error message does not echo the code, no script
+  element injected, no dialog). The case verdict in the workbook is left for the student. The AI-audit Entry #5 verdict is the student's to confirm.

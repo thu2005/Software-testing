@@ -25,7 +25,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -331,7 +331,7 @@
       }
     ],
     "bugId": "BUG-FR09-002",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/70",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -363,7 +363,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -671,7 +671,7 @@
       }
     ],
     "bugId": "BUG-FR09-002",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/70",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -767,7 +767,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -799,7 +799,7 @@
       }
     ],
     "bugId": "BUG-FR09-003",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/71",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -831,7 +831,7 @@
       }
     ],
     "bugId": "BUG-FR09-003",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/71",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -863,7 +863,7 @@
       }
     ],
     "bugId": "BUG-FR09-003",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/71",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1047,7 +1047,7 @@
       }
     ],
     "bugId": "BUG-FR09-004",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/72",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1089,7 +1089,7 @@
       }
     ],
     "bugId": "BUG-FR09-004",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/72",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1159,7 +1159,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1191,7 +1191,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1286,7 +1286,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1318,7 +1318,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1409,7 +1409,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1543,7 +1543,7 @@
       }
     ],
     "bugId": "BUG-FR09-002",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/70",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1577,7 +1577,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1620,7 +1620,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1685,7 +1685,7 @@
       }
     ],
     "bugId": "BUG-FR09-003",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/71",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
@@ -1743,7 +1743,7 @@
       }
     ],
     "bugId": "BUG-FR09-001",
-    "issueUrl": "PENDING HUMAN",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/69",
     "evidence": [
       "newman/reports/fr09/fr09-newman-console.txt",
       "newman/reports/fr09/fr09-newman-report.html"
