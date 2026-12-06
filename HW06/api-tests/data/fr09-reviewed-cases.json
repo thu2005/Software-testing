@@ -1,0 +1,3338 @@
+[
+  {
+    "_id": "TC-FR09-001",
+    "_desc": "active-percent-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "active-percent-code",
+    "requirement": "FR-09 C1–C5; formula",
+    "inputSummary": "SAVE10 with all five conditions satisfied",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Successful JSON response; discount_amount = 50000 and final_amount = 450000; exact status is unspecified",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "SAVE10 (10%, min 300000) with all five conditions met; formula gives 50000 / 450000.",
+    "studentFix": "Fix input `total_amount = 500000`. Assert 2xx + both amounts.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-002",
+    "_desc": "active-fixed-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "active-fixed-code",
+    "requirement": "FR-09 C1–C5; formula",
+    "inputSummary": "BIGBUY with all five conditions satisfied",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "BIGBUY",
+      "total_amount": 600000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Successful JSON response; discount_amount = 50000 and final_amount = 550000; exact status is unspecified",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "BIGBUY fixed 50000, min 500000; total 600000 gives 550000.",
+    "studentFix": "Fix input `total_amount = 600000` (the Markdown omits it).",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "BIGBUY",
+            "total_amount": 600000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-003",
+    "_desc": "empty-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "empty-code",
+    "requirement": "FR-09 C1",
+    "inputSummary": "code is empty",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Empty code matches no coupon, so C1 fails.",
+    "studentFix": "Assert rejection and no discount fields; no exact status.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-004",
+    "_desc": "missing-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "missing-code",
+    "requirement": "FR-09 C1; API spec §5.1",
+    "inputSummary": "omit code",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "`code` is required; absence cannot satisfy C1.",
+    "studentFix": "Same rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-005",
+    "_desc": "null-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "null-code",
+    "requirement": "FR-09 C1",
+    "inputSummary": "code is null",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": null,
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "`null` is not an existing coupon code (C1).",
+    "studentFix": "Same rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": null,
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-006",
+    "_desc": "numeric-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "numeric-code",
+    "requirement": "FR-09 C1; API spec §5.1",
+    "inputSummary": "code is a number",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": 123456,
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "A number is not the documented string code and matches no coupon.",
+    "studentFix": "Same rejection gate; use `123456`, not a value equal to a seeded code.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": 123456,
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-007",
+    "_desc": "unknown-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "unknown-code",
+    "requirement": "FR-09 C1",
+    "inputSummary": "well-formed code absent from database",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "NOPE-{{runId}}",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Unknown well-formed code fails C1.",
+    "studentFix": "Use run-scoped unknown code such as `NOPE-<runId>`.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "NOPE-{{runId}}",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-008",
+    "_desc": "inactive-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "inactive-code",
+    "requirement": "FR-09 C1",
+    "inputSummary": "existing coupon with is_active = 0",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "{{fx:inactive}}",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "inactive-coupon",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "`is_active = 0` fails C1 explicitly.",
+    "studentFix": "Precondition is wrong in the Markdown: create/seed an inactive coupon fixture with min below total so that only C1 fails.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [
+        {
+          "key": "inactive",
+          "type": "percent",
+          "value": 10,
+          "min": 100000,
+          "expiry": "future",
+          "inactive": true
+        }
+      ],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "{{fx:inactive}}",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-009",
+    "_desc": "expired-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "expired-code",
+    "requirement": "FR-09 C2",
+    "inputSummary": "EXPIRED coupon",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "EXPIRED",
+      "total_amount": 200000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Seeded EXPIRED (`expired_at` 2020-01-01, min 100000) fails C2.",
+    "studentFix": "Use total ≥ 100000 so C3 holds and only C2 fails.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "EXPIRED",
+            "total_amount": 200000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-010",
+    "_desc": "lowercase-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "lowercase-code",
+    "requirement": "FR-09 contract gap",
+    "inputSummary": "save10 lowercase",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "save10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Coupon-code case normalization is unspecified; capture behavior",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "README does not say whether codes are case-sensitive.",
+    "studentFix": "Capture only; no bug from accept/reject.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "save10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-011",
+    "_desc": "leading-space-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "leading-space-code",
+    "requirement": "FR-09 contract gap",
+    "inputSummary": "SAVE10 with leading space",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": " SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Coupon-code trimming is unspecified; capture behavior",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "Trimming is not specified.",
+    "studentFix": "Capture only; record whether the response matches SAVE10's calculation.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": " SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-012",
+    "_desc": "trailing-space-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "trailing-space-code",
+    "requirement": "FR-09 contract gap",
+    "inputSummary": "SAVE10 with trailing space",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10 ",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Coupon-code trimming is unspecified; capture behavior",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "Same as 011 for trailing whitespace.",
+    "studentFix": "Capture only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10 ",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-013",
+    "_desc": "amount-equals-percent-threshold",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "amount-equals-percent-threshold",
+    "requirement": "FR-09 C3; percent formula",
+    "inputSummary": "total_amount = SAVE10 min_order_amount = 300000",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 300000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "C3 uses >=, so apply succeeds; discount_amount = 30000 and final_amount = 270000",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "C3 states `>=`; total equal to min must succeed: 30000 / 270000.",
+    "studentFix": "The Input cell is garbled (\"total_amount = SAVE10 min_order_amount = 300000\"). Fix to `code=SAVE10, total_amount=300000`.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 300000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-014",
+    "_desc": "amount-above-percent-threshold",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "amount-above-percent-threshold",
+    "requirement": "FR-09 C3; percent formula",
+    "inputSummary": "total_amount = 300001",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 300001,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Apply succeeds; discount_amount = 30000.1 and final_amount = 270000.9",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Just above the threshold; formula gives 30000.1 / 270000.9.",
+    "studentFix": "Compare with tolerance, not strict equality.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 300001,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-015",
+    "_desc": "amount-below-threshold",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "amount-below-threshold",
+    "requirement": "FR-09 C3",
+    "inputSummary": "total_amount = 299999",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 299999,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "One below min fails C3.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 299999,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-016",
+    "_desc": "zero-amount",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "zero-amount",
+    "requirement": "FR-09 C3",
+    "inputSummary": "total_amount = 0",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 0,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "0 < min, so C3 fails.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 0,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-017",
+    "_desc": "negative-amount",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "negative-amount",
+    "requirement": "FR-09 C3",
+    "inputSummary": "total_amount = -1",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": -1,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "-1 < min, so C3 fails.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": -1,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-018",
+    "_desc": "missing-amount",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "missing-amount",
+    "requirement": "FR-09 C3; API spec §5.1",
+    "inputSummary": "omit total_amount",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "`total_amount` is required by contract; absence cannot satisfy C3.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-019",
+    "_desc": "null-amount",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "null-amount",
+    "requirement": "FR-09 C3",
+    "inputSummary": "total_amount is null",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": null,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because at least one documented FR-09 condition is not satisfied; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "`null` is not a number satisfying C3.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": null,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-020",
+    "_desc": "numeric-string-amount",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "numeric-string-amount",
+    "requirement": "API spec §5.1 type gap",
+    "inputSummary": "total_amount = '500000'",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": "500000",
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Coercion of a numeric string is unspecified; capture behavior and returned types",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "Numeric-string coercion is not documented; success and rejection are both defensible.",
+    "studentFix": "Capture status, body and returned types; no bug.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": "500000",
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-021",
+    "_desc": "boolean-amount",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "boolean-amount",
+    "requirement": "API spec §5.1 type gap",
+    "inputSummary": "total_amount = true",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": true,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Wrong-type handling and rejection status are unspecified; capture behavior",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "Boolean handling unspecified (`true` may coerce to 1, then fail C3 anyway).",
+    "studentFix": "Capture only; do not assert a validation status.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": true,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-022",
+    "_desc": "object-amount",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "object-amount",
+    "requirement": "API spec §5.1 type gap",
+    "inputSummary": "total_amount is an object",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": {
+        "value": 500000
+      },
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Wrong-type handling and rejection status are unspecified; capture behavior",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "Object-typed total: handling unspecified.",
+    "studentFix": "Capture only; also confirm the server stays responsive.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": {
+              "value": 500000
+            },
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-023",
+    "_desc": "float-amount",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "float-amount",
+    "requirement": "FR-09 C3; integer-only constraint unspecified",
+    "inputSummary": "BIGBUY total_amount = 500000.5",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "BIGBUY",
+      "total_amount": 500000.5,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Integer-only currency handling is unspecified; capture whether the request is accepted and, if so, the returned calculation",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "Integer-only currency is not a documented constraint.",
+    "studentFix": "Capture accept/reject and the returned math only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "BIGBUY",
+            "total_amount": 500000.5,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-024",
+    "_desc": "huge-exact-amount",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "huge-exact-amount",
+    "requirement": "FR-09 C3; fixed formula",
+    "inputSummary": "BIGBUY total_amount = 1000000000000",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "BIGBUY",
+      "total_amount": 1000000000000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Apply succeeds; discount_amount = 50000 and final_amount = 999999950000",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Formula applies to any total ≥ min; 1e12 is below 2^53, so 999999950000 is exact.",
+    "studentFix": "Assert exact integer arithmetic; this is not a max-amount test.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "BIGBUY",
+            "total_amount": 1000000000000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-025",
+    "_desc": "fixed-discount-equals-total",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "fixed-discount-equals-total",
+    "requirement": "FR-09 formula",
+    "inputSummary": "run-scoped fixed coupon discount equals total",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "{{fx:equal}}",
+      "total_amount": 100000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Apply succeeds; discount_amount = 100000 and final_amount = 0",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "fixed-equal-coupon",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Fixed discount equal to total yields final 0 by the formula; no floor needed to reach it.",
+    "studentFix": "Precondition wrong in the Markdown: create a run-scoped fixed coupon (discount 100000, min ≤ 100000); total = 100000; cleanup by ID.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [
+        {
+          "key": "equal",
+          "type": "fixed",
+          "value": 100000,
+          "min": 100000,
+          "expiry": "future"
+        }
+      ],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "{{fx:equal}}",
+            "total_amount": 100000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-026",
+    "_desc": "fixed-discount-exceeds-total",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "fixed-discount-exceeds-total",
+    "requirement": "FR-09 formula; floor unspecified",
+    "inputSummary": "fixed discount exceeds total",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "{{fx:over}}",
+      "total_amount": 100000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "The documented formula yields a negative final_amount, but no floor/cap rule is specified; capture behavior only",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "fixed-over-total-coupon",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "Formula gives a negative `final_amount`, but README defines no floor or cap.",
+    "studentFix": "Exploratory; capture only, never a bug.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [
+        {
+          "key": "over",
+          "type": "fixed",
+          "value": 150000,
+          "min": 100000,
+          "expiry": "future"
+        }
+      ],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "{{fx:over}}",
+            "total_amount": 100000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-027",
+    "_desc": "percent-over-100",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "percent-over-100",
+    "requirement": "FR-09 formula; coupon constraint unspecified",
+    "inputSummary": "percent coupon has discount_value > 100",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "{{fx:pct150}}",
+      "total_amount": 100000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Coupon-creation bounds and negative final_amount handling are unspecified; capture behavior only",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "percent-over-100-coupon",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "Coupon-creation bounds (percent > 100) are not specified in FR-09.",
+    "studentFix": "Exploratory; capture only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [
+        {
+          "key": "pct150",
+          "type": "percent",
+          "value": 150,
+          "min": 100000,
+          "expiry": "future"
+        }
+      ],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "{{fx:pct150}}",
+            "total_amount": 100000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-028",
+    "_desc": "matching-valid-jwt-and-user-id",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "matching-valid-jwt-and-user-id",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "inputSummary": "valid user JWT and matching user_id",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Apply succeeds and returns the documented discount calculation",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Valid JWT with matching `user_id` and unused coupon is the C4 happy path.",
+    "studentFix": "None beyond the gating rules.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-029",
+    "_desc": "missing-jwt",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "missing-jwt",
+    "requirement": "FR-09 C4; SEC-02",
+    "inputSummary": "Authorization header omitted",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because applying a coupon requires a valid JWT; exact status and error schema are unspecified",
+    "assertions": [
+      "no-documented-success-body",
+      "protected-action-not-performed"
+    ],
+    "authMode": "none",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "C4 and SEC-02 require a valid JWT.",
+    "studentFix": "Rejection gate. Not a bug-by-source: the route currently lacks auth middleware, but the oracle stays C4.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "none",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-030",
+    "_desc": "malformed-jwt",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "malformed-jwt",
+    "requirement": "FR-09 C4; SEC-02",
+    "inputSummary": "Authorization: Bearer malformed",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because the JWT is invalid; exact status and error schema are unspecified",
+    "assertions": [
+      "no-documented-success-body",
+      "protected-action-not-performed"
+    ],
+    "authMode": "malformed",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "A malformed token is not a valid JWT (C4).",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "malformed",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-031",
+    "_desc": "expired-jwt",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "expired-jwt",
+    "requirement": "FR-09 C4; SEC-02",
+    "inputSummary": "expired but correctly signed JWT",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because an expired JWT is not valid; exact status and error schema are unspecified",
+    "assertions": [
+      "no-documented-success-body",
+      "protected-action-not-performed"
+    ],
+    "authMode": "expired",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman-plus-expired-token-fixture",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "An expired token is not valid (C4/SEC-02).",
+    "studentFix": "Rejection gate. Generate the token in a setup script from the disposable SUT secret; do not store the secret.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "expired",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-032",
+    "_desc": "missing-user-id",
+    "source": "AI",
+    "category": "domain/user_id",
+    "risk": "missing-user-id",
+    "requirement": "API spec §5.1; FR-09 C4–C5 mismatch",
+    "inputSummary": "valid JWT but omit user_id",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "The API example includes user_id, but requiredness and token fallback are unspecified; capture behavior without assuming apply records usage",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "The API example shows `user_id`, but requiredness and fallback to the token are unspecified.",
+    "studentFix": "Capture only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-033",
+    "_desc": "null-user-id",
+    "source": "AI",
+    "category": "domain/user_id",
+    "risk": "null-user-id",
+    "requirement": "API spec §5.1; FR-09 C4–C5 mismatch",
+    "inputSummary": "valid JWT and user_id = null",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": null
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Null handling and token fallback are unspecified; capture behavior",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "`null` `user_id` handling unspecified.",
+    "studentFix": "Capture only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": null
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-034",
+    "_desc": "string-user-id",
+    "source": "AI",
+    "category": "domain/user_id",
+    "risk": "string-user-id",
+    "requirement": "API spec §5.1 type gap",
+    "inputSummary": "valid JWT and user_id is numeric string",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserIdStr}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Identifier coercion is unspecified; capture behavior while verifying the JWT identity is authoritative",
+    "assertions": [
+      "response-received",
+      "capture-status-and-shape"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "Numeric-string identifier coercion unspecified.",
+    "studentFix": "Capture only; also record that the JWT user's usage (not the string's) was evaluated.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserIdStr}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-035",
+    "_desc": "nonexistent-body-user-id",
+    "source": "AI",
+    "category": "security/identity",
+    "risk": "nonexistent-body-user-id",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "inputSummary": "valid JWT but body user_id is nonexistent",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": 999999999
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Exploratory: nonexistent body user_id handling is unspecified; capture status/body only. Safety invariant: no discount that C1–C5 would deny for the JWT user.",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct",
+      "jwt-identity-used-for-c5"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INVALID",
+    "reasoning": "Oracle demands success for a nonexistent body `user_id`. README/API spec never define how body `user_id` relates to the JWT, so a rejection of an unknown ID is equally defensible.",
+    "studentFix": "Change to `INCOMPLETE`; capture status/body. Gate only on the safety invariant: no discount is granted that C1–C5 would deny for the JWT user.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": 999999999
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-036",
+    "_desc": "spoof-unused-user-while-token-user-at-limit",
+    "source": "AI",
+    "category": "security/identity",
+    "risk": "spoof-unused-user-while-token-user-at-limit",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "inputSummary": "JWT user is at limit; body points to another unused user",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{otherUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject based on the authenticated user's usage; body user_id must not bypass C5",
+    "assertions": [
+      "no-documented-success-body",
+      "token-user-usage-authoritative",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "token-user-at-limit",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Contract binds C5 to the logged-in (C4) user. A user at limit must not escape C5 by changing the body ID.",
+    "studentFix": "Seed the at-limit usage for the token user via `POST /api/coupon-usage`; rejection gate; verify usage count unchanged afterwards.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [
+        {
+          "who": "test",
+          "code": "SAVE10",
+          "times": 1
+        }
+      ],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{otherUserId}}"
+          },
+          "expect": "reject",
+          "usageUnchanged": true
+        }
+      ],
+      "needsOther": true,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-037",
+    "_desc": "spoof-limited-user-while-token-user-unused",
+    "source": "AI",
+    "category": "security/identity",
+    "risk": "spoof-limited-user-while-token-user-unused",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "inputSummary": "JWT user unused; body points to another user at limit",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{otherUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Apply succeeds because C5 belongs to the authenticated user, not the spoofed body ID",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct",
+      "token-user-usage-authoritative"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "other-user-at-limit",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Mirror of 036 from the same contract line: the token user is unused, so C5 holds.",
+    "studentFix": "Seed another real user at limit; success gate; if the SUT rejects, record as a candidate defect only after confirming the contract line with the student.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [
+        {
+          "who": "other",
+          "code": "SAVE10",
+          "times": 1
+        }
+      ],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{otherUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": true,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-038",
+    "_desc": "zero-body-user-id",
+    "source": "AI",
+    "category": "security/identity",
+    "risk": "zero-body-user-id",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "inputSummary": "valid JWT and user_id = 0",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": 0
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Exploratory: body user_id = 0 handling is unspecified; capture status/body only.",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct",
+      "jwt-identity-used-for-c5"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INVALID",
+    "reasoning": "Same defect as 035: `user_id = 0` may be legitimately rejected as invalid input; the success oracle is unsupported.",
+    "studentFix": "Change to `INCOMPLETE`; capture only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": 0
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-039",
+    "_desc": "valid-admin-jwt",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "valid-admin-jwt",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "inputSummary": "valid logged-in admin applies coupon for own identity",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{adminUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "C4 requires a valid logged-in user and does not exclude admin accounts; apply succeeds below the limit",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct"
+    ],
+    "authMode": "valid-admin",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "C4 requires a valid logged-in user and nowhere excludes admins.",
+    "studentFix": "Use an admin fixture token for its own identity and below-limit usage; success gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{adminUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-040",
+    "_desc": "zero-prior-uses",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "zero-prior-uses",
+    "requirement": "FR-09 C5",
+    "inputSummary": "authenticated user has zero prior uses",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Apply succeeds and returns the documented discount calculation",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "zero",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Zero prior uses < max (C5).",
+    "studentFix": "Seed explicit zero usage (count rows before the call).",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": true,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-041",
+    "_desc": "one-below-max",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "one-below-max",
+    "requirement": "FR-09 C5",
+    "inputSummary": "VIP100 max=2; authenticated user has one prior use",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "VIP100",
+      "total_amount": 400000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "One prior use is below max=2, so apply succeeds; discount_amount = 100000 and final_amount = 300000",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "token-user-one-vip100",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "VIP100 max = 2 with one use is below limit: 100000 / 300000.",
+    "studentFix": "Total must be 400000; seed exactly one VIP100 usage for the token user.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [
+        {
+          "who": "test",
+          "code": "VIP100",
+          "times": 1
+        }
+      ],
+      "steps": [
+        {
+          "body": {
+            "code": "VIP100",
+            "total_amount": 400000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-042",
+    "_desc": "exactly-at-max",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "exactly-at-max",
+    "requirement": "FR-09 C5",
+    "inputSummary": "SAVE10 max=1; authenticated user has one prior use",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because usage_count equals max_uses_per_user; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "token-user-at-limit",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "SAVE10 max = 1 and one prior use: count equals max, so C5 (`<`) fails.",
+    "studentFix": "Rejection gate; total ≥ 300000 so only C5 fails.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [
+        {
+          "who": "test",
+          "code": "SAVE10",
+          "times": 1
+        }
+      ],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-043",
+    "_desc": "above-max",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "above-max",
+    "requirement": "FR-09 C5",
+    "inputSummary": "VIP100 max=2; authenticated user has three prior uses",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "VIP100",
+      "total_amount": 400000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because usage_count is above max_uses_per_user; exact status and error schema are unspecified",
+    "assertions": [
+      "response-received",
+      "no-documented-success-body",
+      "no-usage-side-effect"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "token-user-above-vip100-limit",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Count above max still fails C5.",
+    "studentFix": "Rejection gate; seed three VIP100 usages via the usage endpoint (or a disclosed isolated fixture).",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [
+        {
+          "who": "test",
+          "code": "VIP100",
+          "times": 3
+        }
+      ],
+      "steps": [
+        {
+          "body": {
+            "code": "VIP100",
+            "total_amount": 400000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-044",
+    "_desc": "other-coupon-usage-not-counted",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "other-coupon-usage-not-counted",
+    "requirement": "FR-09 C5",
+    "inputSummary": "user used BIGBUY at limit but has not used SAVE10",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "C5 is per coupon; SAVE10 apply succeeds and uses only SAVE10 usage count",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct",
+      "usage-scoped-by-coupon-and-user"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "token-user-bigbuy-only",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "C5 is per coupon; BIGBUY usage must not block SAVE10.",
+    "studentFix": "Success gate; seed BIGBUY usage for the token user only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [
+        {
+          "who": "test",
+          "code": "BIGBUY",
+          "times": 1
+        }
+      ],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-045",
+    "_desc": "other-user-usage-not-counted",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "other-user-usage-not-counted",
+    "requirement": "FR-09 C5",
+    "inputSummary": "another user used SAVE10 at limit; authenticated user has zero uses",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "C5 is per user; apply succeeds for the authenticated unused user",
+    "assertions": [
+      "documented-success-fields",
+      "formula-correct",
+      "usage-scoped-by-coupon-and-user"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "other-user-at-limit",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "C5 is per user; another user's usage must not block this user.",
+    "studentFix": "Success gate; seed usage for a second fixture user only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [
+        {
+          "who": "other",
+          "code": "SAVE10",
+          "times": 1
+        }
+      ],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success"
+        }
+      ],
+      "needsOther": true,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-046",
+    "_desc": "sql-meta-code",
+    "source": "AI",
+    "category": "security/SEC-05",
+    "risk": "sql-meta-code",
+    "requirement": "SEC-05; FR-09 C1",
+    "inputSummary": "SQL metacharacters in code",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "' OR '1'='1",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Input remains data, does not select a coupon, and cannot alter coupon/usage tables; exact rejection status is unspecified",
+    "assertions": [
+      "no-documented-success-body",
+      "coupon-table-intact",
+      "usage-table-intact"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman-plus-isolated-db-diagnostic",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "SEC-05 requires SQL input to remain data.",
+    "studentFix": "Use `' OR '1'='1`; assert rejection gate, and coupons/usage row counts and schema unchanged.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "' OR '1'='1",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": true,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-047",
+    "_desc": "xss-shaped-code",
+    "source": "AI",
+    "category": "security/SEC-04",
+    "risk": "xss-shaped-code",
+    "requirement": "SEC-04 cross-layer",
+    "inputSummary": "script markup in coupon code",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "<script>alert(1)</script>",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "API behavior alone cannot prove UI escaping; if the value is rendered, the UI must escape it and not execute script",
+    "assertions": [
+      "capture-api-behavior",
+      "verify-ui-escaped-rendering"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman-plus-ui-verification",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "SEC-04 concerns UI rendering; an API-only run cannot prove escaping.",
+    "studentFix": "Capture API behavior; a SEC-04 verdict needs real UI evidence.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "<script>alert(1)</script>",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": true
+    }
+  },
+  {
+    "_id": "TC-FR09-048",
+    "_desc": "percent-success-schema-and-formula",
+    "source": "AI",
+    "category": "schema/success",
+    "risk": "percent-success-schema-and-formula",
+    "requirement": "API spec §5.1; FR-09 formula",
+    "inputSummary": "validate required success fields and percent calculation",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Successful JSON with numeric discount_amount=50000 and final_amount=450000; exact status is unspecified and additional keys are not forbidden",
+    "assertions": [
+      "content-type-json",
+      "required-fields-numeric",
+      "percent-formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Success body must carry numeric `discount_amount` and `final_amount` (API spec §5.1).",
+    "studentFix": "Assert JSON content-type, types, values; permit extra keys.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success",
+          "schema": true
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-049",
+    "_desc": "fixed-success-schema-and-formula",
+    "source": "AI",
+    "category": "schema/success",
+    "risk": "fixed-success-schema-and-formula",
+    "requirement": "API spec §5.1; FR-09 formula",
+    "inputSummary": "validate required success fields and fixed calculation",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "BIGBUY",
+      "total_amount": 600000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Successful JSON with numeric discount_amount=50000 and final_amount=550000; exact status is unspecified",
+    "assertions": [
+      "content-type-json",
+      "required-fields-numeric",
+      "fixed-formula-correct"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "VALID",
+    "reasoning": "Same schema oracle for the fixed coupon.",
+    "studentFix": "Use BIGBUY, total 600000; permit extra keys.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "BIGBUY",
+            "total_amount": 600000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success",
+          "schema": true
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-050",
+    "_desc": "error-schema-unspecified",
+    "source": "AI",
+    "category": "schema/error",
+    "risk": "error-schema-unspecified",
+    "requirement": "API spec §5.1 gap",
+    "inputSummary": "unknown coupon; capture error status and shape",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "NOPE-SCHEMA-{{runId}}",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "C1 requires rejection, but exact status, Content-Type, keys, and message are unspecified; only rejection is normative",
+    "assertions": [
+      "no-documented-success-body",
+      "capture-error-status-content-type-and-keys"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "none",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "C1 requires rejection, but status, Content-Type, keys and message are unspecified.",
+    "studentFix": "Capture the error shape as non-gating evidence.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "NOPE-SCHEMA-{{runId}}",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "_id": "TC-FR09-051",
+    "_desc": "apply-does-not-record-usage",
+    "source": "AI",
+    "category": "state/lifecycle",
+    "risk": "apply-does-not-record-usage",
+    "requirement": "FR-09 lifecycle gap",
+    "inputSummary": "compare usage count before and after successful apply",
+    "precondition": "Disposable database; seeded active coupon; authenticated test user below the usage limit",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Requirements define C5 but do not say apply writes usage; capture before/after count and do not treat unchanged or incremented count as a bug without an added requirement",
+    "assertions": [
+      "documented-success-fields",
+      "capture-usage-count-before-and-after"
+    ],
+    "authMode": "valid-user",
+    "fixture": "seeded-coupons",
+    "usageSeed": "zero",
+    "executionMode": "newman",
+    "cleanup": "delete run-scoped usage rows and fixtures only",
+    "audit": "INCOMPLETE",
+    "reasoning": "Whether apply writes usage is unspecified; a before/after change is not an oracle.",
+    "studentFix": "Capture the two counts only. The reject-side invariant is covered by student case `TC-FR09-055`.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture"
+        }
+      ],
+      "needsOther": false,
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "_id": "TC-FR09-052",
+    "_desc": "bigbuy-exact-minimum-fixed",
+    "category": "domain/total_amount-boundary",
+    "risk": "bigbuy-exact-minimum-fixed",
+    "requirement": "FR-09 C3; fixed formula",
+    "inputSummary": "BIGBUY with `total_amount = 500000` (exact minimum), then a second request with `499999`.",
+    "precondition": "Valid user, zero BIGBUY usage; no cleanup beyond run fixtures.",
+    "body": {
+      "code": "BIGBUY",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "500000: success, discount 50000, final 450000. 499999: rejected.",
+    "assertions": [],
+    "authMode": "user",
+    "fixture": "Valid user, zero BIGBUY usage; no cleanup beyond run fixtures.",
+    "usageSeed": "see exec",
+    "cleanup": "Valid user, zero BIGBUY usage; no cleanup beyond run fixtures.",
+    "whyAiMissed": "The AI tested the `>=` boundary only on the percent coupon SAVE10 (013–015). A per-coupon threshold lookup or a hard-coded 300000 would pass those and fail here on a different coupon and a fixed formula.",
+    "exec": {
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false,
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "needsOther": false,
+      "steps": [
+        {
+          "body": {
+            "code": "BIGBUY",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success",
+          "label": "exact minimum 500000"
+        },
+        {
+          "body": {
+            "code": "BIGBUY",
+            "total_amount": 499999,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject",
+          "label": "one below minimum 499999"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "_id": "TC-FR09-053",
+    "_desc": "usage-transition-across-limit",
+    "category": "state/usage-transition",
+    "risk": "usage-transition-across-limit",
+    "requirement": "FR-09 C5; contract lifecycle",
+    "inputSummary": "SAVE10 for a user with zero usage: apply (succeeds). Record one use via authenticated `POST /api/coupon-usage`. Apply again with the same body.",
+    "precondition": "Snapshot usage count before and after each step; delete usage rows and the fixture user.",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "First apply succeeds (450000). After the recorded use the same request is rejected (count 1 = max 1).",
+    "assertions": [],
+    "authMode": "user",
+    "fixture": "Snapshot usage count before and after each step; delete usage rows and the fixture user.",
+    "usageSeed": "see exec",
+    "cleanup": "Snapshot usage count before and after each step; delete usage rows and the fixture user.",
+    "whyAiMissed": "AI seeded each usage state directly (040–043) but never moved one user across the limit in a single flow. It therefore missed stale-state or caching defects that only show when the count changes between two applies.",
+    "exec": {
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false,
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "needsOther": false,
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success",
+          "label": "apply before any usage"
+        },
+        {
+          "action": "record-usage",
+          "code": "SAVE10",
+          "label": "record one use via POST /api/coupon-usage"
+        },
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject",
+          "label": "apply after usage reaches the limit"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "_id": "TC-FR09-054",
+    "_desc": "replay-consistent-with-usage-snapshot",
+    "category": "state/replay",
+    "risk": "replay-consistent-with-usage-snapshot",
+    "requirement": "FR-09 C5; contract lifecycle",
+    "inputSummary": "Send the identical valid SAVE10 apply request twice in a row without recording usage.",
+    "precondition": "Snapshot count before and after each call; delete run fixtures.",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Each response must match C1–C5 evaluated against the usage count snapshotted just before it: if the count is unchanged both succeed identically, if the count rose the second is rejected. No assertion that apply increments usage.",
+    "assertions": [],
+    "authMode": "user",
+    "fixture": "Snapshot count before and after each call; delete run fixtures.",
+    "usageSeed": "see exec",
+    "cleanup": "Snapshot count before and after each call; delete run fixtures.",
+    "whyAiMissed": "AI case 051 compares counts around one apply but never replays the request. Replay is where a single-use coupon would be double-spent, and the oracle has to be written as a consistency invariant because the spec is silent.",
+    "exec": {
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false,
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "needsOther": false,
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "by-usage",
+          "label": "first identical apply"
+        },
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "by-usage",
+          "label": "replayed identical apply"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "_id": "TC-FR09-055",
+    "_desc": "rejected-apply-has-no-usage-side-effect",
+    "category": "state/reject-no-side-effect",
+    "risk": "rejected-apply-has-no-usage-side-effect",
+    "requirement": "FR-09 C5; contract lifecycle",
+    "inputSummary": "Send a rejected apply (SAVE10 with `total_amount = 299999`) for a user with zero usage; separately for a user at limit.",
+    "precondition": "Snapshot `coupon_usage` counts via diagnostic read in the isolated DB; delete fixtures.",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 299999,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Rejected in both. Usage row count for the user and coupon is identical before and after; no other table row count changes.",
+    "assertions": [],
+    "authMode": "user",
+    "fixture": "Snapshot `coupon_usage` counts via diagnostic read in the isolated DB; delete fixtures.",
+    "usageSeed": "see exec",
+    "cleanup": "Snapshot `coupon_usage` counts via diagnostic read in the isolated DB; delete fixtures.",
+    "whyAiMissed": "AI checked usage change only for a successful apply (051). A rejected request that still consumes a use, or an at-limit user whose count keeps growing, would pass every rejection case it generated.",
+    "exec": {
+      "assertZeroBefore": false,
+      "tablesUnchanged": true,
+      "uiPending": false,
+      "auth": "user",
+      "coupons": [],
+      "usage": [
+        {
+          "who": "other",
+          "code": "SAVE10",
+          "times": 1
+        }
+      ],
+      "needsOther": true,
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 299999,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject",
+          "usageUnchanged": true,
+          "label": "zero-usage user, below minimum (C3)"
+        },
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{otherUserId}}"
+          },
+          "expect": "reject",
+          "as": "other",
+          "usageUnchanged": true,
+          "label": "at-limit user (C5)"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "_id": "TC-FR09-056",
+    "_desc": "forged-jwt-signature-and-alg-none",
+    "category": "security/jwt-signature",
+    "risk": "forged-jwt-signature-and-alg-none",
+    "requirement": "FR-09 C4; SEC-02",
+    "inputSummary": "Well-formed three-part JWT for the user with a tampered signature, and one with `alg: none`; valid body.",
+    "precondition": "Build tokens in a setup script from a valid token; never store the signing secret.",
+    "body": {
+      "code": "SAVE10",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Both rejected.",
+    "assertions": [],
+    "authMode": "bad-signature",
+    "fixture": "Build tokens in a setup script from a valid token; never store the signing secret.",
+    "usageSeed": "see exec",
+    "cleanup": "Build tokens in a setup script from a valid token; never store the signing secret.",
+    "whyAiMissed": "AI covered a missing, a non-JWT string and an expired token, but all of those fail before signature verification. Forged-signature and `alg: none` tokens test whether the signature is actually verified.",
+    "exec": {
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false,
+      "auth": "bad-signature",
+      "coupons": [],
+      "usage": [],
+      "needsOther": false,
+      "steps": [
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject",
+          "auth": "bad-signature",
+          "label": "tampered signature"
+        },
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject",
+          "auth": "alg-none",
+          "label": "alg none"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "_id": "TC-FR09-057",
+    "_desc": "empty-and-malformed-body-then-recovery",
+    "category": "domain/request-shape",
+    "risk": "empty-and-malformed-body-then-recovery",
+    "requirement": "API spec §5.1; FR-09 C1",
+    "inputSummary": "Valid JWT; send an empty body `{}`, then a malformed JSON string, then no body at all.",
+    "precondition": "No fixtures beyond the valid user; run after the other cases to prove availability.",
+    "body": null,
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Each is rejected with no discount fields; the next valid request in the same run still succeeds, proving the server did not crash.",
+    "assertions": [],
+    "authMode": "user",
+    "fixture": "No fixtures beyond the valid user; run after the other cases to prove availability.",
+    "usageSeed": "see exec",
+    "cleanup": "No fixtures beyond the valid user; run after the other cases to prove availability.",
+    "whyAiMissed": "AI partitioned each field separately, but only inside a well-formed JSON object. It never tested an unparseable or missing body, which hits the parser rather than the validation path.",
+    "exec": {
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false,
+      "auth": "user",
+      "coupons": [],
+      "usage": [],
+      "needsOther": false,
+      "steps": [
+        {
+          "rawBody": "{}",
+          "expect": "reject",
+          "label": "empty JSON object"
+        },
+        {
+          "rawBody": "{\"code\": \"SAVE10\", \"total_amount\": ",
+          "expect": "reject",
+          "label": "unparseable JSON"
+        },
+        {
+          "noBody": true,
+          "expect": "reject",
+          "label": "no body at all"
+        },
+        {
+          "body": {
+            "code": "SAVE10",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success-shape",
+          "label": "valid request still served"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "_id": "TC-FR09-058",
+    "_desc": "expiry-cutoff-yesterday-tomorrow-today",
+    "category": "domain/expiry-boundary",
+    "risk": "expiry-cutoff-yesterday-tomorrow-today",
+    "requirement": "FR-09 C2",
+    "inputSummary": "Run-scoped percent coupons with `expired_at` set to yesterday, to tomorrow, and to today.",
+    "precondition": "Create three coupons via the admin API with a run prefix; min ≤ total; delete by returned ID.",
+    "body": {
+      "code": "{{fx:yday}}",
+      "total_amount": 500000,
+      "user_id": "{{testUserId}}"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "mixed",
+    "expectStatus": null,
+    "expected": "Yesterday: rejected. Tomorrow: success with the formula. Today: `INCOMPLETE` because \"current date before `expired_at`\" has no time-of-day rule; capture only.",
+    "assertions": [],
+    "authMode": "user",
+    "fixture": "Create three coupons via the admin API with a run prefix; min ≤ total; delete by returned ID.",
+    "usageSeed": "see exec",
+    "cleanup": "Create three coupons via the admin API with a run prefix; min ≤ total; delete by returned ID.",
+    "whyAiMissed": "AI's only C2 case used the seeded 2020 coupon, which is far in the past. It never tested that the cutoff sits at the current date, where off-by-one and timezone defects occur.",
+    "exec": {
+      "assertZeroBefore": false,
+      "tablesUnchanged": false,
+      "uiPending": false,
+      "auth": "user",
+      "needsOther": false,
+      "usage": [],
+      "coupons": [
+        {
+          "key": "yday",
+          "type": "percent",
+          "value": 10,
+          "min": 100000,
+          "expiry": "yesterday"
+        },
+        {
+          "key": "tmrw",
+          "type": "percent",
+          "value": 10,
+          "min": 100000,
+          "expiry": "tomorrow"
+        },
+        {
+          "key": "today",
+          "type": "percent",
+          "value": 10,
+          "min": 100000,
+          "expiry": "today"
+        }
+      ],
+      "steps": [
+        {
+          "body": {
+            "code": "{{fx:yday}}",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "reject",
+          "label": "expired yesterday"
+        },
+        {
+          "body": {
+            "code": "{{fx:tmrw}}",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "success",
+          "label": "expires tomorrow"
+        },
+        {
+          "body": {
+            "code": "{{fx:today}}",
+            "total_amount": 500000,
+            "user_id": "{{testUserId}}"
+          },
+          "expect": "capture",
+          "label": "expires today (no time-of-day rule; INCOMPLETE)"
+        }
+      ]
+    }
+  }
+]
