@@ -213,7 +213,7 @@ phạm vi rõ ràng, không gộp lịch sử giả sau cùng).
 
 ### M3 — Full pipeline API Pool B: FR-09 Apply Discount Coupon
 
-**Trạng thái:** Chưa bắt đầu; chỉ chạy sau khi template M2 ổn định.
+**Trạng thái:** Stage 1–7 và disposable execution hoàn thành ngày 07/12/2026: 51 AI-generated case đã được human audit, 7 student-added case đã tích hợp, đủ 58 case đã chạy. Newman ghi 915 request, 856 assertion, 53 assertion failure; kết quả case: 21 PASS, 20 FAIL, 16 CAPTURED (exploratory), 1 INCOMPLETE. Bốn bug report cục bộ `BUG-FR09-001`–`004`; screenshot và GitHub Issue URL còn **PENDING HUMAN** (issue public chỉ tạo sau khi sinh viên duyệt payload). Verdict AI Audit Entry #5 chưa chốt.
 
 **Mục tiêu:** kiểm thử đủ năm điều kiện áp dụng coupon, công thức giảm giá và usage state bằng fixture
 độc lập.

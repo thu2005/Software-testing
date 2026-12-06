@@ -11,7 +11,7 @@
 | VALID | 0 |
 | INVALID | 0 |
 | INCOMPLETE | 4 |
-| PENDING HUMAN REVIEW | 0 |
+| PENDING HUMAN REVIEW | 1 |
 | **Finalized total** | **4** |
 
 ## Entry #1 — M1 baseline, contracts, smoke test and generator design
@@ -255,3 +255,36 @@ Tôi đã chụp đủ ba screenshot từ Newman HTML và sanitized JSON evidenc
 
 ---
 
+## Entry #5
+
+### (1) Prompt + Tool
+
+| Field | Content |
+|---|---|
+| **Tool** | Claude Code (Sonnet 5.5) |
+| **Timestamp** | 11:50 PM 06/12/2026, ICT |
+| **Artifact type** | M3 FR-09 commits, Postman/Newman harness, disposable execution, bug reports, workbook, run manifest |
+
+**Full prompt:**
+
+```text
+đã review và thêm case. làm tiếp các phần còn lại để done M3 nhé
+```
+
+### (2) AI Output
+
+```text
+Harness FR-09 (collection, engine, fixture helper, finalize script) và disposable run: 58 case, 915 request, 856 assertion, 53 failure; 21 PASS / 20 FAIL / 16 CAPTURED / 1 INCOMPLETE. Bốn bug report cục bộ BUG-FR09-001..004; screenshot và GitHub Issue URL để PENDING HUMAN; không push.
+```
+
+### (3) Verdict
+
+**`PENDING HUMAN REVIEW`**
+
+### (4) Reasoning
+
+Chưa có — sinh viên chưa đánh giá entry này.
+
+### (5) Student Fix
+
+Chưa có — verdict, reasoning và student fix là human-only.

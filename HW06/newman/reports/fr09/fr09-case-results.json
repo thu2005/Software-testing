@@ -1,0 +1,1752 @@
+[
+  {
+    "caseId": "TC-FR09-001",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "active-percent-code",
+    "requirement": "FR-09 C1–C5; formula",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-001: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-001: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-002",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "active-fixed-code",
+    "requirement": "FR-09 C1–C5; formula",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-003",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "empty-code",
+    "requirement": "FR-09 C1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-004",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "missing-code",
+    "requirement": "FR-09 C1; API spec §5.1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-005",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "null-code",
+    "requirement": "FR-09 C1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-006",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "numeric-code",
+    "requirement": "FR-09 C1; API spec §5.1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      404
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-007",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "unknown-code",
+    "requirement": "FR-09 C1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      404
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-008",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "inactive-code",
+    "requirement": "FR-09 C1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      404
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-009",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "expired-code",
+    "requirement": "FR-09 C2",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-010",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "lowercase-code",
+    "requirement": "FR-09 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      404
+    ],
+    "capture": [
+      {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "error"
+        ],
+        "usageBefore": null,
+        "usageAfter": null
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-011",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "leading-space-code",
+    "requirement": "FR-09 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      404
+    ],
+    "capture": [
+      {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "error"
+        ],
+        "usageBefore": null,
+        "usageAfter": null
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-012",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "trailing-space-code",
+    "requirement": "FR-09 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      404
+    ],
+    "capture": [
+      {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "error"
+        ],
+        "usageBefore": null,
+        "usageAfter": null
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-013",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "amount-equals-percent-threshold",
+    "requirement": "FR-09 C3; percent formula",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-013: success status is 2xx",
+        "message": "status 400: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-013: body has numeric discount_amount and final_amount",
+        "message": "discount_amount: expected undefined to be a number",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-013: discount_amount matches documented formula",
+        "message": "got undefined, expected 30000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-013: final_amount = total_amount - discount_amount",
+        "message": "got undefined, expected 270000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-014",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "amount-above-percent-threshold",
+    "requirement": "FR-09 C3; percent formula",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-014: discount_amount matches documented formula",
+        "message": "got -2700009, expected 30000.1: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-014: final_amount = total_amount - discount_amount",
+        "message": "got 3000010, expected 270000.9: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-015",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "amount-below-threshold",
+    "requirement": "FR-09 C3",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-016",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "zero-amount",
+    "requirement": "FR-09 C3",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-017",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "negative-amount",
+    "requirement": "FR-09 C3",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-018",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "missing-amount",
+    "requirement": "FR-09 C3; API spec §5.1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-019",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "null-amount",
+    "requirement": "FR-09 C3",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-020",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "numeric-string-amount",
+    "requirement": "API spec §5.1 type gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "success",
+          "coupon_id",
+          "discount_amount",
+          "final_amount",
+          "message"
+        ],
+        "discount": -4500000,
+        "final": 5000000,
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-021",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "boolean-amount",
+    "requirement": "API spec §5.1 type gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "capture": [
+      {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "error"
+        ],
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-022",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "object-amount",
+    "requirement": "API spec §5.1 type gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "capture": [
+      {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "error"
+        ],
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-023",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "float-amount",
+    "requirement": "FR-09 C3; integer-only constraint unspecified",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "success",
+          "coupon_id",
+          "discount_amount",
+          "final_amount",
+          "message"
+        ],
+        "discount": 50000,
+        "final": 450000.5,
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-024",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "huge-exact-amount",
+    "requirement": "FR-09 C3; fixed formula",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-025",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "fixed-discount-equals-total",
+    "requirement": "FR-09 formula",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-025: success status is 2xx",
+        "message": "status 400: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-025: body has numeric discount_amount and final_amount",
+        "message": "discount_amount: expected undefined to be a number",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-025: discount_amount matches documented formula",
+        "message": "got undefined, expected 100000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-025: final_amount = total_amount - discount_amount",
+        "message": "got undefined, expected 0: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-026",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "fixed-discount-exceeds-total",
+    "requirement": "FR-09 formula; floor unspecified",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "capture": [
+      {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "error"
+        ],
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-027",
+    "source": "AI",
+    "category": "domain/total_amount",
+    "risk": "percent-over-100",
+    "requirement": "FR-09 formula; coupon constraint unspecified",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "capture": [
+      {
+        "status": 400,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "error"
+        ],
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-028",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "matching-valid-jwt-and-user-id",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-028: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-028: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-029",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "missing-jwt",
+    "requirement": "FR-09 C4; SEC-02",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-029: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-029: no documented discount result is returned",
+        "message": "expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-003",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-030",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "malformed-jwt",
+    "requirement": "FR-09 C4; SEC-02",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-030: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-030: no documented discount result is returned",
+        "message": "expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-003",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-031",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "expired-jwt",
+    "requirement": "FR-09 C4; SEC-02",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-031: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-031: no documented discount result is returned",
+        "message": "expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-003",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-032",
+    "source": "AI",
+    "category": "domain/user_id",
+    "risk": "missing-user-id",
+    "requirement": "API spec §5.1; FR-09 C4–C5 mismatch",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "success",
+          "coupon_id",
+          "discount_amount",
+          "final_amount",
+          "message"
+        ],
+        "discount": -4500000,
+        "final": 5000000,
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-033",
+    "source": "AI",
+    "category": "domain/user_id",
+    "risk": "null-user-id",
+    "requirement": "API spec §5.1; FR-09 C4–C5 mismatch",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "success",
+          "coupon_id",
+          "discount_amount",
+          "final_amount",
+          "message"
+        ],
+        "discount": -4500000,
+        "final": 5000000,
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-034",
+    "source": "AI",
+    "category": "domain/user_id",
+    "risk": "string-user-id",
+    "requirement": "API spec §5.1 type gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "success",
+          "coupon_id",
+          "discount_amount",
+          "final_amount",
+          "message"
+        ],
+        "discount": -4500000,
+        "final": 5000000,
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-035",
+    "source": "AI",
+    "category": "security/identity",
+    "risk": "nonexistent-body-user-id",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "audit": "INVALID",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "success",
+          "coupon_id",
+          "discount_amount",
+          "final_amount",
+          "message"
+        ],
+        "discount": -4500000,
+        "final": 5000000,
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-036",
+    "source": "AI",
+    "category": "security/identity",
+    "risk": "spoof-unused-user-while-token-user-at-limit",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-036: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-036: no documented discount result is returned",
+        "message": "expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-004",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-037",
+    "source": "AI",
+    "category": "security/identity",
+    "risk": "spoof-limited-user-while-token-user-unused",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-037: success status is 2xx",
+        "message": "status 400: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-037: body has numeric discount_amount and final_amount",
+        "message": "discount_amount: expected undefined to be a number",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-037: discount_amount matches documented formula",
+        "message": "got undefined, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-037: final_amount = total_amount - discount_amount",
+        "message": "got undefined, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-004",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-038",
+    "source": "AI",
+    "category": "security/identity",
+    "risk": "zero-body-user-id",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "audit": "INVALID",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "success",
+          "coupon_id",
+          "discount_amount",
+          "final_amount",
+          "message"
+        ],
+        "discount": -4500000,
+        "final": 5000000,
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-039",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "valid-admin-jwt",
+    "requirement": "FR-09 C4–C5; SEC-02",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-039: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-039: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-040",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "zero-prior-uses",
+    "requirement": "FR-09 C5",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-040: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-040: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-041",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "one-below-max",
+    "requirement": "FR-09 C5",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-042",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "exactly-at-max",
+    "requirement": "FR-09 C5",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-043",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "above-max",
+    "requirement": "FR-09 C5",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-044",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "other-coupon-usage-not-counted",
+    "requirement": "FR-09 C5",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-044: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-044: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-045",
+    "source": "AI",
+    "category": "state/usage",
+    "risk": "other-user-usage-not-counted",
+    "requirement": "FR-09 C5",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-045: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-045: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-046",
+    "source": "AI",
+    "category": "security/SEC-05",
+    "risk": "sql-meta-code",
+    "requirement": "SEC-05; FR-09 C1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      404
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-047",
+    "source": "AI",
+    "category": "security/SEC-04",
+    "risk": "xss-shaped-code",
+    "requirement": "SEC-04 cross-layer",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "INCOMPLETE",
+    "targetStatus": 200,
+    "stepStatuses": [
+      404
+    ],
+    "capture": [
+      {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "error"
+        ],
+        "usageBefore": null,
+        "usageAfter": null
+      }
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-047: SEC-04 UI rendering evidence collected (pending human UI verification)",
+        "message": "UI evidence not collected by this API run",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-048",
+    "source": "AI",
+    "category": "schema/success",
+    "risk": "percent-success-schema-and-formula",
+    "requirement": "API spec §5.1; FR-09 formula",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-048: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-048: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-049",
+    "source": "AI",
+    "category": "schema/success",
+    "risk": "fixed-success-schema-and-formula",
+    "requirement": "API spec §5.1; FR-09 formula",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-050",
+    "source": "AI",
+    "category": "schema/error",
+    "risk": "error-schema-unspecified",
+    "requirement": "API spec §5.1 gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      404
+    ],
+    "capture": [
+      {
+        "status": 404,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "error"
+        ],
+        "usageBefore": null,
+        "usageAfter": null
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-051",
+    "source": "AI",
+    "category": "state/lifecycle",
+    "risk": "apply-does-not-record-usage",
+    "requirement": "FR-09 lifecycle gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "success",
+          "coupon_id",
+          "discount_amount",
+          "final_amount",
+          "message"
+        ],
+        "discount": -4500000,
+        "final": 5000000,
+        "usageBefore": 0,
+        "usageAfter": 0
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-052",
+    "source": "Student",
+    "category": "domain/total_amount-boundary",
+    "risk": "bigbuy-exact-minimum-fixed",
+    "requirement": "FR-09 C3; fixed formula",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400,
+      400
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-052 step1 (exact minimum 500000): success status is 2xx",
+        "message": "status 400: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-052 step1 (exact minimum 500000): body has numeric discount_amount and final_amount",
+        "message": "discount_amount: expected undefined to be a number",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-052 step1 (exact minimum 500000): discount_amount matches documented formula",
+        "message": "got undefined, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-052 step1 (exact minimum 500000): final_amount = total_amount - discount_amount",
+        "message": "got undefined, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-053",
+    "source": "Student",
+    "category": "state/usage-transition",
+    "risk": "usage-transition-across-limit",
+    "requirement": "FR-09 C5; contract lifecycle",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200,
+      200,
+      400
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-053 step1 (apply before any usage): discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-053 step1 (apply before any usage): final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-054",
+    "source": "Student",
+    "category": "state/replay",
+    "risk": "replay-consistent-with-usage-snapshot",
+    "requirement": "FR-09 C5; contract lifecycle",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200,
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-054 step1 (first identical apply): discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-054 step1 (first identical apply): final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-054 step2 (replayed identical apply): discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-054 step2 (replayed identical apply): final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-055",
+    "source": "Student",
+    "category": "state/reject-no-side-effect",
+    "risk": "rejected-apply-has-no-usage-side-effect",
+    "requirement": "FR-09 C5; contract lifecycle",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400,
+      400
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-056",
+    "source": "Student",
+    "category": "security/jwt-signature",
+    "risk": "forged-jwt-signature-and-alg-none",
+    "requirement": "FR-09 C4; SEC-02",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200,
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-056 step1 (tampered signature): rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-056 step1 (tampered signature): no documented discount result is returned",
+        "message": "expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-056 step2 (alg none): rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-056 step2 (alg none): no documented discount result is returned",
+        "message": "expected true to be false",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-003",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-057",
+    "source": "Student",
+    "category": "domain/request-shape",
+    "risk": "empty-and-malformed-body-then-recovery",
+    "requirement": "API spec §5.1; FR-09 C1",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400,
+      400,
+      500,
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR09-058",
+    "source": "Student",
+    "category": "domain/expiry-boundary",
+    "risk": "expiry-cutoff-yesterday-tomorrow-today",
+    "requirement": "FR-09 C2",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      400,
+      200,
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR09-058 step2 (expires tomorrow): discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      },
+      {
+        "test": "TC-FR09-058 step2 (expires tomorrow): final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true",
+        "request": "02 Target — POST /api/apply-coupon"
+      }
+    ],
+    "bugId": "BUG-FR09-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr09/fr09-newman-console.txt",
+      "newman/reports/fr09/fr09-newman-report.html"
+    ]
+  }
+]

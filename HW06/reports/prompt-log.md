@@ -362,3 +362,58 @@ Lưu ý: ảnh trong issue dùng raw link tới repo `Software-testing`; chúng 
 ```
 
 ---
+
+## [12] Claude Code (Sonnet 5.5) — 11:41 PM 06/12/2026
+
+**Task / artifact:** Tiếp tục M3 FR-09 sau khi Codex hết token: xác minh Stage 1–5 và commit generation.
+
+**Prompt:**
+
+```text
+@"2026.HW06.API Testing_En.pdf" là đề bài. @Software-testing\HW06\PLAN.md là file PLAN. @Software-testing\ là file bài tập, có nhiều homework bên trong, đang làm HW06. @CSC13003-eshop\ là repo ứng dụng Eshop. Mình đang làm dở task M3, codex đang chạy thì hết token, nguyên văn codex: "
+
+Mình sẽ giữ đúng chuỗi commit bắt buộc trong PLAN và không backdate/amend: kiểm tra lịch sử hiện có để xác định M2 đang thiếu commit nào, rồi chỉ stage đúng artifact tương ứng cho từng mốc còn thiếu. Sau khi M2 được đóng, M3 sẽ đi theo cùng 7-stage flow; các verdict human chưa có sẽ để chờ review, không tự gán.
+
+M2 đã được đóng bằng đúng ba mốc còn thiếu sau hai commit generation sẵn có: audit 6b778d5, extension/harness d3f0bea, execution/bug evidence 0f9be3e. Không push; file policy ngoài HW06 vẫn untracked và không được đưa vào commit.
+Bây giờ mình chuyển sang M3 Stage 1–5: đọc contract/requirement và route thật trước, đặc biệt giữ đúng lifecycle apply-coupon → coupon-usage, C4/JWT và user_id spoofing.
+
+Stage 1 xác nhận contract hiện có đúng với repo. Trong review kỹ thuật, mình đã giữ riêng ba loại oracle dễ bị sai: C3 dùng >=, C5 dựa trên usage được seed qua POST /api/coupon-usage, và các ràng buộc không được đặc tả (final_amount âm, percent >100, kiểu integer) đều là exploratory/INCOMPLETE. Tiếp theo mình sinh inventory Stage 2–5 với identity/auth/usage state tách rõ.
+
+Review vừa phát hiện một lỗi oracle quan trọng trong bản sinh đầu: API spec FR-09 không ghi success status, nên không được mặc định HTTP 200 hoặc dùng “status != 200” làm rejection oracle như FR-01. Mình đang sửa toàn bộ case sang business/schema oracle: success phải có hai trường và công thức đúng; rejection phải không trả documented success result, còn status cụ thể chỉ capture.
+"
+
+tiếp tục làm những gì nó đang làm nhé
+```
+
+**Output:**
+
+```text
+Stage 1–5 của M3 (FR-09 POST /api/apply-coupon) đã xong và đã commit; Stage 6 do bạn làm.
+- Chạy lại generate-fr09-artifacts.js cho kết quả giống hệt (idempotent); 51 case AI-generated, ID duy nhất, JSON parse được.
+- Không còn case nào dùng "status != 200" hay tự đặt mã status; success kiểm tra hai trường và công thức, rejection chỉ kiểm tra không trả kết quả thành công.
+- 51 dòng audit đang `PENDING HUMAN`, chưa có kết quả chạy hay bug.
+- Đã commit bdf3aa7 "[HW06] Generate FR-09 M3 test inventory" (chỉ artifact FR-09); không push.
+Bước tiếp theo (bạn làm): audit 51 case với verdict VALID/INVALID/INCOMPLETE + reasoning + fix, và tự thêm ít nhất 5 case (Stage 7) kèm "Why AI missed this".
+```
+
+---
+
+## [13] Claude Code (Sonnet 5.5) — 11:50 PM 06/12/2026
+
+**Task / artifact:** Hoàn tất M3 FR-09: commit audit/extension, harness Postman/Newman, disposable execution, bug reports, Excel, run manifest.
+
+**Prompt:**
+
+```text
+đã review và thêm case. làm tiếp các phần còn lại để done M3 nhé
+```
+
+**Output:**
+
+```text
+Đã commit audit (96775c2) và extension/harness (2238b4f); xây harness FR-09: collection 4 request/iteration, engine, fixture helper (chỉ chạy trên disposable DB), finalize script.
+58 case (51 AI + 7 student) chạy trong disposable SUT: Newman 915 request, 856 assertion, 53 assertion failure; 21 PASS / 20 FAIL / 16 CAPTURED / 1 INCOMPLETE. Lần chạy lặp lại cho đúng cùng 53 failure.
+Bốn nhóm defect có bug report cục bộ: BUG-FR09-001 công thức percent sai (discount âm), 002 total bằng minimum bị từ chối (C3 phải >=), 003 không kiểm tra JWT (SEC-02), 004 giới hạn C5 theo body user_id thay vì token. Screenshot và GitHub Issue URL để PENDING HUMAN; chưa tạo issue, chưa push.
+```
+
+---
