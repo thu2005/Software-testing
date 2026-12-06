@@ -1,0 +1,1214 @@
+[
+  {
+    "caseId": "TC-FR01-001",
+    "source": "AI",
+    "category": "domain/name",
+    "risk": "valid-ascii-name",
+    "requirement": "FR-01; API spec §1.1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-002",
+    "source": "AI",
+    "category": "domain/name",
+    "risk": "empty-name",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-002 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-003",
+    "source": "AI",
+    "category": "domain/name",
+    "risk": "missing-name",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-003 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-004",
+    "source": "AI",
+    "category": "domain/name",
+    "risk": "null-name",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-004 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-005",
+    "source": "AI",
+    "category": "domain/name",
+    "risk": "numeric-name",
+    "requirement": "FR-01; API spec §1.1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-005 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-006",
+    "source": "AI",
+    "category": "domain/name",
+    "risk": "very-long-name",
+    "requirement": "API spec gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-007",
+    "source": "AI",
+    "category": "domain/name",
+    "risk": "unicode-name",
+    "requirement": "FR-01",
+    "audit": "INVALID",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-008",
+    "source": "AI",
+    "category": "domain/name",
+    "risk": "whitespace-only-name",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-008 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-009",
+    "source": "AI",
+    "category": "domain/name",
+    "risk": "special-character-name",
+    "requirement": "API spec gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-010",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "empty-email",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-010 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-011",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "missing-email",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-011 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-012",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "null-email",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-012 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-013",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "numeric-email",
+    "requirement": "FR-01; API spec §1.1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-013 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-014",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "email-without-at",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-014 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-015",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "email-without-domain",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-015 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-016",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "email-without-tld",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-016 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-017",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "email-leading-space",
+    "requirement": "FR-01",
+    "audit": "INVALID",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-018",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "email-trailing-space",
+    "requirement": "FR-01",
+    "audit": "INVALID",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-019",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "very-long-email",
+    "requirement": "API spec gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-020",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "preexisting-duplicate-email",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-020 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-006",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/67",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-021",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "email-case-variant",
+    "requirement": "API spec gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-022",
+    "source": "AI",
+    "category": "domain/email",
+    "risk": "email-plus-alias",
+    "requirement": "API spec gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-023",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "empty-password",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-023 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-024",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "missing-password",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-024 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-025",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "null-password",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-025 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-026",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "numeric-password",
+    "requirement": "FR-01; API spec §1.1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-026 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-027",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "short-password",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-027 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-028",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "password-no-uppercase",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-028 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-029",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "password-no-lowercase",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-029 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-030",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "password-no-digit",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-030 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-031",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "password-no-special",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-031 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-032",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "password-undocumented-special-only",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-032 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-033",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "password-exact-minimum-length",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-034",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "password-only-spaces",
+    "requirement": "FR-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-034 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-005",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/66",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-035",
+    "source": "AI",
+    "category": "domain/password",
+    "risk": "very-long-valid-password",
+    "requirement": "API spec gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-036",
+    "source": "AI",
+    "category": "contract-gap/confirm-password",
+    "risk": "guessed-confirm-field-matching",
+    "requirement": "FR-01 vs API spec mismatch",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-037",
+    "source": "AI",
+    "category": "contract-gap/confirm-password",
+    "risk": "guessed-confirm-field-mismatch",
+    "requirement": "FR-01 vs API spec mismatch",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-038",
+    "source": "AI",
+    "category": "security/SEC-01",
+    "risk": "password-not-plaintext-at-rest",
+    "requirement": "SEC-01",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": false,
+    "bugId": "BUG-FR01-007",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/68",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html",
+      "newman/reports/fr01/external/tc-fr01-038.json"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-039",
+    "source": "AI",
+    "category": "security/SEC-05",
+    "risk": "sql-meta-in-email",
+    "requirement": "SEC-05",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": true,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html",
+      "newman/reports/fr01/external/tc-fr01-039.json"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-040",
+    "source": "AI",
+    "category": "security/SEC-05",
+    "risk": "sql-meta-in-name",
+    "requirement": "SEC-05",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": true,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html",
+      "newman/reports/fr01/external/tc-fr01-040.json"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-041",
+    "source": "AI",
+    "category": "security/SEC-04",
+    "risk": "stored-xss-name",
+    "requirement": "SEC-04 (cross-layer)",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "INCOMPLETE",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-041 external evidence is supplied",
+        "message": "Pending: verify-ui-escaped-rendering: expected false to deeply equal true",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-042",
+    "source": "AI",
+    "category": "security/additional",
+    "risk": "password-not-returned",
+    "requirement": "Additional sensitive-data disclosure check",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-043",
+    "source": "AI",
+    "category": "security/additional",
+    "risk": "registration-role-mass-assignment",
+    "requirement": "Additional check; SEC-06 is N/A",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-044",
+    "source": "AI",
+    "category": "security/auth-boundary",
+    "risk": "public-registration-without-jwt",
+    "requirement": "API spec §1.1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-045",
+    "source": "AI",
+    "category": "schema/success",
+    "risk": "json-content-type",
+    "requirement": "API spec §1.1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-046",
+    "source": "AI",
+    "category": "schema/success",
+    "risk": "documented-success-fields",
+    "requirement": "API spec §1.1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-047",
+    "source": "AI",
+    "category": "schema/error",
+    "risk": "duplicate-error-schema-unspecified",
+    "requirement": "FR-01; API spec gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "TC-FR01-047 requirement-backed rejection",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "02 Target — Register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-006",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/67",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-048",
+    "source": "AI",
+    "category": "state/duplicate",
+    "risk": "immediate-request-replay",
+    "requirement": "FR-01 unique email",
+    "audit": "INCOMPLETE",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "newmanFailures": [
+      {
+        "test": "Replay is rejected",
+        "message": "expected 200 to not deeply equal 200",
+        "request": "05 Supplemental — Replay or Re-register"
+      }
+    ],
+    "externalPassed": null,
+    "bugId": "BUG-FR01-006",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/67",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-049",
+    "source": "AI",
+    "category": "state/persistence",
+    "risk": "register-then-login",
+    "requirement": "FR-01; API spec §1.2",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-050",
+    "source": "AI",
+    "category": "state/reuse",
+    "risk": "delete-then-reregister-email",
+    "requirement": "API lifecycle gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-051",
+    "source": "Student",
+    "category": "state/concurrency",
+    "risk": "concurrent-duplicate-registration",
+    "requirement": "FR-01 unique email",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": null,
+    "newmanFailures": [],
+    "externalPassed": false,
+    "bugId": "BUG-FR01-006",
+    "issueUrl": "https://github.com/thu2005/CSC13003_eshop/issues/67",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html",
+      "newman/reports/fr01/external/tc-fr01-051.json"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-052",
+    "source": "Student",
+    "category": "domain/password-boundary",
+    "risk": "ampersand-at-minimum-password-boundary",
+    "requirement": "FR-01",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-053",
+    "source": "Student",
+    "category": "security/SEC-05",
+    "risk": "sql-metacharacters-in-password-round-trip",
+    "requirement": "FR-01; SEC-05; API spec §1.2",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": true,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html",
+      "newman/reports/fr01/external/tc-fr01-053.json"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-054",
+    "source": "Student",
+    "category": "security/overposting",
+    "risk": "primary-key-overposting",
+    "requirement": "API request contract gap",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR01-055",
+    "source": "Student",
+    "category": "state/response-integrity",
+    "risk": "response-id-resource-mapping",
+    "requirement": "FR-01; API spec §1.1",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "newmanFailures": [],
+    "externalPassed": null,
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr01/fr01-newman-console.txt",
+      "newman/reports/fr01/fr01-newman-report.html"
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 
 **Student:** Nguyễn Đoàn Xuân Thu  
 **Student ID:** 23120170  
-**Review date:** 04/12/2026
+**Review date:** 06/12/2026
 
 ## Verdict Summary
 
@@ -10,8 +10,9 @@
 |---|---:|
 | VALID | 0 |
 | INVALID | 0 |
-| INCOMPLETE | 1 |
-| **Total** | **1** |
+| INCOMPLETE | 4 |
+| PENDING HUMAN REVIEW | 0 |
+| **Finalized total** | **4** |
 
 ## Entry #1 — M1 baseline, contracts, smoke test and generator design
 
@@ -79,4 +80,178 @@ Tôi đã bổ sung các phần còn thiếu để hoàn tất M1:
 - `diagrams/test-generator.drawio`
 - `diagrams/test-generator.png`
 - `reports/m1-status.md`
+
+---
+
+## Entry #2
+
+### (1) Prompt + Tool
+
+| Field | Content |
+|---|---|
+| **Tool** | OpenAI Codex |
+| **Timestamp** | 1:46 AM 04/12/2026, ICT |
+| **Artifact type** | M2 FR-01 Stage 1–5 generation, Newman data, and related artifacts |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- ai-audit-report.md: Software-testing/HW06/reports/ai-audit-report.md
+- diagram (1).drawio: Software-testing/HW06/diagrams/diagram (1).drawio
+- prompt-log.md: Software-testing/HW06/reports/prompt-log.md
+
+## My request:
+commit nhé, prefix [HW06]. xong thì làm M2: thực hiện stage generation, sinh tối thiểu 35 test case không padding, tạo data Newman và các artifact liên quan. review và sửa lại nếu cần
+```
+
+### (2) AI Output
+
+```text
+Đã hoàn thành và commit hai mốc với prefix `[HW06]`:
+
+- M1: commit `529ed9d` — `[HW06] Complete M1 API testing baseline`.
+- M2 generation: commit `[HW06] Generate FR-01 M2 test inventory`.
+- M2 formatting validation fix: commit `[HW06] Normalize FR-01 generated artifacts`.
+
+M2 FR-01 hiện có 50 AI-generated case khác nhau, từ `TC-FR01-001` đến `TC-FR01-050`, gồm 37 normative oracle và 13 case `INCOMPLETE`/exploratory. Các artifact chính:
+
+- [ai-generated.md](D:/testing/CSC13003/Software-testing/HW06/test-cases/fr01/ai-generated.md)
+- [fr01-cases.json](D:/testing/CSC13003/Software-testing/HW06/api-tests/data/fr01-cases.json)
+- [generation-stages.md](D:/testing/CSC13003/Software-testing/HW06/test-cases/fr01/generation-stages.md)
+- [generation-review.md](D:/testing/CSC13003/Software-testing/HW06/test-cases/fr01/generation-review.md)
+- [m2-generation-status.md](D:/testing/CSC13003/Software-testing/HW06/reports/m2-generation-status.md)
+
+Vòng review đã sửa oracle về sensitive response thành `INCOMPLETE`, không gán nhầm role injection cho SEC-06, tách XSS API khỏi UI oracle, và bổ sung hai partition mật khẩu có rủi ro riêng: boundary đúng 8 ký tự và ký tự đặc biệt ngoài danh sách cho phép.
+
+Validation đạt: 50 JSON case = 50 Markdown row, ID/risk đều unique, không có status lỗi tự bịa, không có human verdict hay execution evidence giả. Chưa chạy SUT/Newman ở M2.
+
+Các gate tiếp theo vẫn để đúng chủ thể: bạn audit 50 case ở Stage 6 và thêm ít nhất 5 student case ở Stage 7; sau đó mới build collection cuối, chạy trên disposable database và thu evidence. File policy PDF ngoài HW06 vẫn không được đưa vào commit.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Output tạo được inventory ban đầu đủ lớn và không padding, nhưng mới dừng ở Stage 1–5. M2 chưa có human audit 100%, năm case do sinh viên bổ sung, collection đã review, execution, cleanup evidence, Excel hay bug triage. Vì vậy output hữu ích nhưng chưa hoàn thành artifact M2.
+
+### (5) Student Fix
+
+Tôi đã review đủ 50 case trong `test-cases/fr01/audit.md`, chốt 33 `VALID`, 3 `INVALID`, 14 `INCOMPLETE`; áp dụng correction cho `TC-FR01-007/017/018/048`; và tự bổ sung năm case `TC-FR01-051`–`055` trong `student-added.md`. Sau đó tôi yêu cầu tích hợp đủ 55 case và tạo harness để tiếp tục review.
+
+---
+
+## Entry #3
+
+### (1) Prompt + Tool
+
+| Field | Content |
+|---|---|
+| **Tool** | OpenAI Codex |
+| **Timestamp** | 2:09 AM 05/12/2026, ICT |
+| **Artifact type** | M2 FR-01 reviewed 55-case collection and static harness validation |
+
+**Full prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- student-added.md: Software-testing/HW06/test-cases/fr01/student-added.md
+- audit.md: Software-testing/HW06/test-cases/fr01/audit.md
+
+## My request:
+Stage 6 và Stage 7 đã hoàn tất. Đọc `test-cases/fr01/audit.md` và `student-added.md`; áp dụng chính xác các correction, tích hợp đủ 55 case vào data/Markdown, rồi tạo và validate collection FR-01. Giữ nguyên human verdict, không tự re-audit. Dừng trước khi chạy Newman để mình review harness
+```
+
+### (2) AI Output
+
+```text
+Đã tích hợp xong Stage 6–7 và dừng trước Newman như yêu cầu.
+
+- 55 case đã được hợp nhất trong `fr01-cases.json`: 50 AI + 5 student-added, ID `TC-FR01-001`–`055`, không trùng ID/risk.
+- Giữ nguyên human verdict: 33 `VALID`, 3 `INVALID`, 14 `INCOMPLETE`; 5 case mới giữ nhãn `STUDENT-AUTHORED`, không bị AI tự gán verdict.
+- Đã áp đúng correction cho `007`, `017`, `018`; verdict vẫn `INVALID` nhưng oracle thực thi là exploratory `INCOMPLETE`. Renderer của `048` đã sửa thành “first request 200; replay must reject; replay status/body unspecified”. `047` vẫn gate duplicate rejection nhưng không tự đặt error schema/status.
+- Đã cập nhật `ai-generated.md` và tạo `reviewed-suite.md` bao phủ đủ 55 case.
+- Đã tạo collection `HW06-FR01.postman_collection.json` và builder tái lập `build-fr01-reviewed-suite.js`.
+
+Static validation đạt: collection v2.1 parse được, có 10 request tuần tự, 20 Postman script block hợp lệ cú pháp, collection-level `X-Student-Id: 23120170`, placeholder credentials, setup/cleanup theo exact ID và cleanup verification.
+
+Harness không che giấu giới hạn: `TC-FR01-051` báo cần external concurrency runner; các kiểm tra DB/UI để `externalEvidenceReady: false` nên không thể âm thầm pass. Chi tiết nằm trong `m2-harness-validation.md` và `m2-generation-status.md`.
+
+Không khởi động backend, không chạy Newman/Postman, không tạo execution evidence và chưa commit. File policy PDF ngoài HW06 vẫn không bị đụng tới.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Output đã tích hợp đúng human verdict và dựng được collection có ranh giới external check rõ, nhưng harness chưa đủ assertion/identity/cleanup cho một số case và chưa có adapter thực thi các capability ngoài Newman. Vì vậy chưa thể dùng bản này để kết thúc M2 an toàn.
+
+### (5) Student Fix
+
+Tôi đã bổ sung assertion/capture còn thiếu cho `TC-042/045/047/049`; thêm persisted-identity check cho `TC-007/017/018/021`; siết `TC-043/054` để không còn trường hợp không tìm thấy user vẫn pass; thêm cleanup fallback theo email và resolve ID trước delete/re-register cho `TC-050`. Tôi cũng thêm concurrency runner, DB evidence checker, hướng dẫn UI evidence, rồi regenerate harness đạt 55 case, 11 request và 22 script block parse thành công. Các sửa đổi này là kết quả human review; AI không re-audit verdict.
+
+---
+
+## Entry #4
+
+### (1) Prompt + Tool
+
+| Field | Content |
+|---|---|
+| **Tool** | OpenAI Codex |
+| **Timestamp** | 10:47 PM 06/12/2026, ICT |
+| **Artifact type** | M2 FR-01 disposable execution, evidence, workbook, bug triage, prompt log, and audit |
+
+**Full prompt:**
+
+```text
+Đã sửa hợp lý và regenerate harness:
+
+- Bổ sung assertion/capture còn thiếu cho `TC-042/045/047/049`.
+- Thêm persisted-identity check cho `TC-007/017/018/021`.
+- Siết assertion `TC-043/054`, không còn trường hợp không tìm thấy user vẫn pass.
+- Cleanup có fallback theo email; `TC-050` resolve ID trước khi delete/re-register.
+- Thêm concurrency runner, DB evidence checker và hướng dẫn UI evidence.
+- Validation đạt: 55 case, 11 request, 22 script block parse thành công; chưa chạy SUT/Newman, không tạo evidence giả.
+
+mình đã review và sửa. bắt đầu hoàn thành M2 nhé. 3 prompt gần nhất này sẽ audit lần lượt incomplete, incomplete, cái thứ 3 để lại verdict vì mình sẽ xem bạn làm ok chưa rồi mới chốt. về human fix bạn dựa vào những gì mình đã review, fix để điền nhé
+```
+
+### (2) AI Output
+
+```text
+Đã hoàn tất phần kỹ thuật M2 và giữ nguyên các failure thật.
+
+- 55 case đã chạy trong disposable SUT: 26 `PASS`, 28 `FAIL`, 1 `INCOMPLETE`; Newman ghi 283 request, 651 assertion và 27 assertion failure.
+- External evidence xác nhận `TC-038` lưu mật khẩu plaintext và `TC-051` tạo hai account khi đăng ký đồng thời; `TC-039/040/053` đạt kiểm tra DB. Cleanup còn 0 test user, DB working copy giữ nguyên hash.
+- Đã tạo HTML đã loại sensitive data, console, sanitized JSON, case-result JSON, workbook 55 dòng và ba bug report cục bộ `BUG-FR01-001`–`003`.
+- `TC-041` vẫn `INCOMPLETE` vì chưa có UI route/browser evidence hợp lệ. Không tạo screenshot hay GitHub Issue giả.
+- Audit ba prompt đã cập nhật: hai prompt trước là `INCOMPLETE`; prompt này là `PENDING HUMAN REVIEW` và chưa được tính thành verdict hoàn tất.
+
+Các artifact chính: [M2 execution summary](D:/testing/CSC13003/Software-testing/HW06/reports/m2-execution-summary.md), [run manifest](D:/testing/CSC13003/Software-testing/HW06/reports/m2-run-manifest.md), [HTML report](D:/testing/CSC13003/Software-testing/HW06/newman/reports/fr01/fr01-newman-report.html), [Excel](D:/testing/CSC13003/Software-testing/HW06/test-cases/HW06-test-cases.xlsx), và [AI audit](D:/testing/CSC13003/Software-testing/HW06/reports/ai-audit-report.md).
+
+Còn hai phần cần bạn làm/review để đóng milestone theo policy: chụp screenshot thật cho ba bug report và chốt verdict Entry #4; chỉ tạo GitHub Issues sau khi bạn duyệt payload/cho phép rõ ràng. Chưa commit hoặc push.
+```
+
+### (3) Verdict
+
+**`INCOMPLETE`**
+
+### (4) Reasoning
+
+Tôi đánh giá output là `INCOMPLETE` vì phần kỹ thuật và evidence M2 đã được tạo, nhưng tại thời điểm bàn giao vẫn còn thiếu ba screenshot bug thật, GitHub Issue URL, và human verdict cuối cho chính entry này. Output đã nêu đúng các gate còn lại thay vì tự tạo evidence hoặc tự chốt verdict.
+
+### (5) Student Fix
+
+Tôi đã chụp đủ ba screenshot từ Newman HTML và sanitized JSON evidence, kiểm tra nội dung, rồi duyệt việc tạo ba GitHub Issues trong repo SUT. Tôi chốt verdict Entry #4 là `INCOMPLETE`; các screenshot và issue URL được bổ sung sau output AI ban đầu, không sửa lại nội dung output đã audit.
+
+---
 

@@ -234,3 +234,131 @@ Các gate tiếp theo vẫn để đúng chủ thể: bạn audit 50 case ở St
 ```
 
 ---
+
+## [8] OpenAI Codex — 02:09 AM 05/12/2026
+
+**Task / artifact:** Tích hợp Stage 6–7 vào inventory 55 case và tạo/validate collection FR-01.
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- student-added.md: Software-testing/HW06/test-cases/fr01/student-added.md
+- audit.md: Software-testing/HW06/test-cases/fr01/audit.md
+
+## My request:
+Stage 6 và Stage 7 đã hoàn tất. Đọc `test-cases/fr01/audit.md` và `student-added.md`; áp dụng chính xác các correction, tích hợp đủ 55 case vào data/Markdown, rồi tạo và validate collection FR-01. Giữ nguyên human verdict, không tự re-audit. Dừng trước khi chạy Newman để mình review harness
+```
+
+**Output:**
+
+```text
+Đã tích hợp xong Stage 6–7 và dừng trước Newman như yêu cầu.
+
+- 55 case đã được hợp nhất trong `fr01-cases.json`: 50 AI + 5 student-added, ID `TC-FR01-001`–`055`, không trùng ID/risk.
+- Giữ nguyên human verdict: 33 `VALID`, 3 `INVALID`, 14 `INCOMPLETE`; 5 case mới giữ nhãn `STUDENT-AUTHORED`, không bị AI tự gán verdict.
+- Đã áp đúng correction cho `007`, `017`, `018`; verdict vẫn `INVALID` nhưng oracle thực thi là exploratory `INCOMPLETE`. Renderer của `048` đã sửa thành “first request 200; replay must reject; replay status/body unspecified”. `047` vẫn gate duplicate rejection nhưng không tự đặt error schema/status.
+- Đã cập nhật `ai-generated.md` và tạo `reviewed-suite.md` bao phủ đủ 55 case.
+- Đã tạo collection `HW06-FR01.postman_collection.json` và builder tái lập `build-fr01-reviewed-suite.js`.
+
+Static validation đạt: collection v2.1 parse được, có 10 request tuần tự, 20 Postman script block hợp lệ cú pháp, collection-level `X-Student-Id: 23120170`, placeholder credentials, setup/cleanup theo exact ID và cleanup verification.
+
+Harness không che giấu giới hạn: `TC-FR01-051` báo cần external concurrency runner; các kiểm tra DB/UI để `externalEvidenceReady: false` nên không thể âm thầm pass. Chi tiết nằm trong `m2-harness-validation.md` và `m2-generation-status.md`.
+
+Không khởi động backend, không chạy Newman/Postman, không tạo execution evidence và chưa commit. File policy PDF ngoài HW06 vẫn không bị đụng tới.
+```
+
+---
+
+## [9] OpenAI Codex — 10:47 PM 06/12/2026
+
+**Task / artifact:** Hoàn tất M2 FR-01 bằng disposable execution, external evidence, Newman report, Excel, bug triage và AI audit.
+
+**Prompt:**
+
+```text
+Đã sửa hợp lý và regenerate harness:
+
+- Bổ sung assertion/capture còn thiếu cho `TC-042/045/047/049`.
+- Thêm persisted-identity check cho `TC-007/017/018/021`.
+- Siết assertion `TC-043/054`, không còn trường hợp không tìm thấy user vẫn pass.
+- Cleanup có fallback theo email; `TC-050` resolve ID trước khi delete/re-register.
+- Thêm concurrency runner, DB evidence checker và hướng dẫn UI evidence.
+- Validation đạt: 55 case, 11 request, 22 script block parse thành công; chưa chạy SUT/Newman, không tạo evidence giả.
+
+mình đã review và sửa. bắt đầu hoàn thành M2 nhé. 3 prompt gần nhất này sẽ audit lần lượt incomplete, incomplete, cái thứ 3 để lại verdict vì mình sẽ xem bạn làm ok chưa rồi mới chốt. về human fix bạn dựa vào những gì mình đã review, fix để điền nhé
+```
+
+**Output:**
+
+```text
+Đã hoàn tất phần kỹ thuật M2 và giữ nguyên các failure thật.
+
+- 55 case đã chạy trong disposable SUT: 26 `PASS`, 28 `FAIL`, 1 `INCOMPLETE`; Newman ghi 283 request, 651 assertion và 27 assertion failure.
+- External evidence xác nhận `TC-038` lưu mật khẩu plaintext và `TC-051` tạo hai account khi đăng ký đồng thời; `TC-039/040/053` đạt kiểm tra DB. Cleanup còn 0 test user, DB working copy giữ nguyên hash.
+- Đã tạo HTML đã loại sensitive data, console, sanitized JSON, case-result JSON, workbook 55 dòng và ba bug report cục bộ `BUG-FR01-001`–`003`.
+- `TC-041` vẫn `INCOMPLETE` vì chưa có UI route/browser evidence hợp lệ. Không tạo screenshot hay GitHub Issue giả.
+- Audit ba prompt đã cập nhật: hai prompt trước là `INCOMPLETE`; prompt này là `PENDING HUMAN REVIEW` và chưa được tính thành verdict hoàn tất.
+
+Các artifact chính: [M2 execution summary](D:/testing/CSC13003/Software-testing/HW06/reports/m2-execution-summary.md), [run manifest](D:/testing/CSC13003/Software-testing/HW06/reports/m2-run-manifest.md), [HTML report](D:/testing/CSC13003/Software-testing/HW06/newman/reports/fr01/fr01-newman-report.html), [Excel](D:/testing/CSC13003/Software-testing/HW06/test-cases/HW06-test-cases.xlsx), và [AI audit](D:/testing/CSC13003/Software-testing/HW06/reports/ai-audit-report.md).
+
+Còn hai phần cần bạn làm/review để đóng milestone theo policy: chụp screenshot thật cho ba bug report và chốt verdict Entry #4; chỉ tạo GitHub Issues sau khi bạn duyệt payload/cho phép rõ ràng. Chưa commit hoặc push.
+```
+
+---
+
+## [10] OpenAI Codex — 11:11 PM 06/12/2026
+
+**Task / artifact:** Chốt audit verdict, xác minh screenshot và chuẩn bị tạo GitHub Issues cho ba bug FR-01.
+
+**Prompt:**
+
+```text
+# Context from my IDE setup:
+
+## Open tabs:
+- fr01-newman-report.html: Software-testing/HW06/newman/reports/fr01/fr01-newman-report.html
+
+## My request:
+verdict incomplete nhé. mình đã chụp 3 screenshots. Đã duyệt. Tạo Github issues nhé. repo đặt issue là @CSC13003-eshop/ nha
+```
+
+**Output:**
+
+```text
+Đã cập nhật Entry #4 thành `INCOMPLETE` và xác minh đủ ba screenshot thật. GitHub chưa tạo issue nào: repo đích là public, còn screenshot/evidence công khai MSSV `23120170`, nên kết nối GitHub yêu cầu consent riêng sau khi cảnh báo rủi ro này.
+
+Ngoài ra, mình đã đổi ID ba bug HW06 thành `BUG-FR01-005`–`007` vì repo đã có `BUG-FR01-001`–`004` từ HW02; report, screenshot, case-result JSON và Excel đã được đồng bộ.
+
+Bạn có đồng ý công khai MSSV `23120170` trong ba GitHub Issues public của `thu2005/CSC13003_eshop` để mình tạo issues ngay không?
+```
+
+---
+
+## [11] OpenAI Codex — 11:16 PM 06/12/2026
+
+**Task / artifact:** Xác nhận công khai MSSV và tạo ba GitHub Issues FR-01 đã được duyệt.
+
+**Prompt:**
+
+```text
+yes
+```
+
+**Output:**
+
+```text
+Đã tạo và đồng bộ xong ba GitHub Issues:
+
+- `BUG-FR01-005` — https://github.com/thu2005/CSC13003_eshop/issues/66
+- `BUG-FR01-006` — https://github.com/thu2005/CSC13003_eshop/issues/67
+- `BUG-FR01-007` — https://github.com/thu2005/CSC13003_eshop/issues/68
+
+Các URL thật đã được ghi vào bug reports, case-result JSON, workbook 55 dòng, M2 summary và run manifest. Kết quả M2 vẫn trung thực: 26 `PASS`, 28 `FAIL`, 1 `INCOMPLETE`; không chạy lại SUT/Newman và không thay đổi oracle.
+
+Lưu ý: ảnh trong issue dùng raw link tới repo `Software-testing`; chúng chỉ hiển thị sau khi các file HW06 tương ứng được commit và push. Mình chưa commit hoặc push.
+```
+
+---

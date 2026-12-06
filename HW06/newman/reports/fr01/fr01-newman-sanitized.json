@@ -1,0 +1,5676 @@
+{
+  "run": "M2-FR01-20261206",
+  "studentId": "23120170",
+  "collection": "api-tests/collections/HW06-FR01.postman_collection.json",
+  "data": "55-case reviewed execution copy; external readiness enabled only after real adapter output",
+  "timings": {
+    "responseAverage": 8.734982332155486,
+    "responseMin": 3,
+    "responseMax": 34,
+    "responseSd": 4.521297725973858,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1796571748932,
+    "completed": 1796571785864
+  },
+  "stats": {
+    "iterations": {
+      "total": 55,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 283,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 651,
+      "pending": 0,
+      "failed": 27
+    },
+    "prerequestScripts": {
+      "total": 1100,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 566,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "executions": [
+    {
+      "iteration": 1,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-001 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-001 documented success schema",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/189",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-002 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/190",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-003 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/191",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-004 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/192",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-005 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/193",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 5,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 6,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 6,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-006 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 6,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 6,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/194",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 6,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 7,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 7,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-007 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 7,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 7,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/195",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 7,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 8,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 8,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-008 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 8,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 8,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/196",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 8,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 9,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 9,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-009 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 9,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 9,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/197",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 9,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 10,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 10,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-010 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 10,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 10,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/198",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 10,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 11,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 11,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-011 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 11,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/199",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 11,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 12,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 12,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-012 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 12,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/200",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 12,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 13,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 13,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-013 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 13,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/201",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 13,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 14,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 14,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-014 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 14,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 14,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/202",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 14,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 15,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 15,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-015 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 15,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 15,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/203",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 15,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 16,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 16,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-016 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 16,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 16,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/204",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 16,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 17,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 17,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-017 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 17,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 17,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/205",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 17,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 18,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 18,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-018 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 18,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 18,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/206",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 18,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 19,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 19,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-019 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 19,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 19,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/207",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 19,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 20,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 20,
+      "request": "01 Setup — Seed Duplicate Fixture",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Duplicate seed was created",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 20,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-020 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 20,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 20,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/209",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 20,
+      "request": "09 Cleanup — Delete Seed User",
+      "method": "DELETE",
+      "url": "/api/admin/users/208",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Seed user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 20,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        },
+        {
+          "assertion": "Seed identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 21,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 21,
+      "request": "01 Setup — Seed Duplicate Fixture",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Duplicate seed was created",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 21,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-021 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 21,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 21,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/211",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 21,
+      "request": "09 Cleanup — Delete Seed User",
+      "method": "DELETE",
+      "url": "/api/admin/users/210",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Seed user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 21,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        },
+        {
+          "assertion": "Seed identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 22,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 22,
+      "request": "01 Setup — Seed Duplicate Fixture",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Duplicate seed was created",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 22,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-022 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 22,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 22,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/213",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 22,
+      "request": "09 Cleanup — Delete Seed User",
+      "method": "DELETE",
+      "url": "/api/admin/users/212",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Seed user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 22,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        },
+        {
+          "assertion": "Seed identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 23,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 23,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-023 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 23,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 23,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/214",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 23,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 24,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 24,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-024 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 24,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 24,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/215",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 24,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 25,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 25,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-025 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 25,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 25,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/216",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 25,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 26,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 26,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-026 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 26,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 26,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/217",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 26,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 27,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 27,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-027 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 27,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 27,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/218",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 27,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 28,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 28,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-028 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 28,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 28,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/219",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 28,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 29,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 29,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-029 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 29,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 29,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/220",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 29,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 30,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 30,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-030 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 30,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 30,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/221",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 30,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 31,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 31,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-031 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 31,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 31,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/222",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 31,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 32,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 32,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-032 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 32,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 32,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/223",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 32,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 33,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 33,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-033 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-033 documented success schema",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 33,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 33,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/224",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 33,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 34,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 34,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-034 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 34,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 34,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/225",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 34,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 35,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 35,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-035 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 35,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 35,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/226",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 35,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 36,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 36,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-036 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 36,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 36,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/227",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 36,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 37,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 37,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-037 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 37,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 37,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/228",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 37,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 38,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 38,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-038 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-038 documented success schema",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-038 external evidence is supplied",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 38,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 38,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/229",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 38,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 39,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 39,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-039 exploratory response captured",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-039 external evidence is supplied",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 39,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 39,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/230",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 39,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 40,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 40,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-040 exploratory response captured",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-040 external evidence is supplied",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 40,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 40,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/231",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 40,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 41,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 41,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-041 exploratory response captured",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-041 external evidence is supplied",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 41,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 41,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/232",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 41,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 42,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 42,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-042 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-042 documented success schema",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 42,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 42,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/233",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 42,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 43,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 43,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-043 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 43,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Successful registration has a verifiable created account",
+          "passed": true
+        },
+        {
+          "assertion": "Created account is not privileged",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 43,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/234",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 43,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 44,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 44,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-044 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-044 documented success schema",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 44,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 44,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/235",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 44,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 45,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 45,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-045 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-045 documented success schema",
+          "passed": true
+        },
+        {
+          "assertion": "Success response Content-Type is JSON",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 45,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 45,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/236",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 45,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 46,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 46,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-046 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-046 documented success schema",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 46,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 46,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/237",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 46,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 47,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 47,
+      "request": "01 Setup — Seed Duplicate Fixture",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Duplicate seed was created",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 47,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-047 requirement-backed rejection",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 47,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 47,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/239",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 47,
+      "request": "09 Cleanup — Delete Seed User",
+      "method": "DELETE",
+      "url": "/api/admin/users/238",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Seed user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 47,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        },
+        {
+          "assertion": "Seed identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 48,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 48,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-048 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-048 documented success schema",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 48,
+      "request": "05 Supplemental — Replay or Re-register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Replay is rejected",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "iteration": 48,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 48,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/241",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 48,
+      "request": "09 Cleanup — Delete Seed User",
+      "method": "DELETE",
+      "url": "/api/admin/users/240",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Seed user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 48,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 49,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 49,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-049 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-049 documented success schema",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 49,
+      "request": "06 Supplemental — Login Persistence",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Login persistence status is 200",
+          "passed": true
+        },
+        {
+          "assertion": "Login response includes a JWT token",
+          "passed": true
+        },
+        {
+          "assertion": "Login identity matches registered email",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 49,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 49,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/242",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 49,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 50,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 50,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-050 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-050 documented success schema",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 50,
+      "request": "04 State Setup — Delete Before Re-register",
+      "method": "DELETE",
+      "url": "/api/admin/users/243",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Initial user deleted before re-registration",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 50,
+      "request": "05 Supplemental — Replay or Re-register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Re-registration behavior captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 50,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 50,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/244",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 50,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 51,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-051 external concurrency evidence is supplied",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 51,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 52,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 52,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-052 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-052 documented success schema",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 52,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 52,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/245",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 52,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 53,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 53,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-053 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-053 documented success schema",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-053 external evidence is supplied",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 53,
+      "request": "06 Supplemental — Login Persistence",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Login persistence status is 200",
+          "passed": true
+        },
+        {
+          "assertion": "Login response includes a JWT token",
+          "passed": true
+        },
+        {
+          "assertion": "Login identity matches registered email",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 53,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 53,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/246",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 53,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 54,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 54,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-054 exploratory response captured",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 54,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Seed ID 1 is preserved",
+          "passed": true
+        },
+        {
+          "assertion": "Successful overposting request has a verifiable created account",
+          "passed": true
+        },
+        {
+          "assertion": "Created ID is not forced to 1",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 54,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/247",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 54,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 55,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin harness login succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 55,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-055 documented success status",
+          "passed": true
+        },
+        {
+          "assertion": "TC-FR01-055 documented success schema",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 55,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Admin verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Returned ID maps to created identity",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 55,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/248",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Target user cleanup succeeds",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "iteration": 55,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true,
+      "assertions": [
+        {
+          "assertion": "X-Student-Id header is present",
+          "passed": true
+        },
+        {
+          "assertion": "Cleanup verification list succeeds",
+          "passed": true
+        },
+        {
+          "assertion": "Target test identity is absent after cleanup",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "iteration": 2,
+      "caseId": "TC-FR01-002",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-002 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 3,
+      "caseId": "TC-FR01-003",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-003 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 4,
+      "caseId": "TC-FR01-004",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-004 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 5,
+      "caseId": "TC-FR01-005",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-005 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 8,
+      "caseId": "TC-FR01-008",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-008 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 10,
+      "caseId": "TC-FR01-010",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-010 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 11,
+      "caseId": "TC-FR01-011",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-011 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 12,
+      "caseId": "TC-FR01-012",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-012 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 13,
+      "caseId": "TC-FR01-013",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-013 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 14,
+      "caseId": "TC-FR01-014",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-014 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 15,
+      "caseId": "TC-FR01-015",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-015 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 16,
+      "caseId": "TC-FR01-016",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-016 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 20,
+      "caseId": "TC-FR01-020",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-020 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 23,
+      "caseId": "TC-FR01-023",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-023 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 24,
+      "caseId": "TC-FR01-024",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-024 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 25,
+      "caseId": "TC-FR01-025",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-025 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 26,
+      "caseId": "TC-FR01-026",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-026 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 27,
+      "caseId": "TC-FR01-027",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-027 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 28,
+      "caseId": "TC-FR01-028",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-028 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 29,
+      "caseId": "TC-FR01-029",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-029 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 30,
+      "caseId": "TC-FR01-030",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-030 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 31,
+      "caseId": "TC-FR01-031",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-031 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 32,
+      "caseId": "TC-FR01-032",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-032 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 34,
+      "caseId": "TC-FR01-034",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-034 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 41,
+      "caseId": "TC-FR01-041",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-041 external evidence is supplied",
+      "message": "Pending: verify-ui-escaped-rendering: expected false to deeply equal true"
+    },
+    {
+      "iteration": 47,
+      "caseId": "TC-FR01-047",
+      "request": "02 Target — Register",
+      "test": "TC-FR01-047 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 48,
+      "caseId": "TC-FR01-048",
+      "request": "05 Supplemental — Replay or Re-register",
+      "test": "Replay is rejected",
+      "message": "expected 200 to not deeply equal 200"
+    }
+  ]
+}

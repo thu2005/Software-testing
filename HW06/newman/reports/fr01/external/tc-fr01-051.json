@@ -1,0 +1,18 @@
+{
+  "caseId": "TC-FR01-051",
+  "studentId": "23120170",
+  "runId": "M2-20261206-223451",
+  "email": "fr01.tc-fr01-051.M2-20261206-223451@example.test",
+  "requestStatuses": [
+    200,
+    200
+  ],
+  "successSchemaValid": false,
+  "matchingUsersAfterRace": 2,
+  "cleanupStatuses": [
+    200,
+    200
+  ],
+  "matchingUsersAfterCleanup": 0,
+  "passed": false
+}

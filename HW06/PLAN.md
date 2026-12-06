@@ -177,9 +177,11 @@ generator diagram + pseudocode bản đầu và data-isolation plan.
 
 ### M2 — Full pipeline API Pool A: FR-01 Account Registration
 
-**Trạng thái:** Generation hoàn thành ngày 04/12/2026: 50 AI-generated case khác nhau, Stage 1–5
-traceability và Newman data JSON đã được tạo/validate. Stage 6 human audit, Stage 7 student extension,
-collection execution, evidence và bug triage vẫn chưa thực hiện.
+**Trạng thái:** Stage 1–7 và disposable execution hoàn thành ngày 06/12/2026: 50 AI-generated case đã
+được human audit, 5 student-added case đã tích hợp, và đủ 55 case đã chạy. Newman ghi 283 request,
+651 assertion, 27 assertion failure; kết quả case tổng hợp là 26 PASS, 28 FAIL và 1 INCOMPLETE.
+Ba bug report có evidence thật, screenshot do sinh viên chụp và GitHub Issue URL thật đã được tạo. Sinh viên
+đã chốt verdict audit `INCOMPLETE`; verdict này là human-only, không do AI tự tạo hoặc tự chốt.
 
 **Mục tiêu:** hoàn thành trọn gói một API đầu tiên và dùng kết quả để ổn định template chung.
 
