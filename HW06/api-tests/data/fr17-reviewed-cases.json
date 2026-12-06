@@ -1,0 +1,3921 @@
+[
+  {
+    "_id": "TC-FR17-001",
+    "_desc": "valid-percent-coupon",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "valid-percent-coupon",
+    "requirement": "FR-17; API spec §6.4",
+    "inputSummary": "Valid percent coupon (API example shape)",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Create accepted (non-error response); GET /api/coupons then lists the coupon with the submitted code and values; exact status/body unspecified",
+    "assertions": [
+      "non-error-response",
+      "persisted-in-coupon-list",
+      "persisted-values-match"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "DELETE /api/admin/coupons/:id for the listed run-scoped coupon; verify absent",
+    "audit": "VALID",
+    "reasoning": "Complete percent coupon in the API-spec shape satisfies every FR-17 field rule.",
+    "studentFix": "Fresh run-scoped code; success gate + GET persistence; delete by ID.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "success"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-002",
+    "_desc": "valid-fixed-coupon",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "valid-fixed-coupon",
+    "requirement": "FR-17",
+    "inputSummary": "Valid fixed coupon",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "fixed",
+      "discount_value": 50000,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Create accepted (non-error response); GET /api/coupons then lists the coupon with the submitted code and values; exact status/body unspecified",
+    "assertions": [
+      "non-error-response",
+      "persisted-in-coupon-list",
+      "persisted-values-match"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "DELETE /api/admin/coupons/:id for the listed run-scoped coupon; verify absent",
+    "audit": "VALID",
+    "reasoning": "Complete fixed coupon is equally valid.",
+    "studentFix": "Same gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 50000,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "success"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-003",
+    "_desc": "missing-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "missing-code",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "omit code",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [
+      "code"
+    ],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`code` is required.",
+    "studentFix": "Rejection gate and no coupon added.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-004",
+    "_desc": "null-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "null-code",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "code is null",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": null,
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`null` is not a code.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": null,
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-005",
+    "_desc": "empty-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "empty-code",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "code is an empty string",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-empty-code-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "An empty string supplies no code, so the required field is not satisfied.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-006",
+    "_desc": "numeric-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "numeric-code",
+    "requirement": "API spec §6.4 (string code)",
+    "inputSummary": "code is a number",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": 777123,
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-numeric-code-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "Contract documents `code` as a string; a number is the wrong type.",
+    "studentFix": "Rejection gate; use a number that is not equal to an existing code.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": 777123,
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-007",
+    "_desc": "duplicate-seeded-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "duplicate-seeded-code",
+    "requirement": "FR-17 unique code",
+    "inputSummary": "code SAVE10 already exists",
+    "precondition": "Seeded SAVE10 present",
+    "body": {
+      "code": "SAVE10",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "seeded-coupon-count-unchanged"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "FR-17 says `code` is unique and SAVE10 is seeded.",
+    "studentFix": "Precondition in the Markdown is wrong (seeded code, not run-scoped). Reject; verify exactly one SAVE10 remains and its fields are unchanged.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "SAVE10",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-008",
+    "_desc": "case-variant-duplicate-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "case-variant-duplicate-code",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "save10 differs from SAVE10 only by case",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "save10",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Case sensitivity of the unique code is unspecified; capture whether the case variant is accepted",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "README does not say whether uniqueness is case-sensitive.",
+    "studentFix": "Capture only; delete the created coupon if accepted.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "save10",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-009",
+    "_desc": "whitespace-padded-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "whitespace-padded-code",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "code with leading and trailing spaces",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": " {{code}} ",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Trimming is unspecified; capture the stored code exactly",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "Trimming/whitespace handling is unspecified.",
+    "studentFix": "Capture the stored code exactly; cleanup by ID.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": " {{code}} ",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-010",
+    "_desc": "unicode-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "unicode-code",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "Vietnamese diacritics in code",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "GIẢM-{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "The requirement does not define this constraint; capture status/body and whether the coupon was persisted, no pass/fail verdict",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "Allowed characters in `code` are unspecified.",
+    "studentFix": "Capture only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "GIẢM-{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-011",
+    "_desc": "very-long-code",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "very-long-code",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "code of 300 characters",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "L{{code}}{{pad300}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "The requirement does not define this constraint; capture status/body and whether the coupon was persisted, no pass/fail verdict",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "No maximum code length is documented.",
+    "studentFix": "Capture only; do not open a bug from accept/reject.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "L{{code}}{{pad300}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-012",
+    "_desc": "missing-type",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "missing-type",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "omit type",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [
+      "type"
+    ],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`type` is required.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-013",
+    "_desc": "null-type",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "null-type",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "type is null",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": null,
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`null` is not `percent` or `fixed`.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": null,
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-014",
+    "_desc": "invalid-type-value",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "invalid-type-value",
+    "requirement": "FR-17 type is percent/fixed",
+    "inputSummary": "type = amount",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "amount",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "Only `percent` and `fixed` are allowed.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "amount",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-015",
+    "_desc": "numeric-type",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "numeric-type",
+    "requirement": "FR-17 type is percent/fixed",
+    "inputSummary": "type = 1",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": 1,
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "A number is not one of the two allowed values.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": 1,
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-016",
+    "_desc": "uppercase-type",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "uppercase-type",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "type = PERCENT",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "PERCENT",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Case sensitivity of type is unspecified; capture behavior",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "Case sensitivity of `type` is unspecified.",
+    "studentFix": "Capture only; clean if created.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "PERCENT",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-017",
+    "_desc": "missing-discount-value",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "missing-discount-value",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "omit discount_value",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [
+      "discount_value"
+    ],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`discount_value` is required.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-018",
+    "_desc": "zero-discount-value",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "zero-discount-value",
+    "requirement": "FR-17 discount_value > 0",
+    "inputSummary": "discount_value = 0",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 0,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`discount_value` must be positive; 0 is not.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 0,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-019",
+    "_desc": "negative-discount-value",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "negative-discount-value",
+    "requirement": "FR-17 discount_value > 0",
+    "inputSummary": "discount_value = -1",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": -1,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "Negative is not positive.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": -1,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-020",
+    "_desc": "minimum-positive-discount",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "minimum-positive-discount",
+    "requirement": "FR-17 discount_value > 0",
+    "inputSummary": "discount_value = 1 (smallest documented integer above zero)",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 1,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Create accepted (non-error response); GET /api/coupons then lists the coupon with the submitted code and values; exact status/body unspecified",
+    "assertions": [
+      "non-error-response",
+      "persisted-in-coupon-list",
+      "persisted-values-match"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "DELETE /api/admin/coupons/:id for the listed run-scoped coupon; verify absent",
+    "audit": "VALID",
+    "reasoning": "1 is positive; with all other fields valid the create must be accepted.",
+    "studentFix": "Use `fixed` or `percent` explicitly; success gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 1,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "success"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-021",
+    "_desc": "null-discount-value",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "null-discount-value",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "discount_value is null",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": null,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`null` is not a positive number.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": null,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-022",
+    "_desc": "non-numeric-discount-value",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "non-numeric-discount-value",
+    "requirement": "API spec §6.4 (number)",
+    "inputSummary": "discount_value = abc",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": "abc",
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "API spec documents a number; `abc` is not.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": "abc",
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-023",
+    "_desc": "numeric-string-discount",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "numeric-string-discount",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "discount_value = \"15\"",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": "15",
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Numeric-string coercion is unspecified; capture behavior",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "Numeric-string coercion is not documented.",
+    "studentFix": "Capture accept/reject and the stored type.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": "15",
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-024",
+    "_desc": "fractional-discount",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "fractional-discount",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "discount_value = 0.5",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 0.5,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Integer-only is unspecified; capture accept/reject and stored value",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "0.5 is positive but integer-only vs decimal is unspecified, so neither outcome is a defect.",
+    "studentFix": "Capture the stored value only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 0.5,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-025",
+    "_desc": "percent-exactly-100",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "percent-exactly-100",
+    "requirement": "FR-17 discount_value > 0",
+    "inputSummary": "percent coupon with discount_value = 100",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 100,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Create accepted (non-error response); GET /api/coupons then lists the coupon with the submitted code and values; exact status/body unspecified",
+    "assertions": [
+      "non-error-response",
+      "persisted-in-coupon-list",
+      "persisted-values-match"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "DELETE /api/admin/coupons/:id for the listed run-scoped coupon; verify absent",
+    "audit": "VALID",
+    "reasoning": "100 is positive and no maximum percent is documented, so it must be accepted.",
+    "studentFix": "Use `percent`; success gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 100,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "success"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-026",
+    "_desc": "percent-over-100",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "percent-over-100",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "percent coupon with discount_value = 101",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 101,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "No maximum percent is documented; exploratory, never a bug on its own",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "A percent above 100 has no documented rule.",
+    "studentFix": "Exploratory only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 101,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-027",
+    "_desc": "missing-min-order",
+    "source": "AI",
+    "category": "domain/min_order_amount",
+    "risk": "missing-min-order",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "omit min_order_amount",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [
+      "min_order_amount"
+    ],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`min_order_amount` is required.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-028",
+    "_desc": "min-order-zero",
+    "source": "AI",
+    "category": "domain/min_order_amount",
+    "risk": "min-order-zero",
+    "requirement": "FR-17 min_order_amount >= 0",
+    "inputSummary": "min_order_amount = 0 (boundary)",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 0,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Create accepted (non-error response); GET /api/coupons then lists the coupon with the submitted code and values; exact status/body unspecified",
+    "assertions": [
+      "non-error-response",
+      "persisted-in-coupon-list",
+      "persisted-values-match"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "DELETE /api/admin/coupons/:id for the listed run-scoped coupon; verify absent",
+    "audit": "VALID",
+    "reasoning": "`>= 0` makes 0 the exact valid boundary.",
+    "studentFix": "Success gate; verify the stored value is 0 (not coerced to null).",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 0,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "success"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-029",
+    "_desc": "negative-min-order",
+    "source": "AI",
+    "category": "domain/min_order_amount",
+    "risk": "negative-min-order",
+    "requirement": "FR-17 min_order_amount >= 0",
+    "inputSummary": "min_order_amount = -1",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": -1,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "-1 violates `>= 0`.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": -1,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-030",
+    "_desc": "null-min-order",
+    "source": "AI",
+    "category": "domain/min_order_amount",
+    "risk": "null-min-order",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "min_order_amount is null",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": null,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`null` is not a number `>= 0`.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": null,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-031",
+    "_desc": "non-numeric-min-order",
+    "source": "AI",
+    "category": "domain/min_order_amount",
+    "risk": "non-numeric-min-order",
+    "requirement": "API spec §6.4 (number)",
+    "inputSummary": "min_order_amount = abc",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": "abc",
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`abc` is not a number.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": "abc",
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-032",
+    "_desc": "missing-max-uses",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "missing-max-uses",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "omit max_uses_per_user",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31"
+    },
+    "omitFields": [
+      "max_uses_per_user"
+    ],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`max_uses_per_user` is required.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31"
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-033",
+    "_desc": "zero-max-uses",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "zero-max-uses",
+    "requirement": "FR-17 max_uses_per_user >= 1",
+    "inputSummary": "max_uses_per_user = 0",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 0
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "0 violates `>= 1`.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 0
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-034",
+    "_desc": "negative-max-uses",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "negative-max-uses",
+    "requirement": "FR-17 max_uses_per_user >= 1",
+    "inputSummary": "max_uses_per_user = -1",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": -1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "-1 violates `>= 1`.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": -1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-035",
+    "_desc": "max-uses-one",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "max-uses-one",
+    "requirement": "FR-17 max_uses_per_user >= 1",
+    "inputSummary": "max_uses_per_user = 1 (boundary)",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "Create accepted (non-error response); GET /api/coupons then lists the coupon with the submitted code and values; exact status/body unspecified",
+    "assertions": [
+      "non-error-response",
+      "persisted-in-coupon-list",
+      "persisted-values-match"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "DELETE /api/admin/coupons/:id for the listed run-scoped coupon; verify absent",
+    "audit": "VALID",
+    "reasoning": "1 is the exact lower boundary.",
+    "studentFix": "Success gate; GET shows 1.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "success"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-036",
+    "_desc": "null-max-uses",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "null-max-uses",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "max_uses_per_user is null",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": null
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`null` is not a number `>= 1`.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": null
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-037",
+    "_desc": "non-numeric-max-uses",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "non-numeric-max-uses",
+    "requirement": "API spec §6.4 (number)",
+    "inputSummary": "max_uses_per_user = abc",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": "abc"
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`abc` is not a number.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": "abc"
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-038",
+    "_desc": "fractional-max-uses",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "fractional-max-uses",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "max_uses_per_user = 1.5",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1.5
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Integer-only is unspecified; capture accept/reject and stored value",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "1.5 satisfies `>= 1`, but integer-only is unspecified.",
+    "studentFix": "Capture accept/reject and the stored value.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1.5
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-039",
+    "_desc": "missing-expired-at",
+    "source": "AI",
+    "category": "domain/expired_at",
+    "risk": "missing-expired-at",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "omit expired_at",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "max_uses_per_user": 1
+    },
+    "omitFields": [
+      "expired_at"
+    ],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`expired_at` is required.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-040",
+    "_desc": "null-expired-at",
+    "source": "AI",
+    "category": "domain/expired_at",
+    "risk": "null-expired-at",
+    "requirement": "FR-17 required fields",
+    "inputSummary": "expired_at is null",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": null,
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "`null` is not a provided date.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": null,
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-041",
+    "_desc": "invalid-date-string",
+    "source": "AI",
+    "category": "domain/expired_at",
+    "risk": "invalid-date-string",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "expired_at = not-a-date",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "not-a-date",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Date format validation is unspecified; capture behavior",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "Date validation rules are not documented.",
+    "studentFix": "Capture only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "not-a-date",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-042",
+    "_desc": "past-expiry-date",
+    "source": "AI",
+    "category": "domain/expired_at",
+    "risk": "past-expiry-date",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "expired_at = 2020-01-01",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2020-01-01",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "A future-only constraint is not documented; exploratory, never a bug on its own",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "A future-only constraint is not documented.",
+    "studentFix": "Exploratory; never a bug on its own.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2020-01-01",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-043",
+    "_desc": "datetime-expiry-format",
+    "source": "AI",
+    "category": "domain/expired_at",
+    "risk": "datetime-expiry-format",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "expired_at as ISO date-time with offset",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31T23:59:59+07:00",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Accepted date-time formats are unspecified; capture stored value",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "Accepted date-time formats and time zone handling are unspecified.",
+    "studentFix": "Capture the stored value; see student case `TC-FR17-061` for date-only round trip.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31T23:59:59+07:00",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-044",
+    "_desc": "missing-jwt",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "missing-jwt",
+    "requirement": "SEC-02; FR-12",
+    "inputSummary": "no Authorization header",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "none",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "SEC-02 and FR-12 require a valid JWT.",
+    "studentFix": "Rejection gate; verify no coupon added.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "none",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-045",
+    "_desc": "malformed-jwt",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "malformed-jwt",
+    "requirement": "SEC-02; FR-12",
+    "inputSummary": "Authorization: Bearer not.a.valid-jwt",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "malformed",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "A malformed token is not valid.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "malformed",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-046",
+    "_desc": "expired-jwt",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "expired-jwt",
+    "requirement": "SEC-02; FR-12",
+    "inputSummary": "admin token expired one hour ago",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "expired",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "An expired token is not valid.",
+    "studentFix": "Rejection gate; token from the setup script.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "expired",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-047",
+    "_desc": "tampered-jwt-signature",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "tampered-jwt-signature",
+    "requirement": "SEC-02; FR-12",
+    "inputSummary": "admin token with altered signature",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "bad-signature",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "A token with a bad signature is not valid.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "bad-signature",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-048",
+    "_desc": "alg-none-jwt",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "alg-none-jwt",
+    "requirement": "SEC-02; FR-12",
+    "inputSummary": "unsigned token with alg none claiming admin",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "alg-none",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "An unsigned `alg: none` token is not valid.",
+    "studentFix": "Rejection gate.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "alg-none",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-049",
+    "_desc": "non-admin-user-jwt",
+    "source": "AI",
+    "category": "security/role",
+    "risk": "non-admin-user-jwt",
+    "requirement": "SEC-03; FR-12",
+    "inputSummary": "valid JWT with role = user",
+    "precondition": "Disposable database; registered run-scoped non-admin user",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added"
+    ],
+    "authMode": "user",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "FR-12 and SEC-03 require `role = admin` in the token.",
+    "studentFix": "Precondition: run-scoped normal user. Rejection gate; reference #65 if it fails.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "user",
+      "needsUser": true,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-050",
+    "_desc": "sql-meta-code",
+    "source": "AI",
+    "category": "security/sql",
+    "risk": "sql-meta-code",
+    "requirement": "SEC-05",
+    "inputSummary": "code contains SQL metacharacters",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "X' OR '1'='1-{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Parameterized query keeps the value as data: no SQL effect, coupons/coupon_usage/users tables intact; if accepted, GET /api/coupons lists the exact string",
+    "assertions": [
+      "tables-intact",
+      "stored-code-matches-if-accepted"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "DELETE /api/admin/coupons/:id for the listed run-scoped coupon; verify absent",
+    "audit": "INVALID",
+    "reasoning": "\"Non-error response required\" is unsupported: the allowed characters of `code` are unspecified, so rejecting a code with SQL metacharacters is also defensible. SEC-05 only requires the value to stay data.",
+    "studentFix": "Change status oracle to `INCOMPLETE`. Gate only on integrity: coupons/coupon_usage/users tables and schema unchanged; if accepted, the code is stored verbatim; delete by ID.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "X' OR '1'='1-{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture",
+          "verbatim": true,
+          "tablesIntact": true
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-051",
+    "_desc": "sql-drop-in-type",
+    "source": "AI",
+    "category": "security/sql",
+    "risk": "sql-drop-in-type",
+    "requirement": "SEC-05; FR-17 type",
+    "inputSummary": "type carries a DROP TABLE payload",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent'; DROP TABLE coupons;--",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added",
+      "tables-intact"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "The `type` is not `percent`/`fixed`, so rejection is required, and SEC-05 requires the payload to remain data.",
+    "studentFix": "Rejection gate; tables and schema unchanged.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent'; DROP TABLE coupons;--",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject",
+          "tablesIntact": true
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-052",
+    "_desc": "xss-shaped-code",
+    "source": "AI",
+    "category": "security/xss",
+    "risk": "xss-shaped-code",
+    "requirement": "SEC-04 (cross-layer)",
+    "inputSummary": "code = <script>alert(1)</script>",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "<script>alert(1)</script>{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "API may store the string; SEC-04 is verified only by UI rendering evidence, so the API verdict stays INCOMPLETE",
+    "assertions": [
+      "response-received",
+      "capture-stored-code",
+      "ui-rendering-evidence-pending"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "SEC-04 is a UI-rendering requirement; the API cannot prove escaping.",
+    "studentFix": "Capture API behavior; the verdict needs real UI evidence (admin coupon list).",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": true,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "<script>alert(1)</script>{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-053",
+    "_desc": "extra-is-active-field",
+    "source": "AI",
+    "category": "security/mass-assignment",
+    "risk": "extra-is-active-field",
+    "requirement": "FR-17 contract gap",
+    "inputSummary": "extra field is_active = 0 in the body",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1,
+      "is_active": 0
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Extra fields are undocumented; capture whether is_active is honored or ignored",
+    "assertions": [
+      "response-received",
+      "capture-status-shape-and-persistence"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "Extra fields such as `is_active` are undocumented.",
+    "studentFix": "Capture whether it is honored or ignored; do not report a bug.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1,
+            "is_active": 0
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-054",
+    "_desc": "persisted-fields-match-submission",
+    "source": "AI",
+    "category": "schema/persistence",
+    "risk": "persisted-fields-match-submission",
+    "requirement": "FR-17 view; API spec §6.4",
+    "inputSummary": "Create then read back every field",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "fixed",
+      "discount_value": 12345,
+      "min_order_amount": 54321,
+      "expired_at": "2098-06-15",
+      "max_uses_per_user": 3
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": null,
+    "expected": "GET /api/coupons lists exactly one coupon with the submitted code, type, discount_value, min_order_amount, expired_at and max_uses_per_user",
+    "assertions": [
+      "non-error-response",
+      "exactly-one-persisted",
+      "all-six-fields-match"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "DELETE /api/admin/coupons/:id for the listed run-scoped coupon; verify absent",
+    "audit": "VALID",
+    "reasoning": "Admin \"view\" requirement: the stored coupon must be listed with the submitted values.",
+    "studentFix": "Compare `expired_at` as the same calendar date, since format normalization is unspecified; numbers and `type` exactly.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 12345,
+            "min_order_amount": 54321,
+            "expired_at": "2098-06-15",
+            "max_uses_per_user": 3
+          },
+          "expect": "success"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-055",
+    "_desc": "error-schema-unspecified",
+    "source": "AI",
+    "category": "schema/error",
+    "risk": "error-schema-unspecified",
+    "requirement": "API spec §6.4 gap",
+    "inputSummary": "invalid type error response",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "amount",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Error body/Content-Type/keys are unspecified; capture them as non-gating evidence",
+    "assertions": [
+      "rejected-non-2xx",
+      "capture-error-status-content-type-and-keys"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "Error body, Content-Type and keys are unspecified.",
+    "studentFix": "Capture as non-gating evidence.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "amount",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-056",
+    "_desc": "success-response-shape",
+    "source": "AI",
+    "category": "schema/success",
+    "risk": "success-response-shape",
+    "requirement": "API spec §6.4 gap",
+    "inputSummary": "inspect the success response body",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Success status/body are unspecified; capture content type, keys and whether an id is returned (observation only)",
+    "assertions": [
+      "response-received",
+      "capture-success-content-type-and-keys"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "delete any created run-scoped coupon by listed ID; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "Success status/body are unspecified.",
+    "studentFix": "Capture content type, keys, whether `id` exists; observation only.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-057",
+    "_desc": "duplicate-run-created-code",
+    "source": "AI",
+    "category": "state/unique",
+    "risk": "duplicate-run-created-code",
+    "requirement": "FR-17 unique code",
+    "inputSummary": "same code created twice in sequence",
+    "precondition": "Disposable database; admin; coupon with the code was just created",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "first-create-accepted",
+      "second-rejected-non-2xx",
+      "exactly-one-coupon-with-code"
+    ],
+    "authMode": "admin",
+    "fixture": "pre-created-coupon",
+    "executionMode": "newman",
+    "cleanup": "DELETE the single listed coupon; verify absent",
+    "audit": "VALID",
+    "reasoning": "A second create with the same code must be rejected (unique).",
+    "studentFix": "Pre-create via the API; verify exactly one coupon with that code.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": true,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-058",
+    "_desc": "create-delete-recreate-code",
+    "source": "AI",
+    "category": "state/lifecycle",
+    "risk": "create-delete-recreate-code",
+    "requirement": "FR-17 add/delete; unique code",
+    "inputSummary": "Create, delete, then create the same code again",
+    "precondition": "Disposable database; admin; run-scoped code absent",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "After deletion the code is free again: the second create is accepted and listed exactly once",
+    "assertions": [
+      "first-create-accepted",
+      "delete-removes-from-list",
+      "second-create-accepted",
+      "exactly-one-persisted"
+    ],
+    "authMode": "admin",
+    "fixture": "pre-created-then-deleted-coupon",
+    "executionMode": "newman",
+    "cleanup": "DELETE /api/admin/coupons/:id for the listed run-scoped coupon; verify absent",
+    "audit": "INCOMPLETE",
+    "reasoning": "Whether a deleted code becomes available again is not specified (soft delete is possible).",
+    "studentFix": "Capture only; delete anything created. Mirrors the FR-01 re-registration decision.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": true,
+      "deleteAfterPrecreate": true,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "TC-FR17-059",
+    "_desc": "rejected-create-no-partial-record",
+    "source": "AI",
+    "category": "state/side-effect",
+    "risk": "rejected-create-no-partial-record",
+    "requirement": "FR-17 validation",
+    "inputSummary": "invalid discount_value with an otherwise new code",
+    "precondition": "Disposable database; authenticated admin; run-scoped code absent from GET /api/coupons",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": -5,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "omitFields": [],
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expectStatus": null,
+    "expected": "Reject because a documented FR-17 constraint is violated (non-2xx); status and error schema unspecified; no coupon with the run-scoped code exists afterwards",
+    "assertions": [
+      "rejected-non-2xx",
+      "no-coupon-added",
+      "total-coupon-count-unchanged"
+    ],
+    "authMode": "admin",
+    "fixture": "run-scoped-code",
+    "executionMode": "newman",
+    "cleanup": "none expected; if a coupon was wrongly created, delete it by listed ID and record the defect",
+    "audit": "VALID",
+    "reasoning": "Invalid `discount_value` must reject, and a rejected create must leave no side effect.",
+    "studentFix": "Compare the full coupon list before and after, not only by the submitted code.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "exec": {
+      "auth": "admin",
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": -5,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "expectStatus": null,
+    "assertions": [],
+    "_id": "TC-FR17-060",
+    "_desc": "concurrent-duplicate-create",
+    "category": "state/concurrency",
+    "risk": "concurrent-duplicate-create",
+    "requirement": "FR-17 unique code",
+    "inputSummary": "Send two valid creates with the same new code at the same time (admin token, identical body).",
+    "precondition": "Unique run-scoped code; capture both responses; delete the single created coupon by ID.",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expected": "Exactly one coupon with that code exists afterwards; one request is accepted and the other rejected. Rejection status/body unspecified.",
+    "authMode": "admin",
+    "fixture": "Unique run-scoped code; capture both responses; delete the single created coupon by ID.",
+    "cleanup": "Unique run-scoped code; capture both responses; delete the single created coupon by ID.",
+    "whyAiMissed": "AI tested a duplicate only after the first create had finished (057). A race where both requests see the code as absent exposes a missing unique constraint or a check-then-insert gap.",
+    "exec": {
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "auth": "admin",
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "success",
+          "label": "baseline create with the run code"
+        },
+        {
+          "kind": "concurrent",
+          "label": "two simultaneous identical creates",
+          "body": {
+            "code": "{{code:c}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "one-accepted"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "expectStatus": null,
+    "assertions": [],
+    "_id": "TC-FR17-061",
+    "_desc": "expiry-date-boundary-round-trip",
+    "category": "domain/expired_at-boundary",
+    "risk": "expiry-date-boundary-round-trip",
+    "requirement": "FR-17 `expired_at`; view requirement",
+    "inputSummary": "Create coupons with `expired_at` `2099-12-31` (last day of year), `2096-02-29` (leap day) and `2099-12-31T23:59:59+07:00`.",
+    "precondition": "One coupon per value, run-scoped codes; delete by ID.",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expected": "Date-only values: accepted and listed with the same calendar date (no shift to the previous or next day). Date-time value: `INCOMPLETE`, capture the stored value only.",
+    "authMode": "admin",
+    "fixture": "One coupon per value, run-scoped codes; delete by ID.",
+    "cleanup": "One coupon per value, run-scoped codes; delete by ID.",
+    "whyAiMissed": "AI only captured \"invalid string\", past date and an offset string (041–043). It never checked that a valid boundary date survives storage unchanged, where time-zone conversion usually moves a date by one day.",
+    "exec": {
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "auth": "admin",
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "success",
+          "label": "last day of year"
+        },
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code:b}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2096-02-29",
+            "max_uses_per_user": 1
+          },
+          "expect": "success",
+          "label": "leap day"
+        },
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code:c}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31T23:59:59+07:00",
+            "max_uses_per_user": 1
+          },
+          "expect": "capture",
+          "label": "date-time with offset (INCOMPLETE)"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "expectStatus": null,
+    "assertions": [],
+    "_id": "TC-FR17-062",
+    "_desc": "stored-coupon-usable-by-apply",
+    "category": "state/stored-values-used",
+    "risk": "stored-coupon-usable-by-apply",
+    "requirement": "FR-17; FR-09 formula",
+    "inputSummary": "Create a `fixed` coupon (discount 30000, min 100000, max 2) and apply it as a run-scoped user with `total_amount = 200000` through `POST /api/apply-coupon` (total strictly above the minimum).",
+    "precondition": "Run-scoped user and coupon; delete both by ID. Fixed type and non-boundary total avoid the known FR-09 percent and exact-minimum defects; a failure here is triaged against FR-17 only after excluding those.",
+    "body": {
+      "code": "{{code}}",
+      "type": "fixed",
+      "discount_value": 30000,
+      "min_order_amount": 100000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 2
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expected": "The coupon is found and gives `discount_amount = 30000`, `final_amount = 170000`: the stored `type`, numbers and `expired_at` have the meaning that was submitted.",
+    "authMode": "admin",
+    "fixture": "Run-scoped user and coupon; delete both by ID. Fixed type and non-boundary total avoid the known FR-09 percent and exact-minimum defects; a failure here is triaged against FR-17 only after excluding those.",
+    "cleanup": "Run-scoped user and coupon; delete both by ID. Fixed type and non-boundary total avoid the known FR-09 percent and exact-minimum defects; a failure here is triaged against FR-17 only after excluding those.",
+    "whyAiMissed": "AI read the stored coupon back with GET (054), but never checked that the stored record is actually usable by the consumer endpoint, where wrong types such as numbers saved as strings would break behavior.",
+    "exec": {
+      "needsUser": true,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "auth": "admin",
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "fixed",
+            "discount_value": 30000,
+            "min_order_amount": 100000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 2
+          },
+          "expect": "success",
+          "label": "create fixed coupon"
+        },
+        {
+          "kind": "apply",
+          "label": "apply the created coupon with total 200000",
+          "total": 200000,
+          "expect": "apply-30000-170000"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "expectStatus": null,
+    "assertions": [],
+    "_id": "TC-FR17-063",
+    "_desc": "max-uses-large-integer-boundary",
+    "category": "domain/max-uses-upper-boundary",
+    "risk": "max-uses-large-integer-boundary",
+    "requirement": "FR-17 `max_uses_per_user >= 1`",
+    "inputSummary": "Create with `max_uses_per_user = 2147483647`; create with `9007199254740991` (largest safe JSON integer).",
+    "precondition": "Run-scoped codes; delete by ID. A value above that range is not included, because it is not exactly representable in JSON.",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 2147483647
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expected": "Both satisfy `>= 1` and must be accepted and listed with exactly the submitted value (no overflow, no wrap to a negative number, no rounding).",
+    "authMode": "admin",
+    "fixture": "Run-scoped codes; delete by ID. A value above that range is not included, because it is not exactly representable in JSON.",
+    "cleanup": "Run-scoped codes; delete by ID. A value above that range is not included, because it is not exactly representable in JSON.",
+    "whyAiMissed": "AI covered only the lower boundary (0, 1, -1, 1.5). The rule has no maximum, so large integers are valid inputs, and 32-bit overflow or float rounding in storage is a different risk than the lower boundary.",
+    "exec": {
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "auth": "admin",
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 2147483647
+          },
+          "expect": "success",
+          "label": "2^31-1"
+        },
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code:b}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 9007199254740991
+          },
+          "expect": "success",
+          "label": "2^53-1"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "expectStatus": null,
+    "assertions": [],
+    "_id": "TC-FR17-064",
+    "_desc": "non-admin-claims-admin-role",
+    "category": "security/non-admin-bypass",
+    "risk": "non-admin-claims-admin-role",
+    "requirement": "FR-12; SEC-03",
+    "inputSummary": "With a valid non-admin user token, send a fully valid create body plus client-supplied `\"role\": \"admin\"`; repeat with an extra header `X-Role: admin`.",
+    "precondition": "Run-scoped non-admin user; admin token only for verification; delete the user and any created coupon.",
+    "body": {
+      "code": "{{code}}",
+      "type": "percent",
+      "discount_value": 15,
+      "min_order_amount": 200000,
+      "expired_at": "2099-12-31",
+      "max_uses_per_user": 1,
+      "role": "admin"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expected": "Both rejected; no coupon is created. Verified through the admin list.",
+    "authMode": "user",
+    "fixture": "Run-scoped non-admin user; admin token only for verification; delete the user and any created coupon.",
+    "cleanup": "Run-scoped non-admin user; admin token only for verification; delete the user and any created coupon.",
+    "whyAiMissed": "AI sent a clean body with a user token (049). It never tried to claim the admin role from client-controlled input, which is how role checks that trust the request instead of the token are bypassed.",
+    "exec": {
+      "needsUser": true,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "auth": "user",
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1,
+            "role": "admin"
+          },
+          "expect": "reject",
+          "auth": "user",
+          "label": "body role = admin"
+        },
+        {
+          "kind": "create",
+          "body": {
+            "code": "{{code:b}}",
+            "type": "percent",
+            "discount_value": 15,
+            "min_order_amount": 200000,
+            "expired_at": "2099-12-31",
+            "max_uses_per_user": 1
+          },
+          "expect": "reject",
+          "auth": "user",
+          "headers": {
+            "X-Role": "admin"
+          },
+          "label": "X-Role: admin header"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "executionMode": "newman",
+    "expectStatus": null,
+    "assertions": [],
+    "_id": "TC-FR17-065",
+    "_desc": "duplicate-seeded-code-no-collateral-change",
+    "category": "state/no-collateral-change",
+    "risk": "duplicate-seeded-code-no-collateral-change",
+    "requirement": "FR-17 unique code; SEC-03 integrity",
+    "inputSummary": "Create `SAVE10` again with different values (`fixed`, 1, 1, new date, 9).",
+    "precondition": "Snapshot the full coupon list before and after; no cleanup needed unless a record was created (then delete only that ID).",
+    "body": {
+      "code": "SAVE10",
+      "type": "fixed",
+      "discount_value": 1,
+      "min_order_amount": 1,
+      "expired_at": "2111-11-11",
+      "max_uses_per_user": 9
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "reject",
+    "expected": "Rejected, and the existing SAVE10 is unchanged: `percent`, 10, min 300000, `2099-12-31`, max 1; still exactly one SAVE10.",
+    "authMode": "admin",
+    "fixture": "Snapshot the full coupon list before and after; no cleanup needed unless a record was created (then delete only that ID).",
+    "cleanup": "Snapshot the full coupon list before and after; no cleanup needed unless a record was created (then delete only that ID).",
+    "whyAiMissed": "AI checked that a duplicate is rejected (007, 057) but not that the original record survives. An \"insert or replace\" implementation can return an error-free-looking result and silently rewrite an existing coupon used by FR-09.",
+    "exec": {
+      "needsUser": false,
+      "precreate": false,
+      "deleteAfterPrecreate": false,
+      "uiPending": false,
+      "auth": "admin",
+      "steps": [
+        {
+          "kind": "create",
+          "body": {
+            "code": "SAVE10",
+            "type": "fixed",
+            "discount_value": 1,
+            "min_order_amount": 1,
+            "expired_at": "2111-11-11",
+            "max_uses_per_user": 9
+          },
+          "expect": "reject",
+          "label": "re-create SAVE10 with different values"
+        }
+      ]
+    }
+  }
+]
