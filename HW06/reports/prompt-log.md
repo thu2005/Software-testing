@@ -417,3 +417,21 @@ Bốn nhóm defect có bug report cục bộ: BUG-FR09-001 công thức percent 
 ```
 
 ---
+
+## [14] Claude Code (Sonnet 5.5) — 12:40 AM 07/12/2026
+
+**Task / artifact:** M4 FR-17 `POST /api/admin/coupons`: Stage 1–5 generation (59 AI-generated cases).
+
+**Prompt:**
+
+```text
+ok, làm M4 nhé
+```
+
+**Output:**
+
+```text
+Đã sinh 59 case AI cho FR-17 (43 normative, 16 exploratory/INCOMPLETE) qua generate-fr17-artifacts.js: ai-generated.md, generation-stages.md, generation-review.md, data/fr17-cases.json. Không bịa status/schema; percent>100, ngày quá khứ, integer-only, coercion giữ INCOMPLETE; mọi dòng audit PENDING HUMAN. Commit generation; chờ sinh viên audit Stage 6 và thêm ≥5 case Stage 7.
+```
+
+---
