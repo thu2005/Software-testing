@@ -1,0 +1,2499 @@
+{
+  "collection": "HW06-FR01.postman_collection.json",
+  "scope": "full",
+  "cases": 55,
+  "studentId": "23120170",
+  "timings": {
+    "responseAverage": 7.134275618374558,
+    "responseMin": 2,
+    "responseMax": 55,
+    "responseSd": 4.676419127212955,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1796585714913,
+    "completed": 1796585759889
+  },
+  "stats": {
+    "iterations": {
+      "total": 55,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 605,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 1666,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 605,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 283,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 283,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 651,
+      "pending": 0,
+      "failed": 27
+    },
+    "testScripts": {
+      "total": 566,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1100,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "executions": [
+    {
+      "iteration": 1,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 1,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 1,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 1,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/9",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 1,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 2,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 2,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 2,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 2,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/10",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 2,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 3,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 3,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 3,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 3,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/11",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 3,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 4,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 4,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 4,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 4,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/12",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 4,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 5,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 5,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 5,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 5,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/13",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 5,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 6,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 6,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 6,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 6,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/14",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 6,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 7,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 7,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 7,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 7,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/15",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 7,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 8,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 8,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 8,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 8,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/16",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 8,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 9,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 9,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 9,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 9,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/17",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 9,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 10,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 10,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 10,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 10,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/18",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 10,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 11,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 11,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 11,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/19",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 11,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 12,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 12,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 12,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/20",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 12,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 13,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 13,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 13,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/21",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 13,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 14,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 14,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 14,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 14,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/22",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 14,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 15,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 15,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 15,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 15,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/23",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 15,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 16,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 16,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 16,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 16,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/24",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 16,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 17,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 17,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 17,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 17,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/25",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 17,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 18,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 18,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 18,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 18,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/26",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 18,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 19,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 19,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 19,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 19,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/27",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 19,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 20,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 20,
+      "request": "01 Setup — Seed Duplicate Fixture",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 20,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 20,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 20,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/29",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 20,
+      "request": "09 Cleanup — Delete Seed User",
+      "method": "DELETE",
+      "url": "/api/admin/users/28",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 20,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 21,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 21,
+      "request": "01 Setup — Seed Duplicate Fixture",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 21,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 21,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 21,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/31",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 21,
+      "request": "09 Cleanup — Delete Seed User",
+      "method": "DELETE",
+      "url": "/api/admin/users/30",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 21,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 22,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 22,
+      "request": "01 Setup — Seed Duplicate Fixture",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 22,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 22,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 22,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/33",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 22,
+      "request": "09 Cleanup — Delete Seed User",
+      "method": "DELETE",
+      "url": "/api/admin/users/32",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 22,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 23,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 23,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 23,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 23,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/34",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 23,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 24,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 24,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 24,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 24,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/35",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 24,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 25,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 25,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 25,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 25,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/36",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 25,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 26,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 26,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 26,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 26,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/37",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 26,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 27,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 27,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 27,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 27,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/38",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 27,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 28,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 28,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 28,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 28,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/39",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 28,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 29,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 29,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 29,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 29,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/40",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 29,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 30,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 30,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 30,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 30,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/41",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 30,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 31,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 31,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 31,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 31,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/42",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 31,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 32,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 32,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 32,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 32,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/43",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 32,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 33,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 33,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 33,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 33,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/44",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 33,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 34,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 34,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 34,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 34,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/45",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 34,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 35,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 35,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 35,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 35,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/46",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 35,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 36,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 36,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 36,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 36,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/47",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 36,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 37,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 37,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 37,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 37,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/48",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 37,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 38,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 38,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 38,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 38,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/49",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 38,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 39,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 39,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 39,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 39,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/50",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 39,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 40,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 40,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 40,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 40,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/51",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 40,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 41,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 41,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 41,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 41,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/52",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 41,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 42,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 42,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 42,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 42,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/53",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 42,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 43,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 43,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 43,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 43,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/54",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 43,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 44,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 44,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 44,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 44,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/55",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 44,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 45,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 45,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 45,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 45,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/56",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 45,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 46,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 46,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 46,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 46,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/57",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 46,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 47,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 47,
+      "request": "01 Setup — Seed Duplicate Fixture",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 47,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 47,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 47,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/59",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 47,
+      "request": "09 Cleanup — Delete Seed User",
+      "method": "DELETE",
+      "url": "/api/admin/users/58",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 47,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 48,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 48,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 48,
+      "request": "05 Supplemental — Replay or Re-register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 48,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 48,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/61",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 48,
+      "request": "09 Cleanup — Delete Seed User",
+      "method": "DELETE",
+      "url": "/api/admin/users/60",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 48,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 49,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 49,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 49,
+      "request": "06 Supplemental — Login Persistence",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 49,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 49,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/62",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 49,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 50,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 50,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 50,
+      "request": "04 State Setup — Delete Before Re-register",
+      "method": "DELETE",
+      "url": "/api/admin/users/63",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 50,
+      "request": "05 Supplemental — Replay or Re-register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 50,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 50,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/64",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 50,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 51,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 51,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 52,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 52,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 52,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 52,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/65",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 52,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 53,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 53,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 53,
+      "request": "06 Supplemental — Login Persistence",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 53,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 53,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/66",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 53,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 54,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 54,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 54,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 54,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/67",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 54,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 55,
+      "request": "00 Harness — Admin Login",
+      "method": "POST",
+      "url": "/api/login",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 55,
+      "request": "02 Target — Register",
+      "method": "POST",
+      "url": "/api/register",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 55,
+      "request": "07 Verification — Admin User Mapping and Cleanup Fallback",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 55,
+      "request": "08 Cleanup — Delete Target User",
+      "method": "DELETE",
+      "url": "/api/admin/users/68",
+      "status": 200,
+      "studentHeaderPresent": true
+    },
+    {
+      "iteration": 55,
+      "request": "10 Cleanup — Verify Identities Absent",
+      "method": "GET",
+      "url": "/api/admin/users",
+      "status": 200,
+      "studentHeaderPresent": true
+    }
+  ],
+  "failures": [
+    {
+      "iteration": 2,
+      "caseId": "TC-FR01-002",
+      "test": "TC-FR01-002 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 3,
+      "caseId": "TC-FR01-003",
+      "test": "TC-FR01-003 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 4,
+      "caseId": "TC-FR01-004",
+      "test": "TC-FR01-004 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 5,
+      "caseId": "TC-FR01-005",
+      "test": "TC-FR01-005 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 8,
+      "caseId": "TC-FR01-008",
+      "test": "TC-FR01-008 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 10,
+      "caseId": "TC-FR01-010",
+      "test": "TC-FR01-010 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 11,
+      "caseId": "TC-FR01-011",
+      "test": "TC-FR01-011 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 12,
+      "caseId": "TC-FR01-012",
+      "test": "TC-FR01-012 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 13,
+      "caseId": "TC-FR01-013",
+      "test": "TC-FR01-013 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 14,
+      "caseId": "TC-FR01-014",
+      "test": "TC-FR01-014 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 15,
+      "caseId": "TC-FR01-015",
+      "test": "TC-FR01-015 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 16,
+      "caseId": "TC-FR01-016",
+      "test": "TC-FR01-016 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 20,
+      "caseId": "TC-FR01-020",
+      "test": "TC-FR01-020 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 23,
+      "caseId": "TC-FR01-023",
+      "test": "TC-FR01-023 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 24,
+      "caseId": "TC-FR01-024",
+      "test": "TC-FR01-024 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 25,
+      "caseId": "TC-FR01-025",
+      "test": "TC-FR01-025 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 26,
+      "caseId": "TC-FR01-026",
+      "test": "TC-FR01-026 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 27,
+      "caseId": "TC-FR01-027",
+      "test": "TC-FR01-027 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 28,
+      "caseId": "TC-FR01-028",
+      "test": "TC-FR01-028 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 29,
+      "caseId": "TC-FR01-029",
+      "test": "TC-FR01-029 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 30,
+      "caseId": "TC-FR01-030",
+      "test": "TC-FR01-030 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 31,
+      "caseId": "TC-FR01-031",
+      "test": "TC-FR01-031 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 32,
+      "caseId": "TC-FR01-032",
+      "test": "TC-FR01-032 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 34,
+      "caseId": "TC-FR01-034",
+      "test": "TC-FR01-034 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 41,
+      "caseId": "TC-FR01-041",
+      "test": "TC-FR01-041 external evidence is supplied",
+      "message": "Pending: verify-ui-escaped-rendering: expected false to deeply equal true"
+    },
+    {
+      "iteration": 47,
+      "caseId": "TC-FR01-047",
+      "test": "TC-FR01-047 requirement-backed rejection",
+      "message": "expected 200 to not deeply equal 200"
+    },
+    {
+      "iteration": 48,
+      "caseId": "TC-FR01-048",
+      "test": "Replay is rejected",
+      "message": "expected 200 to not deeply equal 200"
+    }
+  ]
+}

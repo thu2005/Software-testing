@@ -1,0 +1,838 @@
+[
+  {
+    "caseId": "TC-FR17-001",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-002",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-003",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-003: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-003: no coupon was added",
+        "message": "{\"code\":null,\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-003: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-004",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-004: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-004: no coupon was added",
+        "message": "{\"code\":null,\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-004: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-005",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-005: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-005: no coupon was added",
+        "message": "{\"code\":\"\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-005: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-006",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-006: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-006: no coupon was added",
+        "message": "{\"code\":\"777123\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-006: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-007",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-008",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-009",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-010",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-011",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-012",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-012: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-012: no coupon was added",
+        "message": "{\"code\":\"FR17_012_1796585813192\",\"type\":null,\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-012: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-013",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-013: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-013: no coupon was added",
+        "message": "{\"code\":\"FR17_013_1796585813192\",\"type\":null,\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-013: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-014",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-014: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-014: no coupon was added",
+        "message": "{\"code\":\"FR17_014_1796585813192\",\"type\":\"amount\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-014: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-015",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-015: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-015: no coupon was added",
+        "message": "{\"code\":\"FR17_015_1796585813192\",\"type\":\"1\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-015: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-016",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-017",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-017: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-017: no coupon was added",
+        "message": "{\"code\":\"FR17_017_1796585813192\",\"type\":\"percent\",\"discount_value\":null,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-017: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-018",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-018: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-018: no coupon was added",
+        "message": "{\"code\":\"FR17_018_1796585813192\",\"type\":\"percent\",\"discount_value\":0,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-018: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-019",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-019: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-019: no coupon was added",
+        "message": "{\"code\":\"FR17_019_1796585813192\",\"type\":\"percent\",\"discount_value\":-1,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-019: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-020",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-021",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-021: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-021: no coupon was added",
+        "message": "{\"code\":\"FR17_021_1796585813192\",\"type\":\"percent\",\"discount_value\":null,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-021: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-022",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-022: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-022: no coupon was added",
+        "message": "{\"code\":\"FR17_022_1796585813192\",\"type\":\"percent\",\"discount_value\":\"abc\",\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-022: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-023",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-024",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-025",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-026",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-027",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-027: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-027: no coupon was added",
+        "message": "{\"code\":\"FR17_027_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":null,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-027: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-028",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-029",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-029: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-029: no coupon was added",
+        "message": "{\"code\":\"FR17_029_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":-1,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-029: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-030",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-030: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-030: no coupon was added",
+        "message": "{\"code\":\"FR17_030_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":null,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-030: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-031",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-031: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-031: no coupon was added",
+        "message": "{\"code\":\"FR17_031_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":\"abc\",\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-031: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-032",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-032: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-032: no coupon was added",
+        "message": "{\"code\":\"FR17_032_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-032: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-033",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-033: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-033: no coupon was added",
+        "message": "{\"code\":\"FR17_033_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-033: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-034",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-034: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-034: no coupon was added",
+        "message": "{\"code\":\"FR17_034_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":-1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-034: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-035",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-036",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-036: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-036: no coupon was added",
+        "message": "{\"code\":\"FR17_036_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-036: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-037",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-037: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-037: no coupon was added",
+        "message": "{\"code\":\"FR17_037_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":\"abc\",\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-037: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-038",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-039",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-039: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-039: no coupon was added",
+        "message": "{\"code\":\"FR17_039_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":null,\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-039: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-040",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-040: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-040: no coupon was added",
+        "message": "{\"code\":\"FR17_040_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":null,\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-040: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-041",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-042",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-043",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-044",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-045",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-046",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-047",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-048",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-049",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-049: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-049: no coupon was added",
+        "message": "{\"code\":\"FR17_049_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-049: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-050",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-051",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-051: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-051: no coupon was added",
+        "message": "{\"code\":\"FR17_051_1796585813192\",\"type\":\"percent'; DROP TABLE coupons;--\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-051: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-052",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "INCOMPLETE",
+    "failures": [
+      {
+        "test": "TC-FR17-052: SEC-04 UI rendering evidence collected (pending human UI verification)",
+        "message": "UI evidence not collected by this API run"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-053",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-054",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-055",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-056",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-057",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-058",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-059",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-059: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-059: no coupon was added",
+        "message": "{\"code\":\"FR17_059_1796585813192\",\"type\":\"percent\",\"discount_value\":-5,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-059: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-060",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-061",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-062",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-063",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-064",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR17-064 step1 (body role = admin): rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-064 step1 (body role = admin): no coupon was added",
+        "message": "{\"code\":\"FR17_064_1796585813192\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-064 step1 (body role = admin): coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      },
+      {
+        "test": "TC-FR17-064 step2 (X-Role: admin header): rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR17-064 step2 (X-Role: admin header): no coupon was added",
+        "message": "{\"code\":\"FR17_064_1796585813192_b\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0"
+      },
+      {
+        "test": "TC-FR17-064 step2 (X-Role: admin header): coupon list is unchanged by the rejected create",
+        "message": "expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR17-065",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  }
+]

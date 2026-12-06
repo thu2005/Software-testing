@@ -1,0 +1,641 @@
+[
+  {
+    "caseId": "TC-FR09-001",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-001: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-001: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-002",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-003",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-004",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-005",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-006",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-007",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-008",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-009",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-010",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-011",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-012",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-013",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-013: success status is 2xx",
+        "message": "status 400: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-013: body has numeric discount_amount and final_amount",
+        "message": "discount_amount: expected undefined to be a number"
+      },
+      {
+        "test": "TC-FR09-013: discount_amount matches documented formula",
+        "message": "got undefined, expected 30000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-013: final_amount = total_amount - discount_amount",
+        "message": "got undefined, expected 270000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-014",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-014: discount_amount matches documented formula",
+        "message": "got -2700009, expected 30000.1: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-014: final_amount = total_amount - discount_amount",
+        "message": "got 3000010, expected 270000.9: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-015",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-016",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-017",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-018",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-019",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-020",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-021",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-022",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-023",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-024",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-025",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-025: success status is 2xx",
+        "message": "status 400: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-025: body has numeric discount_amount and final_amount",
+        "message": "discount_amount: expected undefined to be a number"
+      },
+      {
+        "test": "TC-FR09-025: discount_amount matches documented formula",
+        "message": "got undefined, expected 100000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-025: final_amount = total_amount - discount_amount",
+        "message": "got undefined, expected 0: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-026",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-027",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-028",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-028: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-028: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-029",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-029: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR09-029: no documented discount result is returned",
+        "message": "expected true to be false"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-030",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-030: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR09-030: no documented discount result is returned",
+        "message": "expected true to be false"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-031",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-031: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR09-031: no documented discount result is returned",
+        "message": "expected true to be false"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-032",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-033",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-034",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-035",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-036",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-036: rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR09-036: no documented discount result is returned",
+        "message": "expected true to be false"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-037",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-037: success status is 2xx",
+        "message": "status 400: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-037: body has numeric discount_amount and final_amount",
+        "message": "discount_amount: expected undefined to be a number"
+      },
+      {
+        "test": "TC-FR09-037: discount_amount matches documented formula",
+        "message": "got undefined, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-037: final_amount = total_amount - discount_amount",
+        "message": "got undefined, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-038",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-039",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-039: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-039: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-040",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-040: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-040: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-041",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-042",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-043",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-044",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-044: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-044: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-045",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-045: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-045: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-046",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-047",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "INCOMPLETE",
+    "failures": [
+      {
+        "test": "TC-FR09-047: SEC-04 UI rendering evidence collected (pending human UI verification)",
+        "message": "UI evidence not collected by this API run"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-048",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-048: discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-048: final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-049",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-050",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-051",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-052",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-052 step1 (exact minimum 500000): success status is 2xx",
+        "message": "status 400: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-052 step1 (exact minimum 500000): body has numeric discount_amount and final_amount",
+        "message": "discount_amount: expected undefined to be a number"
+      },
+      {
+        "test": "TC-FR09-052 step1 (exact minimum 500000): discount_amount matches documented formula",
+        "message": "got undefined, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-052 step1 (exact minimum 500000): final_amount = total_amount - discount_amount",
+        "message": "got undefined, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-053",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-053 step1 (apply before any usage): discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-053 step1 (apply before any usage): final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-054",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-054 step1 (first identical apply): discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-054 step1 (first identical apply): final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-054 step2 (replayed identical apply): discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-054 step2 (replayed identical apply): final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-055",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-056",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-056 step1 (tampered signature): rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR09-056 step1 (tampered signature): no documented discount result is returned",
+        "message": "expected true to be false"
+      },
+      {
+        "test": "TC-FR09-056 step2 (alg none): rejected with non-2xx status",
+        "message": "status 200: expected true to be false"
+      },
+      {
+        "test": "TC-FR09-056 step2 (alg none): no documented discount result is returned",
+        "message": "expected true to be false"
+      }
+    ]
+  },
+  {
+    "caseId": "TC-FR09-057",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR09-058",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "failures": [
+      {
+        "test": "TC-FR09-058 step2 (expires tomorrow): discount_amount matches documented formula",
+        "message": "got -4500000, expected 50000: expected false to be true"
+      },
+      {
+        "test": "TC-FR09-058 step2 (expires tomorrow): final_amount = total_amount - discount_amount",
+        "message": "got 5000000, expected 450000: expected false to be true"
+      }
+    ]
+  }
+]

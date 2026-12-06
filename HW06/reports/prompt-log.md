@@ -453,3 +453,21 @@ ok, làm M4 nhé
 ```
 
 ---
+
+## [16] Claude Code (Sonnet 5.5) — 02:41 AM 07/12/2026
+
+**Task / artifact:** M5: CI run strategy, consolidated local full suite, GitHub Actions workflow, two sample commits, Postman features, skill/design review.
+
+**Prompt:**
+
+```text
+ok, làm M5 nhé
+```
+
+**Output:**
+
+```text
+Đã viết ci-run-strategy.md trước các commit mẫu, dựng run-suite.js (SUT disposable + DB mới + helper + Newman), chạy full suite cục bộ: 178 case, 1.955 request, 2.269 assertion, 168 failure; 66 PASS / 76 FAIL / 33 CAPTURED / 3 INCOMPLETE, khớp từng case với M2–M4 (0 khác biệt). Tạo workflow GitHub Actions (SUT pin 85af3ba, DB mới mỗi job, không secret), hai commit mẫu: de25076 (baseline 63 case, rehearsal cục bộ 63 PASS) và 923e083 (thêm TC-FR09-029, rehearsal cục bộ đúng 1 FAIL). Cập nhật SKILL.md, thêm review đề xuất cho pseudocode, postman-features.md, cicd-report.md. URL run, screenshot CI và push là việc của sinh viên (PENDING HUMAN); chưa push.
+```
+
+---

@@ -1,0 +1,61 @@
+{
+  "scope": "full",
+  "tag": "local-full-20261207",
+  "started": "2026-12-06T19:35:05.453Z",
+  "sutRevision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "database": "created fresh by the SUT at server start (not copied)",
+  "collections": {
+    "fr01": {
+      "cases": 55,
+      "requests": 283,
+      "assertions": 651,
+      "assertionFailures": 27,
+      "outcomes": {
+        "PASS": 26,
+        "FAIL": 28,
+        "INCOMPLETE": 1
+      },
+      "newmanExit": 1,
+      "reconciliation": {
+        "milestoneCases": 55,
+        "differences": []
+      }
+    },
+    "fr09": {
+      "cases": 58,
+      "requests": 915,
+      "assertions": 856,
+      "assertionFailures": 53,
+      "outcomes": {
+        "FAIL": 20,
+        "PASS": 21,
+        "CAPTURED": 16,
+        "INCOMPLETE": 1
+      },
+      "newmanExit": 1,
+      "reconciliation": {
+        "milestoneCases": 58,
+        "differences": []
+      }
+    },
+    "fr17": {
+      "cases": 65,
+      "requests": 757,
+      "assertions": 762,
+      "assertionFailures": 88,
+      "outcomes": {
+        "PASS": 19,
+        "FAIL": 28,
+        "CAPTURED": 17,
+        "INCOMPLETE": 1
+      },
+      "newmanExit": 1,
+      "reconciliation": {
+        "milestoneCases": 65,
+        "differences": []
+      }
+    }
+  },
+  "databaseSha256AfterStop": "28C81E1914140C217572C3346B45EF198157316621B319EA8D5FED786E4A1463",
+  "finished": "2026-12-06T19:37:40.784Z"
+}

@@ -1,0 +1,1280 @@
+newman
+
+HW06 FR-09 POST /api/apply-coupon
+
+Iteration 1/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-002 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 23ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-002 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-002 setup: fixtures created without error
+  Pass  TC-FR09-002 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-002 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 9ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 6ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [200 OK, 399B, 41ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-002 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-002: response received
+  Pass  TC-FR09-002: success status is 2xx
+  Pass  TC-FR09-002: body has numeric discount_amount and final_amount
+  Pass  TC-FR09-002: discount_amount matches documented formula
+  Pass  TC-FR09-002: final_amount = total_amount - discount_amount
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 3ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-002 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/29 [200 OK, 293B, 7ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 2ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-002 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-002 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-002 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 2/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-003 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-003 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-003 setup: fixtures created without error
+  Pass  TC-FR09-003 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-003 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 320B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-003 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-003: response received
+  Pass  TC-FR09-003: rejected with non-2xx status
+  Pass  TC-FR09-003: no documented discount result is returned
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-003 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/30 [200 OK, 293B, 4ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 2ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-003 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-003 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-003 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 3/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-004 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-004 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-004 setup: fixtures created without error
+  Pass  TC-FR09-004 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-004 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 2ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 320B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-004 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-004: response received
+  Pass  TC-FR09-004: rejected with non-2xx status
+  Pass  TC-FR09-004: no documented discount result is returned
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-004 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/31 [200 OK, 293B, 7ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 3ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-004 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-004 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-004 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 4/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-005 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-005 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-005 setup: fixtures created without error
+  Pass  TC-FR09-005 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-005 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 320B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-005 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-005: response received
+  Pass  TC-FR09-005: rejected with non-2xx status
+  Pass  TC-FR09-005: no documented discount result is returned
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-005 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/32 [200 OK, 293B, 4ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 2ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 3ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-005 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-005 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-005 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 5/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-006 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-006 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 4ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-006 setup: fixtures created without error
+  Pass  TC-FR09-006 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-006 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [404 Not Found, 353B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-006 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-006: response received
+  Pass  TC-FR09-006: rejected with non-2xx status
+  Pass  TC-FR09-006: no documented discount result is returned
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-006 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/33 [200 OK, 293B, 6ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 3ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-006 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-006 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-006 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 6/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-007 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-007 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-007 setup: fixtures created without error
+  Pass  TC-FR09-007 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-007 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [404 Not Found, 353B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-007 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-007: response received
+  Pass  TC-FR09-007: rejected with non-2xx status
+  Pass  TC-FR09-007: no documented discount result is returned
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-007 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/34 [200 OK, 293B, 6ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 2ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 3ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-007 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-007 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-007 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 7/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-008 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-008 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 302B, 6ms]
+  POST http://127.0.0.1:3100/deactivate [200 OK, 176B, 5ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.05kB, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-008 setup: fixtures created without error
+  Pass  TC-FR09-008 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-008 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [404 Not Found, 353B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-008 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-008: response received
+  Pass  TC-FR09-008: rejected with non-2xx status
+  Pass  TC-FR09-008: no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 1ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-008 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/coupons/5 [200 OK, 295B, 5ms]
+  DELETE http://127.0.0.1:3000/api/admin/users/35 [200 OK, 293B, 4ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 3ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-008 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-008 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-008 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 8/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-009 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-009 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-009 setup: fixtures created without error
+  Pass  TC-FR09-009 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-009 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 320B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-009 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-009: response received
+  Pass  TC-FR09-009: rejected with non-2xx status
+  Pass  TC-FR09-009: no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 3ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 1ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-009 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/36 [200 OK, 293B, 6ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 2ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-009 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-009 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-009 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 9/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-015 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-015 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-015 setup: fixtures created without error
+  Pass  TC-FR09-015 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-015 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 374B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-015 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-015: response received
+  Pass  TC-FR09-015: rejected with non-2xx status
+  Pass  TC-FR09-015: no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-015 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/37 [200 OK, 293B, 5ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 2ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 3ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-015 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-015 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-015 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 10/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-016 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-016 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-016 setup: fixtures created without error
+  Pass  TC-FR09-016 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-016 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 374B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-016 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-016: response received
+  Pass  TC-FR09-016: rejected with non-2xx status
+  Pass  TC-FR09-016: no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 3ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 1ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-016 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/38 [200 OK, 293B, 7ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 1ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-016 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-016 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-016 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 11/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-017 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-017 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 5ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-017 setup: fixtures created without error
+  Pass  TC-FR09-017 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-017 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 374B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-017 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-017: response received
+  Pass  TC-FR09-017: rejected with non-2xx status
+  Pass  TC-FR09-017: no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 1ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-017 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/39 [200 OK, 293B, 6ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 1ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-017 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-017 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-017 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 12/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-018 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-018 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 4ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-018 setup: fixtures created without error
+  Pass  TC-FR09-018 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-018 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 1ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 374B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-018 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-018: response received
+  Pass  TC-FR09-018: rejected with non-2xx status
+  Pass  TC-FR09-018: no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-018 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/40 [200 OK, 293B, 7ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 3ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-018 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-018 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-018 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 13/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-019 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-019 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 5ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-019 setup: fixtures created without error
+  Pass  TC-FR09-019 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-019 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 374B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-019 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-019: response received
+  Pass  TC-FR09-019: rejected with non-2xx status
+  Pass  TC-FR09-019: no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 1ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 1ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-019 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/41 [200 OK, 293B, 6ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 2ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-019 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-019 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-019 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 14/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-024 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-024 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-024 setup: fixtures created without error
+  Pass  TC-FR09-024 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-024 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [200 OK, 405B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-024 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-024: response received
+  Pass  TC-FR09-024: success status is 2xx
+  Pass  TC-FR09-024: body has numeric discount_amount and final_amount
+  Pass  TC-FR09-024: discount_amount matches documented formula
+  Pass  TC-FR09-024: final_amount = total_amount - discount_amount
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-024 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/42 [200 OK, 293B, 5ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 2ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 4ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-024 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-024 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-024 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 15/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-029 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-029 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-029 setup: fixtures created without error
+  Pass  TC-FR09-029 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-029 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 5ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [200 OK, 396B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-029 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-029: response received
+  1. TC-FR09-029: rejected with non-2xx status
+  2. TC-FR09-029: no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 1ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-029 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/43 [200 OK, 293B, 4ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 2ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-029 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-029 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-029 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 16/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-041 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-041 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  POST http://127.0.0.1:3000/api/coupon-usage [200 OK, 295B, 5ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-041 setup: fixtures created without error
+  Pass  TC-FR09-041 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-041 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 5ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [200 OK, 401B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-041 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-041: response received
+  Pass  TC-FR09-041: success status is 2xx
+  Pass  TC-FR09-041: body has numeric discount_amount and final_amount
+  Pass  TC-FR09-041: discount_amount matches documented formula
+  Pass  TC-FR09-041: final_amount = total_amount - discount_amount
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 1ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-041 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/44 [200 OK, 293B, 6ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 5ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-041 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-041 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-041 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 17/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-042 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-042 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 5ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  POST http://127.0.0.1:3000/api/coupon-usage [200 OK, 295B, 5ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-042 setup: fixtures created without error
+  Pass  TC-FR09-042 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-042 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 354B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-042 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-042: response received
+  Pass  TC-FR09-042: rejected with non-2xx status
+  Pass  TC-FR09-042: no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-042 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/45 [200 OK, 293B, 6ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 5ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-042 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-042 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-042 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 18/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-043 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-043 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 4ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  POST http://127.0.0.1:3000/api/coupon-usage [200 OK, 295B, 5ms]
+  POST http://127.0.0.1:3000/api/coupon-usage [200 OK, 295B, 6ms]
+  POST http://127.0.0.1:3000/api/coupon-usage [200 OK, 295B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-043 setup: fixtures created without error
+  Pass  TC-FR09-043 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-043 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 5ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 354B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-043 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-043: response received
+  Pass  TC-FR09-043: rejected with non-2xx status
+  Pass  TC-FR09-043: no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-043 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/46 [200 OK, 293B, 6ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 4ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-043 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-043 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-043 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 19/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-046 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-046 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-046 setup: fixtures created without error
+  Pass  TC-FR09-046 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-046 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [404 Not Found, 353B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-046 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-046: response received
+  Pass  TC-FR09-046: rejected with non-2xx status
+  Pass  TC-FR09-046: no documented discount result is returned
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  Pass  TC-FR09-046: coupons, coupon_usage and users table counts unchanged by rejected requests
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-046 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/47 [200 OK, 293B, 6ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 2ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-046 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-046 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-046 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 20/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-049 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-049 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 5ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-049 setup: fixtures created without error
+  Pass  TC-FR09-049 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-049 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [200 OK, 399B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-049 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-049: response received
+  Pass  TC-FR09-049: success status is 2xx
+  Pass  TC-FR09-049: body has numeric discount_amount and final_amount
+  Pass  TC-FR09-049: Content-Type is JSON
+  Pass  TC-FR09-049: discount_amount matches documented formula
+  Pass  TC-FR09-049: final_amount = total_amount - discount_amount
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-049 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/48 [200 OK, 293B, 5ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 1ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-049 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-049 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-049 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 21/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-055 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-055 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 4ms]
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 5ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  POST http://127.0.0.1:3000/api/coupon-usage [200 OK, 295B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-055 setup: fixtures created without error
+  Pass  TC-FR09-055 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-055 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 1ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 374B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-055 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-055 step1 (zero-usage user, below minimum (C3)): response received
+  Pass  TC-FR09-055 step1 (zero-usage user, below minimum (C3)): rejected with non-2xx status
+  Pass  TC-FR09-055 step1 (zero-usage user, below minimum (C3)): no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  Pass  TC-FR09-055 step1 (zero-usage user, below minimum (C3)): coupon usage count unchanged by a rejected apply
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 1ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 354B, 3ms]
+  Pass  TC-FR09-055 step2 (at-limit user (C5)): response received
+  Pass  TC-FR09-055 step2 (at-limit user (C5)): rejected with non-2xx status
+  Pass  TC-FR09-055 step2 (at-limit user (C5)): no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 2ms]
+  Pass  TC-FR09-055 step2 (at-limit user (C5)): coupon usage count unchanged by a rejected apply
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  Pass  TC-FR09-055: coupons, coupon_usage and users table counts unchanged by rejected requests
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 1ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-055 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/49 [200 OK, 293B, 6ms]
+  DELETE http://127.0.0.1:3000/api/admin/users/50 [200 OK, 293B, 4ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 4ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-055 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-055 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-055 cleanup: no coupon_usage rows remain for run-scoped users
+
+Iteration 22/22
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-057 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (users, coupons, usage)
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-057 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 8ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 669B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-057 setup: fixtures created without error
+  Pass  TC-FR09-057 setup: run-scoped test user exists
+
+Root 02 Target — POST /api/apply-coupon
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-057 POST {{baseUrl}}/api
+  | /apply-coupon X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 320B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-057 setup completed (otherwise the case cannot give a verdict)
+  Pass  TC-FR09-057 step1 (empty JSON object): response received
+  Pass  TC-FR09-057 step1 (empty JSON object): rejected with non-2xx status
+  Pass  TC-FR09-057 step1 (empty JSON object): no documented discount result is returned
+  POST http://127.0.0.1:3000/api/apply-coupon [400 Bad Request, 1.6kB, 4ms]
+  Pass  TC-FR09-057 step2 (unparseable JSON): response received
+  Pass  TC-FR09-057 step2 (unparseable JSON): rejected with non-2xx status
+  Pass  TC-FR09-057 step2 (unparseable JSON): no documented discount result is returned
+  POST http://127.0.0.1:3000/api/apply-coupon [500 Internal Server Error, 2.01kB, 3ms]
+  Pass  TC-FR09-057 step3 (no body at all): response received
+  Pass  TC-FR09-057 step3 (no body at all): rejected with non-2xx status
+  Pass  TC-FR09-057 step3 (no body at all): no documented discount result is returned
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 3ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [200 OK, 396B, 5ms]
+  Pass  TC-FR09-057 step4 (valid request still served): response received
+  Pass  TC-FR09-057 step4 (valid request still served): success status is 2xx
+  Pass  TC-FR09-057 step4 (valid request still served): body has numeric discount_amount and final_amount
+  POST http://127.0.0.1:3100/usage-count [200 OK, 174B, 3ms]
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Remove Fixtures and Verify
+  -
+  | 'FR09_HEADER_EVIDENCE TC-FR09-057 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/51 [200 OK, 293B, 5ms]
+  POST http://127.0.0.1:3100/cleanup [200 OK, 185B, 1ms]
+  POST http://127.0.0.1:3100/usage-rows [200 OK, 174B, 2ms]
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR09-057 cleanup: every run-scoped coupon is gone from GET /api/coupons
+  Pass  TC-FR09-057 cleanup: run-scoped users deleted and absent from admin list
+  Pass  TC-FR09-057 cleanup: no coupon_usage rows remain for run-scoped users
+
+---------------------------------------------------------------
+|                         |        executed |          failed |
+--------------------------+-----------------+------------------
+|              iterations |              22 |               0 |
+--------------------------+-----------------+------------------
+|                requests |             338 |               0 |
+--------------------------+-----------------+------------------
+|            test-scripts |             176 |               0 |
+--------------------------+-----------------+------------------
+|      prerequest-scripts |             176 |               0 |
+--------------------------+-----------------+------------------
+|              assertions |             333 |               2 |
+---------------------------------------------------------------
+| total run duration: 11.6s                                   |
+---------------------------------------------------------------
+| total data received: 73.13kB (approx)                       |
+---------------------------------------------------------------
+| average response time: 3ms [min: 1ms, max: 41ms, s.d.: 2ms] |
+---------------------------------------------------------------
+
+[31m  # [39m[31m failure        [39m[31m detail                                                 [39m
+[90m    [39m[90m                [39m[90m                                                        [39m
+ 1.  AssertionError  TC-FR09-029: rejected with non-2xx status              
+     iteration: 15   status 200: expected true to be false                  
+                     at assertion:2 in test-script                          
+                     inside "02 Target — POST /api/apply-coupon"            
+[90m    [39m[90m                [39m[90m                                                        [39m
+ 2.  AssertionError  TC-FR09-029: no documented discount result is returned 
+     iteration: 15   expected true to be false                              
+                     at assertion:3 in test-script                          
+                     inside "02 Target — POST /api/apply-coupon"            
+(node:9144) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

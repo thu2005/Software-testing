@@ -205,42 +205,51 @@ cross-request state, role/ownership context, or API-specific behavior.
 ```markdown
 # AI-Generated Test Cases — {FR} {Endpoint}
 
-| ID | Category | Requirement | Input | Precondition | Expected status | Expected body/schema | Cleanup | Audit | Reasoning | Student fix |
-|----|----------|-------------|-------|--------------|-----------------|----------------------|---------|-------|-----------|-------------|
-| TC-FR01-001 | domain/name | FR-01 | valid name | clean DB | 200 | `{message,id}` | remove fixture | VALID | ... | ... |
+| ID | Category | Requirement | Input / risk | Precondition | Expected status | Expected body / postcondition | Setup / auth | Cleanup | Audit | Reasoning | Student fix |
+|----|----------|-------------|--------------|--------------|-----------------|-------------------------------|--------------|---------|-------|-----------|-------------|
+| TC-FR17-003 | domain/code | FR-17 required fields | omit code | admin; code absent | Unspecified; must reject | rejected (non-2xx); no coupon added | run-scoped-code; auth=admin | none expected | PENDING HUMAN | — | — |
 ```
 
-Minimum ≥ 35 distinct AI-generated rows; IDs sequential
-`TC-{FR}-{NNN}`. Store the ≥5 student-added rows separately or mark their
-`Source` clearly as `Student`.
+- Minimum ≥ 35 distinct AI rows (one distinct risk each, no Cartesian padding); IDs sequential `TC-{FR}-{NNN}`.
+- The generator never writes a verdict: every `Audit` cell is `PENDING HUMAN`; the student fills `VALID | INVALID | INCOMPLETE`, reasoning and fix in `audit.md`.
+- `Expected status` is `Unspecified; …` unless the README/API spec documents it.
+- Student-added rows live in `student-added.md` with a `Why AI missed this` column.
 
-### `*-cases.json`
+### `*-cases.json` (generator output, before audit)
 
 ```json
-[
-  {
-    "_id": "TC-FR01-001",
-    "_desc": "valid registration",
-    "name": "Nguyen Van A",
-    "email": "valid@test.com",
-    "password": "Password123!",
-    "expectStatus": 200,
-    "expectSchema": true
-  },
-  {
-    "_id": "TC-FR01-002",
-    "_desc": "duplicate email",
-    "name": "Dupe",
-    "email": "existing@test.com",
-    "password": "Password123!",
-    "expectStatus": 409,
-    "expectSchema": false
-  }
-]
+{
+  "_id": "TC-FR17-003", "_desc": "missing-code", "source": "AI",
+  "category": "domain/code", "risk": "missing-code", "requirement": "FR-17 required fields",
+  "inputSummary": "omit code", "precondition": "...", "body": { "type": "percent", "discount_value": 15 },
+  "oracle": "NORMATIVE", "expectMode": "reject", "expectStatus": null,
+  "expected": "Reject because a documented constraint is violated; status/schema unspecified",
+  "assertions": ["rejected-non-2xx", "no-coupon-added"],
+  "authMode": "admin", "fixture": "run-scoped-code", "executionMode": "newman", "cleanup": "...",
+  "audit": "PENDING HUMAN", "reasoning": "", "studentFix": "",
+  "actualStatus": "", "actualResult": "", "evidence": "", "bugId": ""
+}
 ```
 
-JSON must be valid and contain no comments or secrets. Leave actual result,
-evidence, and bug ID empty until a genuine execution produces them.
+- `oracle` is `NORMATIVE` only when README/API spec states the rule; otherwise `INCOMPLETE` with `expectMode: "exploratory"` (capture only, never a bug).
+- `expectStatus` stays `null` unless the specification documents the status. Never gate `status == 200` or `status != 200` on an undocumented status.
+- Valid JSON, no comments, no secrets; actual result, evidence and bug ID stay empty until a genuine execution.
+
+### Gating rules used by the executable suites (M2–M4)
+
+| Expectation | Gate |
+|---|---|
+| success | non-error (2xx) response + documented body/formula or persistence read back through a documented API |
+| reject | non-2xx + no documented success result + no side effect (list/usage count unchanged) |
+| exploratory (`INCOMPLETE`) | response received; capture status, content type, keys and stored values only |
+
+### Downstream pipeline (after audit and Stage 7)
+
+1. A builder script reads `audit.md` + `student-added.md` + the generated JSON and writes the reviewed data file and the Postman collection
+   (human verdicts are copied, never recomputed; `INVALID`/`INCOMPLETE` oracles run as capture-only).
+2. `run-suite.js` copies the SUT without its database, lets the server create a fresh one, starts the fixture helper, runs Newman per collection and
+   writes console + HTML + sanitized JSON + a per-case result matrix; failures stay failures.
+3. Only genuine, reproduced defects become bug reports; screenshots, issues and verdicts are human-owned.
 
 Every request executed by Postman/Newman must carry:
 
@@ -260,8 +269,8 @@ screenshot showing this header; never generate or fabricate that evidence.
   unspecified in `api_specification.md`.
 - Auth: valid JWT and admin role required by the Pool C/admin requirement and
   SEC-03.
-- Success/error status and exact schemas must be taken from the current source;
-  do not fill missing contract details from memory.
+- Success/error status and exact schemas come only from the README/API spec; if absent they
+  stay `unspecified`. Source code may be read to build fixtures and diagnose failures, never as the oracle.
 
 **Stage 2 — example name partitions:**
 valid · empty · missing · null · wrong-type · very-long · unicode ·
@@ -273,7 +282,7 @@ must be safely rendered · SEC-05 SQL metacharacters must not alter the query.
 SEC-01, SEC-06, and SEC-07 are N/A to this endpoint with reasons.
 
 **Stage 4 — schema:**
-Assert only fields/statuses documented by the selected source. Mark missing
+Assert only fields/statuses documented by the README/API spec. Mark missing
 schema detail `INCOMPLETE` during audit rather than inventing `{message,id}`.
 
 **Stage 5 — lifecycle examples:**

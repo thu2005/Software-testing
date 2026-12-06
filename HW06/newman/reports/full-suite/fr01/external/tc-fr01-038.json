@@ -1,0 +1,23 @@
+{
+  "caseId": "TC-FR01-038",
+  "studentId": "23120170",
+  "runId": "1796585711244",
+  "registerStatus": 200,
+  "baselineCaptured": true,
+  "verification": {
+    "mode": "verify",
+    "database": "database.sqlite",
+    "schemaUnchanged": true,
+    "unrelatedUsersUnchanged": true,
+    "unrelatedUserCount": 2,
+    "targetUserCount": 1,
+    "passwordNotPlaintext": false,
+    "passed": false
+  },
+  "checkerExitCode": 1,
+  "cleanupStatuses": [
+    200
+  ],
+  "matchingUsersAfterCleanup": 0,
+  "evidenceComplete": true
+}

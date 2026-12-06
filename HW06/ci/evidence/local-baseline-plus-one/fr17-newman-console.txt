@@ -1,0 +1,1008 @@
+newman
+
+HW06 FR-17 POST /api/admin/coupons
+
+Iteration 1/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-001 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 27ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-001 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-001 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-001 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 7ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 302B, 10ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-001 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 4ms]
+  Pass  TC-FR17-001: response received
+  Pass  TC-FR17-001: create accepted with 2xx
+  Pass  TC-FR17-001: exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-001: listed coupon keeps every submitted value
+  Pass  TC-FR17-001: existing coupons are unchanged
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-001 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 5ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/6 [200 OK, 295B, 9ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-001 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 2/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-002 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-002 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-002 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-002 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 302B, 8ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-002 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 3ms]
+  Pass  TC-FR17-002: response received
+  Pass  TC-FR17-002: create accepted with 2xx
+  Pass  TC-FR17-002: exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-002: listed coupon keeps every submitted value
+  Pass  TC-FR17-002: existing coupons are unchanged
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-002 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/7 [200 OK, 295B, 5ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-002 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 3/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-007 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-007 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-007 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-007 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [500 Internal Server Error, 355B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-007 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  TC-FR17-007: response received
+  Pass  TC-FR17-007: rejected with non-2xx status
+  Pass  TC-FR17-007: no coupon was added
+  Pass  TC-FR17-007: coupon list is unchanged by the rejected create
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-007 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-007 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 4/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-020 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-020 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-020 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-020 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 302B, 9ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-020 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 3ms]
+  Pass  TC-FR17-020: response received
+  Pass  TC-FR17-020: create accepted with 2xx
+  Pass  TC-FR17-020: exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-020: listed coupon keeps every submitted value
+  Pass  TC-FR17-020: existing coupons are unchanged
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-020 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/8 [200 OK, 295B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-020 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 5/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-025 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-025 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-025 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-025 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 302B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-025 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  Pass  TC-FR17-025: response received
+  Pass  TC-FR17-025: create accepted with 2xx
+  Pass  TC-FR17-025: exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-025: listed coupon keeps every submitted value
+  Pass  TC-FR17-025: existing coupons are unchanged
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-025 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 3ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/9 [200 OK, 295B, 6ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-025 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 6/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-028 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-028 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-028 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-028 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-028 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  Pass  TC-FR17-028: response received
+  Pass  TC-FR17-028: create accepted with 2xx
+  Pass  TC-FR17-028: exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-028: listed coupon keeps every submitted value
+  Pass  TC-FR17-028: existing coupons are unchanged
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-028 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/10 [200 OK, 295B, 6ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-028 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 7/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-035 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-035 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-035 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-035 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-035 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  Pass  TC-FR17-035: response received
+  Pass  TC-FR17-035: create accepted with 2xx
+  Pass  TC-FR17-035: exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-035: listed coupon keeps every submitted value
+  Pass  TC-FR17-035: existing coupons are unchanged
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 1ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-035 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/11 [200 OK, 295B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-035 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 8/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-044 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-044 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-044 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-044 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 5ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [401 Unauthorized, 301B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-044 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  TC-FR17-044: response received
+  Pass  TC-FR17-044: rejected with non-2xx status
+  Pass  TC-FR17-044: no coupon was added
+  Pass  TC-FR17-044: coupon list is unchanged by the rejected create
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 1ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-044 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-044 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 9/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-045 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-045 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-045 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-045 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [403 Forbidden, 295B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-045 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  TC-FR17-045: response received
+  Pass  TC-FR17-045: rejected with non-2xx status
+  Pass  TC-FR17-045: no coupon was added
+  Pass  TC-FR17-045: coupon list is unchanged by the rejected create
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-045 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-045 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 10/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-046 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-046 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-046 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-046 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/forge [200 OK, 332B, 5ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [403 Forbidden, 295B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-046 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  TC-FR17-046: response received
+  Pass  TC-FR17-046: rejected with non-2xx status
+  Pass  TC-FR17-046: no coupon was added
+  Pass  TC-FR17-046: coupon list is unchanged by the rejected create
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-046 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-046 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 11/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-047 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-047 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-047 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-047 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/forge [200 OK, 310B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [403 Forbidden, 295B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-047 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  TC-FR17-047: response received
+  Pass  TC-FR17-047: rejected with non-2xx status
+  Pass  TC-FR17-047: no coupon was added
+  Pass  TC-FR17-047: coupon list is unchanged by the rejected create
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-047 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-047 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 12/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-048 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-048 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-048 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-048 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3100/forge [200 OK, 243B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 2ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [403 Forbidden, 295B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-048 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  TC-FR17-048: response received
+  Pass  TC-FR17-048: rejected with non-2xx status
+  Pass  TC-FR17-048: no coupon was added
+  Pass  TC-FR17-048: coupon list is unchanged by the rejected create
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-048 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-048 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 13/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-054 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-054 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-054 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-054 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 1ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-054 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  Pass  TC-FR17-054: response received
+  Pass  TC-FR17-054: create accepted with 2xx
+  Pass  TC-FR17-054: exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-054: listed coupon keeps every submitted value
+  Pass  TC-FR17-054: existing coupons are unchanged
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-054 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 4ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/12 [200 OK, 295B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-054 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 14/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-057 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-057 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 1ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-057 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-057 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [500 Internal Server Error, 355B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-057 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  Pass  TC-FR17-057: response received
+  Pass  TC-FR17-057: rejected with non-2xx status
+  Pass  TC-FR17-057: no coupon was added
+  Pass  TC-FR17-057: coupon list is unchanged by the rejected create
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-057 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/13 [200 OK, 295B, 6ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-057 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 15/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-060 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-060 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-060 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-060 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 5ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-060 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  Pass  TC-FR17-060 step1 (baseline create with the run code): response received
+  Pass  TC-FR17-060 step1 (baseline create with the run code): create accepted with 2xx
+  Pass  TC-FR17-060 step1 (baseline create with the run code): exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-060 step1 (baseline create with the run code): listed coupon keeps every submitted value
+  Pass  TC-FR17-060 step1 (baseline create with the run code): existing coupons are unchanged
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 1ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 5ms]
+  POST http://127.0.0.1:3000/api/admin/coupons   POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 7ms]
+[500 Internal Server Error, 355B, 9ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.21kB, 5ms]
+  Pass  TC-FR17-060 step2 (two simultaneous identical creates): exactly one of two concurrent creates is accepted
+  Pass  TC-FR17-060 step2 (two simultaneous identical creates): exactly one coupon with the code exists
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-060 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.21kB, 5ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/14 [200 OK, 295B, 8ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/15 [200 OK, 295B, 7ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-060 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 16/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-061 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-061 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-061 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-061 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 5ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 8ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-061 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 3ms]
+  Pass  TC-FR17-061 step1 (last day of year): response received
+  Pass  TC-FR17-061 step1 (last day of year): create accepted with 2xx
+  Pass  TC-FR17-061 step1 (last day of year): exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-061 step1 (last day of year): listed coupon keeps every submitted value
+  Pass  TC-FR17-061 step1 (last day of year): existing coupons are unchanged
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 5ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.21kB, 3ms]
+  Pass  TC-FR17-061 step2 (leap day): response received
+  Pass  TC-FR17-061 step2 (leap day): create accepted with 2xx
+  Pass  TC-FR17-061 step2 (leap day): exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-061 step2 (leap day): listed coupon keeps every submitted value
+  Pass  TC-FR17-061 step2 (leap day): existing coupons are unchanged
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.21kB, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 5ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.4kB, 2ms]
+  Pass  TC-FR17-061 step3 (date-time with offset (INCOMPLETE)): response received
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 3ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-061 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.4kB, 3ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/16 [200 OK, 295B, 6ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/17 [200 OK, 295B, 4ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/18 [200 OK, 295B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-061 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 17/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-062 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-062 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 5ms]
+  POST http://127.0.0.1:3000/api/login [200 OK, 665B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-062 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-062 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-062 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  Pass  TC-FR17-062 step1 (create fixed coupon): response received
+  Pass  TC-FR17-062 step1 (create fixed coupon): create accepted with 2xx
+  Pass  TC-FR17-062 step1 (create fixed coupon): exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-062 step1 (create fixed coupon): listed coupon keeps every submitted value
+  Pass  TC-FR17-062 step1 (create fixed coupon): existing coupons are unchanged
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/apply-coupon [200 OK, 400B, 3ms]
+  Pass  TC-FR17-062 step2 (apply the created coupon with total 200000): stored coupon is accepted by apply-coupon (2xx)
+  Pass  TC-FR17-062 step2 (apply the created coupon with total 200000): discount_amount = 30000 from the stored fixed value
+  Pass  TC-FR17-062 step2 (apply the created coupon with total 200000): final_amount = 170000
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-062 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.04kB, 2ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/19 [200 OK, 295B, 5ms]
+  DELETE http://127.0.0.1:3000/api/admin/users/52 [200 OK, 293B, 4ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-062 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 18/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-063 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-063 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-063 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-063 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 4ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 8ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-063 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.05kB, 2ms]
+  Pass  TC-FR17-063 step1 (2^31-1): response received
+  Pass  TC-FR17-063 step1 (2^31-1): create accepted with 2xx
+  Pass  TC-FR17-063 step1 (2^31-1): exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-063 step1 (2^31-1): listed coupon keeps every submitted value
+  Pass  TC-FR17-063 step1 (2^31-1): existing coupons are unchanged
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.05kB, 2ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.23kB, 2ms]
+  Pass  TC-FR17-063 step2 (2^53-1): response received
+  Pass  TC-FR17-063 step2 (2^53-1): create accepted with 2xx
+  Pass  TC-FR17-063 step2 (2^53-1): exactly one new coupon is listed by GET /api/coupons
+  Pass  TC-FR17-063 step2 (2^53-1): listed coupon keeps every submitted value
+  Pass  TC-FR17-063 step2 (2^53-1): existing coupons are unchanged
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-063 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 1.23kB, 2ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/20 [200 OK, 295B, 4ms]
+  DELETE http://127.0.0.1:3000/api/admin/coupons/21 [200 OK, 295B, 3ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-063 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+Iteration 19/19
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-065 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  00 admin login returns 200 with a token
+
+Root 01 Setup — Case Fixtures (user, pre-created coupon, snapshot)
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-065 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-065 setup: fixtures created without error
+
+Root 02 Target — POST /api/admin/coupons
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-065 POST {{baseUrl}}/api
+  | /admin/coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 3ms]
+  POST http://127.0.0.1:3100/tables [200 OK, 221B, 3ms]
+  POST http://127.0.0.1:3000/api/admin/coupons [500 Internal Server Error, 355B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-065 setup completed (otherwise the case cannot give a verdict)
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  TC-FR17-065: response received
+  Pass  TC-FR17-065: rejected with non-2xx status
+  Pass  TC-FR17-065: no coupon was added
+  Pass  TC-FR17-065: coupon list is unchanged by the rejected create
+  POST http://127.0.0.1:3100/record [200 OK, 174B, 2ms]
+
+Root 03 Cleanup — Delete Created Coupons and Verify Snapshot
+  -
+  | 'FR17_HEADER_EVIDENCE TC-FR17-065 GET {{baseUrl}}/api/
+  | coupons X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  GET http://127.0.0.1:3000/api/coupons [200 OK, 874B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR17-065 cleanup: coupon list equals the pre-case snapshot (seeded coupons intact, no run-scoped coupon left)
+
+---------------------------------------------------------------
+|                         |        executed |          failed |
+--------------------------+-----------------+------------------
+|              iterations |              19 |               0 |
+--------------------------+-----------------+------------------
+|                requests |             234 |               0 |
+--------------------------+-----------------+------------------
+|            test-scripts |             152 |               0 |
+--------------------------+-----------------+------------------
+|      prerequest-scripts |             152 |               0 |
+--------------------------+-----------------+------------------
+|              assertions |             255 |               0 |
+---------------------------------------------------------------
+| total run duration: 9s                                      |
+---------------------------------------------------------------
+| total data received: 93.86kB (approx)                       |
+---------------------------------------------------------------
+| average response time: 3ms [min: 1ms, max: 27ms, s.d.: 2ms] |
+---------------------------------------------------------------
+(node:21796) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

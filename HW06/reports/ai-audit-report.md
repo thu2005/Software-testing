@@ -11,7 +11,7 @@
 | VALID | 0 |
 | INVALID | 0 |
 | INCOMPLETE | 7 |
-| PENDING HUMAN REVIEW | 0 |
+| PENDING HUMAN REVIEW | 1 |
 | **Finalized total** | **7** |
 
 ## Entry #1 — M1 baseline, contracts, smoke test and generator design
@@ -360,3 +360,39 @@ Tôi đối chiếu với evidence thật: console Newman ghi 65 iteration, 757 
 ### (5) Student Fix
 
 Tôi đã chụp screenshot cho ba bug từ khung Failed của `fr17-newman-report.html` (`reports/screenshots/BUG-FR17-001..003`) và chụp UI danh sách coupon của admin chứa code `<script>alert(1)</script>` cho `TC-FR17-052` (hiển thị như text, không có script chèn thêm, không có hộp thoại). Tôi duyệt payload ba GitHub Issue (không chứa token/secret) trước khi tạo; Tôi đã tạo ba issue (#73–#75) và ghi URL vào bug report; tôi cũng tự chụp ảnh header Postman Console cho FR-17. Tôi chốt verdict Entry #7 là `INCOMPLETE`; các bổ sung nằm ở phần Student Fix, không sửa output AI gốc.
+
+---
+
+## Entry #8
+
+### (1) Prompt + Tool
+
+| Field | Content |
+|---|---|
+| **Tool** | Claude Code (Sonnet 5.5) |
+| **Timestamp** | 02:41 AM 07/12/2026, ICT |
+| **Artifact type** | M5 CI strategy, suite orchestrator, local full-suite run, GitHub Actions workflow, sample commits, skill/design review |
+
+**Full prompt:**
+
+```text
+ok, làm M5 nhé
+```
+
+### (2) AI Output
+
+```text
+Đã viết ci-run-strategy.md trước các commit mẫu, dựng run-suite.js (SUT disposable + DB mới + helper + Newman), chạy full suite cục bộ: 178 case, 1.955 request, 2.269 assertion, 168 failure; 66 PASS / 76 FAIL / 33 CAPTURED / 3 INCOMPLETE, khớp từng case với M2–M4 (0 khác biệt). Tạo workflow GitHub Actions (SUT pin 85af3ba, DB mới mỗi job, không secret), hai commit mẫu: de25076 (baseline 63 case, rehearsal cục bộ 63 PASS) và 923e083 (thêm TC-FR09-029, rehearsal cục bộ đúng 1 FAIL). Cập nhật SKILL.md, thêm review đề xuất cho pseudocode, postman-features.md, cicd-report.md. URL run, screenshot CI và push là việc của sinh viên (PENDING HUMAN); chưa push.
+```
+
+### (3) Verdict
+
+**`PENDING HUMAN REVIEW`**
+
+### (4) Reasoning
+
+Chưa có — sinh viên chưa đánh giá entry này.
+
+### (5) Student Fix
+
+Chưa có — verdict, reasoning và student fix là human-only.

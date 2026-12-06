@@ -61,3 +61,18 @@ needs to make visible: source inputs; the five generation stages; a human-audit 
 isolation/setup; Postman/Newman execution; real evidence; and bug triage. AI may review the completed
 diagram later but must not draw it.
 
+
+## AI review after M2–M4 (proposals only — the student decides what to change in the design and diagram)
+
+The pipeline that actually ran for FR-01, FR-09 and FR-17 matches the pseudocode above. Three points could be made explicit in the design;
+none of them changes the student's architecture:
+
+1. **Oracle gating rule.** `requirement_supported_or_incomplete` should state what a case may gate on when the specification omits a status or
+   schema: success = non-error response + documented body/persistence, reject = non-2xx + no side effect, otherwise exploratory. (The first FR-09
+   generation wrongly used "status != 200" and was corrected in review — see `test-cases/fr09/generation-review.md`.)
+2. **Executable-suite stage.** After `pause_for_at_least_five_student_cases()` the real flow is: builder script (audit + student cases → reviewed data
+   + Postman collection) → `run-suite.js` (fresh disposable SUT and database, fixture helper, Newman) → case-result matrix → bug triage. The
+   pseudocode's last three lines compress this.
+3. **Human-owned gates.** Verdicts, screenshots, bug issues and the diagram stay outside the generator; the generator only emits `PENDING HUMAN`.
+
+The skill `.agents/skills/api-test-generator/SKILL.md` was updated to match this (output contract, gating rules, downstream pipeline, oracle source).

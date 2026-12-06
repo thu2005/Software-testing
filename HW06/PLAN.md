@@ -282,7 +282,7 @@ Postman/Newman evidence, Excel sheet FR-17, bug evidence nếu có và log AI.
 
 ### M5 — Full-suite, CI/CD và hoàn thiện Agent Skill
 
-**Trạng thái:** Chưa bắt đầu; chỉ chạy khi cả ba API đã pass quality gate riêng.
+**Trạng thái:** Phần kỹ thuật cục bộ hoàn thành ngày 07/12/2026: `ci-run-strategy.md` chốt trước sample commit; full suite cục bộ 178 case (1.955 request, 2.269 assertion, 168 failure; 66 PASS / 76 FAIL / 33 CAPTURED / 3 INCOMPLETE) khớp 0 khác biệt với M2–M4; workflow GitHub Actions (`.github/workflows/hw06-api-tests.yml`) và hai sample commit `de25076` (63 case pass) / `923e083` (+TC-FR09-029, đúng 1 case fail) đã tạo, rehearsal cục bộ đạt. **PENDING HUMAN:** push từng commit, URL hai run, screenshot CI, video demo skill, verdict AI Audit Entry #8.
 
 **Mục tiêu:** chứng minh suite chạy tích hợp, tái lập được trên CI và generator có thể tái sử dụng.
 
