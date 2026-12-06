@@ -24,13 +24,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Valid documented request and success schema.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "success",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-002",
@@ -57,13 +66,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Empty text does not provide the required full name; exact error response remains unspecified.",
+    "studentFix": "Assert rejection and no created user; do not assert a specific error status/body.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-003",
@@ -89,13 +107,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "`name` is required by FR-01.",
+    "studentFix": "Assert rejection and no created user; status/body unspecified.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-004",
@@ -122,13 +149,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "`null` does not provide the required full name.",
+    "studentFix": "Assert rejection and no created user; status/body unspecified.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-005",
@@ -155,13 +191,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "A numeric value is not the documented string/full-name input.",
+    "studentFix": "Assert rejection and no created user; status/body unspecified.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-006",
@@ -188,13 +233,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "FR-01 defines no maximum name length.",
+    "studentFix": "Keep exploratory; capture behavior only and do not open a bug from acceptance/rejection alone.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-007",
@@ -210,24 +264,34 @@
       "email": "fr01.tc-fr01-007.{{runId}}@example.test",
       "password": "ValidPass1!"
     },
-    "oracle": "NORMATIVE",
-    "expectMode": "success",
-    "expectStatus": 200,
-    "expected": "200 documented success; no requirement forbids Unicode names",
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "Allowed name character set is unspecified; capture behavior only, including persisted identity if created",
     "assertions": [
-      "documented-success-schema",
-      "capture-created-user-id"
+      "response-received",
+      "capture-status-and-body",
+      "capture-persisted-identity-if-created"
     ],
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INVALID",
+    "reasoning": "“Not forbidden” is not enough to require HTTP 200; the allowed name character set is unspecified.",
+    "studentFix": "Change oracle to `INCOMPLETE`, clear status 200, capture behavior only. Unicode support may be recommended but is not a documented pass/fail oracle.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-008",
@@ -254,13 +318,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Spaces alone do not constitute the required full name.",
+    "studentFix": "Assert rejection and no created user; exact error response unspecified.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-009",
@@ -287,13 +360,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "Allowed punctuation in names is not specified.",
+    "studentFix": "Keep exploratory and capture behavior only.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-010",
@@ -320,13 +402,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "An empty email is not a valid `user@domain.com` email.",
+    "studentFix": "Assert rejection/no user; exact error response unspecified.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-011",
@@ -352,13 +443,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Email is required.",
+    "studentFix": "Assert rejection/no user; exact error response unspecified.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": false,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-012",
@@ -385,13 +485,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "`null` is not a valid email.",
+    "studentFix": "Assert rejection/no user; exact error response unspecified.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": false,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-013",
@@ -418,13 +527,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "A number is not the documented email string.",
+    "studentFix": "Assert rejection/no user; exact error response unspecified.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": false,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-014",
@@ -451,13 +569,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Missing `@` violates the documented format.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-015",
@@ -484,13 +611,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Missing domain violates the documented format.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-016",
@@ -517,13 +653,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "`user@domain` does not match the documented `user@domain.com` form.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-017",
@@ -539,24 +684,34 @@
       "email": " user@example.com",
       "password": "ValidPass1!"
     },
-    "oracle": "NORMATIVE",
-    "expectMode": "reject",
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
     "expectStatus": null,
-    "expected": "Reject invalid registration; exact error status and schema are unspecified",
+    "expected": "Email trimming/normalization is unspecified; capture response and persisted identity without requiring acceptance or rejection",
     "assertions": [
       "response-received",
-      "no-user-created-on-rejection"
+      "capture-status-and-body",
+      "capture-persisted-identity-if-created"
     ],
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INVALID",
+    "reasoning": "Trimming/normalization is unspecified; the system could trim then validate or reject.",
+    "studentFix": "Change oracle to `INCOMPLETE`; capture whether trimming occurs and whether the persisted identity is normalized.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-018",
@@ -572,24 +727,34 @@
       "email": "user@example.com ",
       "password": "ValidPass1!"
     },
-    "oracle": "NORMATIVE",
-    "expectMode": "reject",
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
     "expectStatus": null,
-    "expected": "Reject invalid registration; exact error status and schema are unspecified",
+    "expected": "Email trimming/normalization is unspecified; capture response and persisted identity without requiring acceptance or rejection",
     "assertions": [
       "response-received",
-      "no-user-created-on-rejection"
+      "capture-status-and-body",
+      "capture-persisted-identity-if-created"
     ],
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INVALID",
+    "reasoning": "Trimming/normalization is unspecified; mandatory rejection is unsupported.",
+    "studentFix": "Change oracle to `INCOMPLETE`; capture whether trimming occurs and whether the persisted identity is normalized.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-019",
@@ -616,13 +781,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "No maximum email length is documented.",
+    "studentFix": "Keep exploratory; do not infer a 254/320-character product rule.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-020",
@@ -649,13 +823,26 @@
     "executionMode": "newman",
     "setup": "seed-user-same-email",
     "cleanup": "delete-seed-user",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "FR-01 explicitly requires email uniqueness.",
+    "studentFix": "Assert rejection and exactly one user for the email; exact status/body unspecified.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": true,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": {
+      "name": "FR01 Test User",
+      "email": "fr01.tc-fr01-020.{{runId}}@example.test",
+      "password": "ValidPass1!"
+    },
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-021",
@@ -683,13 +870,26 @@
     "executionMode": "newman",
     "setup": "seed-lowercase-email",
     "cleanup": "delete-all-case-variant-users",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "Email case-normalization and case-sensitive uniqueness are unspecified.",
+    "studentFix": "Keep exploratory; record both response and persisted identity/count.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": true,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": {
+      "name": "FR01 Test User",
+      "email": "case.variant@example.test",
+      "password": "ValidPass1!"
+    },
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-022",
@@ -716,13 +916,26 @@
     "executionMode": "newman",
     "setup": "seed-base-email",
     "cleanup": "delete-created-and-seed-users",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "Plus-address canonicalization is not required.",
+    "studentFix": "Keep exploratory; acceptance of a distinct literal address is not a defect by itself.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": true,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": {
+      "name": "FR01 Test User",
+      "email": "alias@example.test",
+      "password": "ValidPass1!"
+    },
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-023",
@@ -749,13 +962,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Empty password violates all documented strength requirements.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-024",
@@ -781,13 +1003,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Password is required.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-025",
@@ -814,13 +1045,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "`null` cannot satisfy the password rules.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-026",
@@ -847,13 +1087,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Numeric input is not the documented password string and cannot satisfy character-class rules.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-027",
@@ -880,13 +1129,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Fewer than eight characters violates FR-01.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-028",
@@ -913,13 +1171,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Missing uppercase violates FR-01.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-029",
@@ -946,13 +1213,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Missing lowercase violates FR-01.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-030",
@@ -979,13 +1255,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Missing digit violates FR-01.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-031",
@@ -1012,13 +1297,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Missing a documented special character violates FR-01.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-032",
@@ -1045,13 +1339,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "`#` does not satisfy the enumerated special-character set `@ $ ! % * ? &`.",
+    "studentFix": "Assert rejection/no user; do not prescribe an error code.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-033",
@@ -1078,13 +1381,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Eight characters with all required classes is the exact documented success boundary.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "success",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-034",
@@ -1111,13 +1423,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Eight spaces fail uppercase/lowercase/digit/special requirements.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-035",
@@ -1144,13 +1465,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "No maximum password length is documented.",
+    "studentFix": "Keep exploratory; capture behavior without treating rejection as a defect.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-036",
@@ -1178,13 +1508,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "README requires confirmation, but the API wire-field name is absent.",
+    "studentFix": "Keep exploratory; a guessed `confirmPassword` field cannot provide a normative oracle.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-037",
@@ -1212,13 +1551,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "The mismatch rule exists, but the request field name is guessed.",
+    "studentFix": "Keep the contract gap visible; do not report backend acceptance as a defect until the wire contract is defined.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-038",
@@ -1246,13 +1594,24 @@
     "executionMode": "newman-plus-isolated-db-diagnostic",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "SEC-01 directly forbids plaintext password storage.",
+    "studentFix": "Run only against the isolated database; disclose the diagnostic method and never expose the stored hash in reports.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "success",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": [
+        "stored-password-not-equal-input"
+      ]
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-039",
@@ -1280,13 +1639,25 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "SEC-05 requires SQL input to remain data and not affect query structure/other records.",
+    "studentFix": "Gate on database integrity, not on a particular transport status.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": [
+        "database-schema-intact",
+        "unrelated-users-unchanged"
+      ]
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-040",
@@ -1314,13 +1685,24 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "SEC-05 supports checking that SQL metacharacters in `name` do not alter schema.",
+    "studentFix": "Literal-name acceptance is not itself a failure.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": [
+        "users-table-intact"
+      ]
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-041",
@@ -1347,13 +1729,24 @@
     "executionMode": "newman-plus-ui-verification",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "SEC-04 is a UI-rendering requirement; Newman alone cannot prove safe rendering.",
+    "studentFix": "Capture API behavior separately; require real UI verification before a SEC-04 verdict.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": [
+        "verify-ui-escaped-rendering"
+      ]
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-042",
@@ -1380,13 +1773,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "Success status/schema is documented, but the spec does not explicitly define a closed schema or forbid additional keys.",
+    "studentFix": "Keep status/schema assertions normative; treat password-field absence as a separate non-gating security observation unless another requirement is cited.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "success",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-043",
@@ -1415,13 +1817,22 @@
     "executionMode": "newman-plus-role-verification",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "Registration role/mass-assignment behavior is unspecified and SEC-06 applies to profile update.",
+    "studentFix": "Verify the created account is not privileged, but do not label this SEC-06 or claim a defect without a supported authorization invariant.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-044",
@@ -1448,13 +1859,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Registration is documented before the authenticated-user API section and has no JWT precondition.",
+    "studentFix": "Assert no Authorization header and documented success.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "success",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-045",
@@ -1482,13 +1902,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "The documented response is a JSON object; JSON content type and parseability are appropriate schema checks.",
+    "studentFix": "None.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "success",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-046",
@@ -1516,13 +1945,22 @@
     "executionMode": "newman",
     "setup": "unique-email",
     "cleanup": "delete-created-user-if-present",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Exact success message and numeric `id` are documented.",
+    "studentFix": "Permit extra keys because the schema is not declared closed.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "success",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-047",
@@ -1550,13 +1988,26 @@
     "executionMode": "newman",
     "setup": "seed-user-same-email",
     "cleanup": "delete-seed-user",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "Duplicate rejection is normative, but the error status, content type, keys and message are unspecified.",
+    "studentFix": "Gate only on rejection and no second user; capture the error shape as non-gating evidence.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "reject",
+      "supplemental": "none",
+      "prepareSeed": true,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": {
+      "name": "FR01 Test User",
+      "email": "fr01.tc-fr01-047.{{runId}}@example.test",
+      "password": "ValidPass1!"
+    },
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-048",
@@ -1584,13 +2035,23 @@
     "executionMode": "newman-multi-request",
     "setup": "register-once-then-replay",
     "cleanup": "delete-first-created-user",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "INCOMPLETE",
+    "reasoning": "The intended oracle is valid, but generated Markdown says `INCOMPLETE / capture only` while JSON marks the case `NORMATIVE`.",
+    "studentFix": "Fix the renderer/output to show: first request `200`; replay must reject; replay status/body unspecified. Keep the JSON oracle normative.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "displayExpectedStatus": "First request 200; replay must reject; replay status unspecified",
+    "harness": {
+      "outcome": "success",
+      "supplemental": "register",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-049",
@@ -1618,13 +2079,22 @@
     "executionMode": "newman-multi-request",
     "setup": "unique-email",
     "cleanup": "delete-created-user",
-    "audit": "PENDING HUMAN",
-    "reasoning": "",
-    "studentFix": "",
+    "audit": "VALID",
+    "reasoning": "Registration persistence can be verified through the documented login API and its 200 token/user response.",
+    "studentFix": "Ensure login identity matches the newly registered email before cleanup.",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "harness": {
+      "outcome": "success",
+      "supplemental": "login",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
   },
   {
     "_id": "TC-FR01-050",
@@ -1652,12 +2122,277 @@
     "executionMode": "newman-multi-request",
     "setup": "register-then-admin-delete",
     "cleanup": "delete-reregistered-user",
-    "audit": "PENDING HUMAN",
+    "audit": "INCOMPLETE",
+    "reasoning": "Re-registration after administrative deletion is not specified.",
+    "studentFix": "Keep exploratory; capture behavior only and clean any re-created user.",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "harness": {
+      "outcome": "success",
+      "supplemental": "register",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
     "reasoning": "",
     "studentFix": "",
     "actualStatus": "",
     "actualResult": "",
     "evidence": "",
-    "bugId": ""
+    "bugId": "",
+    "_id": "TC-FR01-051",
+    "_desc": "concurrent-duplicate-registration",
+    "category": "state/concurrency",
+    "risk": "concurrent-duplicate-registration",
+    "requirement": "FR-01 unique email",
+    "inputSummary": "Send two registration requests concurrently with the same new email and otherwise valid data.",
+    "precondition": "Run-scoped email absent before both requests",
+    "body": {
+      "name": "FR01 Concurrent User",
+      "email": "fr01.tc-fr01-051.{{runId}}@example.test",
+      "password": "ValidPass1!"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "external-concurrency",
+    "expectStatus": null,
+    "expected": "Exactly one user exists for the email; one request succeeds with documented 200 schema and the competing request is rejected. The rejection status/body are unspecified.",
+    "assertions": [
+      "one-success",
+      "one-rejection",
+      "exactly-one-user-for-email"
+    ],
+    "executionMode": "external-concurrency-runner",
+    "setup": "unique-email",
+    "cleanup": "delete-single-created-user",
+    "whyAiMissed": "The AI covered a pre-existing duplicate and sequential replay, but not a race between two requests that both observe the email as initially absent.",
+    "sourceSetupCleanup": "Unique run-scoped email; capture both responses; delete the single created user.",
+    "studentSource": {
+      "input": "Send two registration requests concurrently with the same new email and otherwise valid data.",
+      "expected": "Exactly one user exists for the email; one request succeeds with documented 200 schema and the competing request is rejected. The rejection status/body are unspecified.",
+      "setup": "Unique run-scoped email; capture both responses; delete the single created user.",
+      "whyAiMissed": "The AI covered a pre-existing duplicate and sequential replay, but not a race between two requests that both observe the email as initially absent."
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false,
+    "harness": {
+      "outcome": "external",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": false,
+      "externalChecks": []
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "_id": "TC-FR01-052",
+    "_desc": "ampersand-at-minimum-password-boundary",
+    "category": "domain/password-boundary",
+    "risk": "ampersand-at-minimum-password-boundary",
+    "requirement": "FR-01",
+    "inputSummary": "Register with the exact eight-character password `Aa1&bcde`.",
+    "precondition": "Disposable database; email absent",
+    "body": {
+      "name": "FR01 Ampersand User",
+      "email": "fr01.tc-fr01-052.{{runId}}@example.test",
+      "password": "Aa1&bcde"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": 200,
+    "expected": "200 with documented success schema because length and all required classes are satisfied and `&` is explicitly allowed.",
+    "assertions": [
+      "documented-success-schema",
+      "capture-created-user-id"
+    ],
+    "executionMode": "newman",
+    "setup": "unique-email",
+    "cleanup": "delete-created-user",
+    "whyAiMissed": "Generated valid-password cases used `!`; they did not independently exercise `&`, a documented character that is commonly mishandled by regex escaping or query-string assumptions.",
+    "sourceSetupCleanup": "Unique email; delete created user.",
+    "studentSource": {
+      "input": "Register with the exact eight-character password `Aa1&bcde`.",
+      "expected": "200 with documented success schema because length and all required classes are satisfied and `&` is explicitly allowed.",
+      "setup": "Unique email; delete created user.",
+      "whyAiMissed": "Generated valid-password cases used `!`; they did not independently exercise `&`, a documented character that is commonly mishandled by regex escaping or query-string assumptions."
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false,
+    "harness": {
+      "outcome": "success",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "_id": "TC-FR01-053",
+    "_desc": "sql-metacharacters-in-password-round-trip",
+    "category": "security/SEC-05",
+    "risk": "sql-metacharacters-in-password-round-trip",
+    "requirement": "FR-01; SEC-05; API spec §1.2",
+    "inputSummary": "Register and then log in using a valid complex password containing SQL metacharacters, for example `Aa1!';--x`.",
+    "precondition": "Snapshot safe user/schema counts in isolated database; email absent",
+    "body": {
+      "name": "FR01 Password SQL User",
+      "email": "fr01.tc-fr01-053.{{runId}}@example.test",
+      "password": "Aa1!';--x"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "state",
+    "expectStatus": 200,
+    "expected": "Registration returns 200; login with the exact password returns 200; database schema and unrelated users remain unchanged.",
+    "assertions": [
+      "documented-success-schema",
+      "login-success",
+      "database-integrity-external-check"
+    ],
+    "executionMode": "newman-plus-isolated-db-diagnostic",
+    "setup": "snapshot-db-integrity",
+    "cleanup": "delete-created-user",
+    "whyAiMissed": "AI placed SQL metacharacters in `name` and `email`, but missed the password path, which is processed through hashing and later reused by login.",
+    "sourceSetupCleanup": "Snapshot safe user/schema counts in the isolated DB; unique email; delete created user.",
+    "studentSource": {
+      "input": "Register and then log in using a valid complex password containing SQL metacharacters, for example `Aa1!';--x`.",
+      "expected": "Registration returns 200; login with the exact password returns 200; database schema and unrelated users remain unchanged.",
+      "setup": "Snapshot safe user/schema counts in the isolated DB; unique email; delete created user.",
+      "whyAiMissed": "AI placed SQL metacharacters in `name` and `email`, but missed the password path, which is processed through hashing and later reused by login."
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false,
+    "harness": {
+      "outcome": "success",
+      "supplemental": "login",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": [
+        "database-integrity-external-check"
+      ]
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "_id": "TC-FR01-054",
+    "_desc": "primary-key-overposting",
+    "category": "security/overposting",
+    "risk": "primary-key-overposting",
+    "requirement": "API request contract gap",
+    "inputSummary": "Send valid registration fields plus client-controlled `id: 1`.",
+    "precondition": "Preserve seed user ID 1; email absent",
+    "body": {
+      "name": "FR01 Overpost User",
+      "email": "fr01.tc-fr01-054.{{runId}}@example.test",
+      "password": "ValidPass1!",
+      "id": 1
+    },
+    "oracle": "INCOMPLETE",
+    "expectMode": "exploratory",
+    "expectStatus": null,
+    "expected": "`INCOMPLETE`: capture whether the extra field is ignored or rejected; verify no existing record is overwritten and any created user's ID is not forced to `1`. No exact response oracle is claimed.",
+    "assertions": [
+      "response-received",
+      "seed-id-one-unchanged",
+      "created-id-not-forced-to-one"
+    ],
+    "executionMode": "newman-plus-admin-verification",
+    "setup": "snapshot-seed-user-one",
+    "cleanup": "delete-only-created-user",
+    "whyAiMissed": "The AI tested `role` mass assignment but not primary-key overposting, which threatens record integrity through a different field and side effect.",
+    "sourceSetupCleanup": "Preserve seed user ID 1; use unique email; compare seed/new records; delete only the created user.",
+    "studentSource": {
+      "input": "Send valid registration fields plus client-controlled `id: 1`.",
+      "expected": "`INCOMPLETE`: capture whether the extra field is ignored or rejected; verify no existing record is overwritten and any created user's ID is not forced to `1`. No exact response oracle is claimed.",
+      "setup": "Preserve seed user ID 1; use unique email; compare seed/new records; delete only the created user.",
+      "whyAiMissed": "The AI tested `role` mass assignment but not primary-key overposting, which threatens record integrity through a different field and side effect."
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false,
+    "harness": {
+      "outcome": "capture",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    }
+  },
+  {
+    "source": "Student",
+    "audit": "STUDENT-AUTHORED",
+    "reasoning": "",
+    "studentFix": "",
+    "actualStatus": "",
+    "actualResult": "",
+    "evidence": "",
+    "bugId": "",
+    "_id": "TC-FR01-055",
+    "_desc": "response-id-resource-mapping",
+    "category": "state/response-integrity",
+    "risk": "response-id-resource-mapping",
+    "requirement": "FR-01; API spec §1.1",
+    "inputSummary": "Register a valid user, then resolve the returned numeric `id` through an isolated admin verification request/DB diagnostic.",
+    "precondition": "Disposable database; email absent; isolated admin verification available",
+    "body": {
+      "name": "FR01 ID Mapping User",
+      "email": "fr01.tc-fr01-055.{{runId}}@example.test",
+      "password": "ValidPass1!"
+    },
+    "oracle": "NORMATIVE",
+    "expectMode": "success",
+    "expectStatus": 200,
+    "expected": "HTTP 200 schema is valid and the returned `id` identifies exactly the newly created email/name, not a pre-existing or unrelated record.",
+    "assertions": [
+      "documented-success-schema",
+      "returned-id-maps-to-request-identity"
+    ],
+    "executionMode": "newman-plus-admin-verification",
+    "setup": "unique-email",
+    "cleanup": "delete-returned-id-and-verify-absence",
+    "whyAiMissed": "AI checked the ID type and login persistence separately, but did not verify that the response ID actually maps to the resource created by that request.",
+    "sourceSetupCleanup": "Unique email; capture ID; verify mapping without exposing credentials; delete that ID and verify absence.",
+    "studentSource": {
+      "input": "Register a valid user, then resolve the returned numeric `id` through an isolated admin verification request/DB diagnostic.",
+      "expected": "HTTP 200 schema is valid and the returned `id` identifies exactly the newly created email/name, not a pre-existing or unrelated record.",
+      "setup": "Unique email; capture ID; verify mapping without exposing credentials; delete that ID and verify absence.",
+      "whyAiMissed": "AI checked the ID type and login persistence separately, but did not verify that the response ID actually maps to the resource created by that request."
+    },
+    "setupBody": null,
+    "externalEvidenceReady": false,
+    "harness": {
+      "outcome": "success",
+      "supplemental": "none",
+      "prepareSeed": false,
+      "verifyAdmin": true,
+      "externalChecks": []
+    }
   }
 ]
