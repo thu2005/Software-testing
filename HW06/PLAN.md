@@ -251,7 +251,7 @@ nếu có và log AI.
 
 ### M4 — Full pipeline API Pool C: FR-17 Create Admin Coupon
 
-**Trạng thái:** Chưa bắt đầu; chỉ chạy sau M3.
+**Trạng thái:** Stage 1–7 và disposable execution hoàn thành ngày 07/12/2026: 59 AI-generated case đã được human audit, 6 student-added case đã tích hợp, đủ 65 case đã chạy. Newman ghi 757 request, 762 assertion, 88 assertion failure; kết quả case: 19 PASS, 28 FAIL, 17 CAPTURED (exploratory), 1 INCOMPLETE. Ba bug report cục bộ `BUG-FR17-001`–`003`; screenshot và GitHub Issue URL còn **PENDING HUMAN**; verdict AI Audit Entry #6–#7 chưa chốt.
 
 **Mục tiêu:** hoàn thành API tạo coupon của admin, kiểm chứng validation, unique code, authorization và
 vòng đời create → verify → delete.

@@ -1,0 +1,2256 @@
+[
+  {
+    "caseId": "TC-FR17-001",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "valid-percent-coupon",
+    "requirement": "FR-17; API spec §6.4",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-002",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "valid-fixed-coupon",
+    "requirement": "FR-17",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-003",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "missing-code",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-003: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-003: no coupon was added",
+        "message": "{\"code\":null,\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-003: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-004",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "null-code",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-004: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-004: no coupon was added",
+        "message": "{\"code\":null,\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-004: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-005",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "empty-code",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-005: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-005: no coupon was added",
+        "message": "{\"code\":\"\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-005: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-006",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "numeric-code",
+    "requirement": "API spec §6.4 (string code)",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-006: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-006: no coupon was added",
+        "message": "{\"code\":\"777123\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-006: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-007",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "duplicate-seeded-code",
+    "requirement": "FR-17 unique code",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      500
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-008",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "case-variant-duplicate-code",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 11,
+        "added": 1,
+        "stored": {
+          "code": "save10",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-009",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "whitespace-padded-code",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 12,
+        "added": 1,
+        "stored": {
+          "code": " FR17_009_1796582544085 ",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-010",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "unicode-code",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 13,
+        "added": 1,
+        "stored": {
+          "code": "GIẢM-FR17_010_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-011",
+    "source": "AI",
+    "category": "domain/code",
+    "risk": "very-long-code",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 14,
+        "added": 1,
+        "stored": {
+          "code": "LFR17_011_1796582544085xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-012",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "missing-type",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-012: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-012: no coupon was added",
+        "message": "{\"code\":\"FR17_012_1796582544085\",\"type\":null,\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-012: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-013",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "null-type",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-013: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-013: no coupon was added",
+        "message": "{\"code\":\"FR17_013_1796582544085\",\"type\":null,\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-013: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-014",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "invalid-type-value",
+    "requirement": "FR-17 type is percent/fixed",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-014: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-014: no coupon was added",
+        "message": "{\"code\":\"FR17_014_1796582544085\",\"type\":\"amount\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-014: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-015",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "numeric-type",
+    "requirement": "FR-17 type is percent/fixed",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-015: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-015: no coupon was added",
+        "message": "{\"code\":\"FR17_015_1796582544085\",\"type\":\"1\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-015: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-016",
+    "source": "AI",
+    "category": "domain/type",
+    "risk": "uppercase-type",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 19,
+        "added": 1,
+        "stored": {
+          "code": "FR17_016_1796582544085",
+          "type": "PERCENT",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-017",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "missing-discount-value",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-017: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-017: no coupon was added",
+        "message": "{\"code\":\"FR17_017_1796582544085\",\"type\":\"percent\",\"discount_value\":null,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-017: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-018",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "zero-discount-value",
+    "requirement": "FR-17 discount_value > 0",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-018: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-018: no coupon was added",
+        "message": "{\"code\":\"FR17_018_1796582544085\",\"type\":\"percent\",\"discount_value\":0,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-018: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-019",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "negative-discount-value",
+    "requirement": "FR-17 discount_value > 0",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-019: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-019: no coupon was added",
+        "message": "{\"code\":\"FR17_019_1796582544085\",\"type\":\"percent\",\"discount_value\":-1,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-019: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-020",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "minimum-positive-discount",
+    "requirement": "FR-17 discount_value > 0",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-021",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "null-discount-value",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-021: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-021: no coupon was added",
+        "message": "{\"code\":\"FR17_021_1796582544085\",\"type\":\"percent\",\"discount_value\":null,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-021: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-022",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "non-numeric-discount-value",
+    "requirement": "API spec §6.4 (number)",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-022: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-022: no coupon was added",
+        "message": "{\"code\":\"FR17_022_1796582544085\",\"type\":\"percent\",\"discount_value\":\"abc\",\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-022: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-023",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "numeric-string-discount",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 26,
+        "added": 1,
+        "stored": {
+          "code": "FR17_023_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-024",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "fractional-discount",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 27,
+        "added": 1,
+        "stored": {
+          "code": "FR17_024_1796582544085",
+          "type": "percent",
+          "discount_value": 0.5,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-025",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "percent-exactly-100",
+    "requirement": "FR-17 discount_value > 0",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-026",
+    "source": "AI",
+    "category": "domain/discount_value",
+    "risk": "percent-over-100",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 29,
+        "added": 1,
+        "stored": {
+          "code": "FR17_026_1796582544085",
+          "type": "percent",
+          "discount_value": 101,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-027",
+    "source": "AI",
+    "category": "domain/min_order_amount",
+    "risk": "missing-min-order",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-027: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-027: no coupon was added",
+        "message": "{\"code\":\"FR17_027_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":null,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-027: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-028",
+    "source": "AI",
+    "category": "domain/min_order_amount",
+    "risk": "min-order-zero",
+    "requirement": "FR-17 min_order_amount >= 0",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-029",
+    "source": "AI",
+    "category": "domain/min_order_amount",
+    "risk": "negative-min-order",
+    "requirement": "FR-17 min_order_amount >= 0",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-029: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-029: no coupon was added",
+        "message": "{\"code\":\"FR17_029_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":-1,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-029: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-030",
+    "source": "AI",
+    "category": "domain/min_order_amount",
+    "risk": "null-min-order",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-030: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-030: no coupon was added",
+        "message": "{\"code\":\"FR17_030_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":null,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-030: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-031",
+    "source": "AI",
+    "category": "domain/min_order_amount",
+    "risk": "non-numeric-min-order",
+    "requirement": "API spec §6.4 (number)",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-031: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-031: no coupon was added",
+        "message": "{\"code\":\"FR17_031_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":\"abc\",\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-031: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-032",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "missing-max-uses",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-032: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-032: no coupon was added",
+        "message": "{\"code\":\"FR17_032_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-032: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-033",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "zero-max-uses",
+    "requirement": "FR-17 max_uses_per_user >= 1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-033: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-033: no coupon was added",
+        "message": "{\"code\":\"FR17_033_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-033: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-034",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "negative-max-uses",
+    "requirement": "FR-17 max_uses_per_user >= 1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-034: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-034: no coupon was added",
+        "message": "{\"code\":\"FR17_034_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":-1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-034: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-035",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "max-uses-one",
+    "requirement": "FR-17 max_uses_per_user >= 1",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-036",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "null-max-uses",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-036: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-036: no coupon was added",
+        "message": "{\"code\":\"FR17_036_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-036: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-037",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "non-numeric-max-uses",
+    "requirement": "API spec §6.4 (number)",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-037: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-037: no coupon was added",
+        "message": "{\"code\":\"FR17_037_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":\"abc\",\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-037: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-038",
+    "source": "AI",
+    "category": "domain/max_uses_per_user",
+    "risk": "fractional-max-uses",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 41,
+        "added": 1,
+        "stored": {
+          "code": "FR17_038_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1.5,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-039",
+    "source": "AI",
+    "category": "domain/expired_at",
+    "risk": "missing-expired-at",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-039: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-039: no coupon was added",
+        "message": "{\"code\":\"FR17_039_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":null,\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-039: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-040",
+    "source": "AI",
+    "category": "domain/expired_at",
+    "risk": "null-expired-at",
+    "requirement": "FR-17 required fields",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-040: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-040: no coupon was added",
+        "message": "{\"code\":\"FR17_040_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":null,\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-040: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-001",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-041",
+    "source": "AI",
+    "category": "domain/expired_at",
+    "risk": "invalid-date-string",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 44,
+        "added": 1,
+        "stored": {
+          "code": "FR17_041_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "not-a-date",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-042",
+    "source": "AI",
+    "category": "domain/expired_at",
+    "risk": "past-expiry-date",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 45,
+        "added": 1,
+        "stored": {
+          "code": "FR17_042_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2020-01-01",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-043",
+    "source": "AI",
+    "category": "domain/expired_at",
+    "risk": "datetime-expiry-format",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 46,
+        "added": 1,
+        "stored": {
+          "code": "FR17_043_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31T23:59:59+07:00",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-044",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "missing-jwt",
+    "requirement": "SEC-02; FR-12",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      401
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-045",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "malformed-jwt",
+    "requirement": "SEC-02; FR-12",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      403
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-046",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "expired-jwt",
+    "requirement": "SEC-02; FR-12",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      403
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-047",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "tampered-jwt-signature",
+    "requirement": "SEC-02; FR-12",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      403
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-048",
+    "source": "AI",
+    "category": "security/auth",
+    "risk": "alg-none-jwt",
+    "requirement": "SEC-02; FR-12",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      403
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-049",
+    "source": "AI",
+    "category": "security/role",
+    "risk": "non-admin-user-jwt",
+    "requirement": "SEC-03; FR-12",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-049: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-049: no coupon was added",
+        "message": "{\"code\":\"FR17_049_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-049: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-003",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-050",
+    "source": "AI",
+    "category": "security/sql",
+    "risk": "sql-meta-code",
+    "requirement": "SEC-05",
+    "audit": "INVALID",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 48,
+        "added": 1,
+        "stored": {
+          "code": "X' OR '1'='1-FR17_050_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-051",
+    "source": "AI",
+    "category": "security/sql",
+    "risk": "sql-drop-in-type",
+    "requirement": "SEC-05; FR-17 type",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-051: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-051: no coupon was added",
+        "message": "{\"code\":\"FR17_051_1796582544085\",\"type\":\"percent'; DROP TABLE coupons;--\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-051: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-052",
+    "source": "AI",
+    "category": "security/xss",
+    "risk": "xss-shaped-code",
+    "requirement": "SEC-04 (cross-layer)",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "INCOMPLETE",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 50,
+        "added": 1,
+        "stored": {
+          "code": "<script>alert(1)</script>FR17_052_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-052: SEC-04 UI rendering evidence collected (pending human UI verification)",
+        "message": "UI evidence not collected by this API run",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-053",
+    "source": "AI",
+    "category": "security/mass-assignment",
+    "risk": "extra-is-active-field",
+    "requirement": "FR-17 contract gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 51,
+        "added": 1,
+        "stored": {
+          "code": "FR17_053_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-054",
+    "source": "AI",
+    "category": "schema/persistence",
+    "risk": "persisted-fields-match-submission",
+    "requirement": "FR-17 view; API spec §6.4",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-055",
+    "source": "AI",
+    "category": "schema/error",
+    "risk": "error-schema-unspecified",
+    "requirement": "API spec §6.4 gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 53,
+        "added": 1,
+        "stored": {
+          "code": "FR17_055_1796582544085",
+          "type": "amount",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-056",
+    "source": "AI",
+    "category": "schema/success",
+    "risk": "success-response-shape",
+    "requirement": "API spec §6.4 gap",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 54,
+        "added": 1,
+        "stored": {
+          "code": "FR17_056_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-057",
+    "source": "AI",
+    "category": "state/unique",
+    "risk": "duplicate-run-created-code",
+    "requirement": "FR-17 unique code",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      500
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-058",
+    "source": "AI",
+    "category": "state/lifecycle",
+    "risk": "create-delete-recreate-code",
+    "requirement": "FR-17 add/delete; unique code",
+    "audit": "INCOMPLETE",
+    "oracle": "INCOMPLETE",
+    "outcome": "CAPTURED",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "capture": [
+      {
+        "label": "",
+        "expect": "capture",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bodyKeys": [
+          "message",
+          "id"
+        ],
+        "returnedId": 57,
+        "added": 1,
+        "stored": {
+          "code": "FR17_058_1796582544085",
+          "type": "percent",
+          "discount_value": 15,
+          "min_order_amount": 200000,
+          "expired_at": "2099-12-31",
+          "max_uses_per_user": 1,
+          "is_active": 1
+        }
+      }
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-059",
+    "source": "AI",
+    "category": "state/side-effect",
+    "risk": "rejected-create-no-partial-record",
+    "requirement": "FR-17 validation",
+    "audit": "VALID",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-059: rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-059: no coupon was added",
+        "message": "{\"code\":\"FR17_059_1796582544085\",\"type\":\"percent\",\"discount_value\":-5,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-059: coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-002",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-060",
+    "source": "Student",
+    "category": "state/concurrency",
+    "risk": "concurrent-duplicate-create",
+    "requirement": "FR-17 unique code",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200,
+      null
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-061",
+    "source": "Student",
+    "category": "domain/expired_at-boundary",
+    "risk": "expiry-date-boundary-round-trip",
+    "requirement": "FR-17 `expired_at`; view requirement",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200,
+      200,
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-062",
+    "source": "Student",
+    "category": "state/stored-values-used",
+    "risk": "stored-coupon-usable-by-apply",
+    "requirement": "FR-17; FR-09 formula",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200,
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-063",
+    "source": "Student",
+    "category": "domain/max-uses-upper-boundary",
+    "risk": "max-uses-large-integer-boundary",
+    "requirement": "FR-17 `max_uses_per_user >= 1`",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200,
+      200
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-064",
+    "source": "Student",
+    "category": "security/non-admin-bypass",
+    "risk": "non-admin-claims-admin-role",
+    "requirement": "FR-12; SEC-03",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "FAIL",
+    "targetStatus": 200,
+    "stepStatuses": [
+      200,
+      200
+    ],
+    "newmanFailures": [
+      {
+        "test": "TC-FR17-064 step1 (body role = admin): rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-064 step1 (body role = admin): no coupon was added",
+        "message": "{\"code\":\"FR17_064_1796582544085\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-064 step1 (body role = admin): coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-064 step2 (X-Role: admin header): rejected with non-2xx status",
+        "message": "status 200: expected true to be false",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-064 step2 (X-Role: admin header): no coupon was added",
+        "message": "{\"code\":\"FR17_064_1796582544085_b\",\"type\":\"percent\",\"discount_value\":15,\"min_order_amount\":200000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1,\"is_active\":1}: expected 1 to deeply equal +0",
+        "request": "02 Target — POST /api/admin/coupons"
+      },
+      {
+        "test": "TC-FR17-064 step2 (X-Role: admin header): coupon list is unchanged by the rejected create",
+        "message": "expected false to be true",
+        "request": "02 Target — POST /api/admin/coupons"
+      }
+    ],
+    "bugId": "BUG-FR17-003",
+    "issueUrl": "PENDING HUMAN",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  },
+  {
+    "caseId": "TC-FR17-065",
+    "source": "Student",
+    "category": "state/no-collateral-change",
+    "risk": "duplicate-seeded-code-no-collateral-change",
+    "requirement": "FR-17 unique code; SEC-03 integrity",
+    "audit": "STUDENT-AUTHORED",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "targetStatus": 200,
+    "stepStatuses": [
+      500
+    ],
+    "newmanFailures": [],
+    "bugId": "",
+    "issueUrl": "",
+    "evidence": [
+      "newman/reports/fr17/fr17-newman-console.txt",
+      "newman/reports/fr17/fr17-newman-report.html"
+    ]
+  }
+]

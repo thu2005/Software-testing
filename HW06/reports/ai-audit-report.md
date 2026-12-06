@@ -11,7 +11,7 @@
 | VALID | 0 |
 | INVALID | 0 |
 | INCOMPLETE | 5 |
-| PENDING HUMAN REVIEW | 0 |
+| PENDING HUMAN REVIEW | 2 |
 | **Finalized total** | **5** |
 
 ## Entry #1 — M1 baseline, contracts, smoke test and generator design
@@ -288,3 +288,75 @@ Tôi đối chiếu output với evidence thật: console Newman ghi 58 iteratio
 ### (5) Student Fix
 
 Tôi đã chụp screenshot cho bốn bug từ khung Failed của `fr09-newman-report.html` (`reports/screenshots/BUG-FR09-001..004`), rồi cập nhật đường dẫn vào bug report. Tôi duyệt payload bốn GitHub Issue (không chứa token/secret; `X-Student-Id: 23120170` được giữ vì là yêu cầu của bài) trước khi tạo issue. Tôi đã tạo bốn issue (#69–#72) và ghi URL vào bug report; `TC-FR09-047` vẫn `INCOMPLETE` cho đến khi có bằng chứng UI. Tôi giữ nguyên output AI gốc, các bổ sung nằm ở phần Student Fix này.
+
+---
+
+## Entry #6
+
+### (1) Prompt + Tool
+
+| Field | Content |
+|---|---|
+| **Tool** | Claude Code (Sonnet 5.5) |
+| **Timestamp** | 12:40 AM 07/12/2026, ICT |
+| **Artifact type** | M4 FR-17 Stage 1–5 generation (59 AI-generated test cases) |
+
+**Full prompt:**
+
+```text
+ok, làm M4 nhé
+```
+
+### (2) AI Output
+
+```text
+Đã sinh 59 case AI cho FR-17 (43 normative, 16 exploratory/INCOMPLETE) qua generate-fr17-artifacts.js: ai-generated.md, generation-stages.md, generation-review.md, data/fr17-cases.json. Không bịa status/schema; percent>100, ngày quá khứ, integer-only, coercion giữ INCOMPLETE; mọi dòng audit PENDING HUMAN. Commit generation; chờ sinh viên audit Stage 6 và thêm ≥5 case Stage 7.
+```
+
+### (3) Verdict
+
+**`PENDING HUMAN REVIEW`**
+
+### (4) Reasoning
+
+Chưa có — sinh viên chưa đánh giá entry này.
+
+### (5) Student Fix
+
+Chưa có — verdict, reasoning và student fix là human-only.
+
+---
+
+## Entry #7
+
+### (1) Prompt + Tool
+
+| Field | Content |
+|---|---|
+| **Tool** | Claude Code (Sonnet 5.5) |
+| **Timestamp** | 12:55 AM 07/12/2026, ICT |
+| **Artifact type** | M4 FR-17 harness, disposable execution, bug reports, workbook, run manifest |
+
+**Full prompt:**
+
+```text
+đã audit và thêm case. làm tiếp M4 nhé
+```
+
+### (2) AI Output
+
+```text
+Harness FR-17 (engine, builder, collection, finalize script) và disposable run: 65 case, 757 request, 762 assertion, 88 failure; 19 PASS / 28 FAIL / 17 CAPTURED / 1 INCOMPLETE. Ba bug report cục bộ BUG-FR17-001..003; screenshot và GitHub Issue URL để PENDING HUMAN; không push.
+```
+
+### (3) Verdict
+
+**`PENDING HUMAN REVIEW`**
+
+### (4) Reasoning
+
+Chưa có — sinh viên chưa đánh giá entry này.
+
+### (5) Student Fix
+
+Chưa có — verdict, reasoning và student fix là human-only.

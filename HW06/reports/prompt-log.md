@@ -435,3 +435,21 @@ ok, làm M4 nhé
 ```
 
 ---
+
+## [15] Claude Code (Sonnet 5.5) — 12:55 AM 07/12/2026
+
+**Task / artifact:** M4 FR-17: commit audit, build Postman/Newman harness, disposable execution, bug reports, Excel and run manifest.
+
+**Prompt:**
+
+```text
+đã audit và thêm case. làm tiếp M4 nhé
+```
+
+**Output:**
+
+```text
+Đã commit audit FR-17 và dựng harness (engine, builder, collection 4 request/iteration, finalize script). 65 case (59 AI + 6 student) chạy trong disposable SUT: Newman 757 request, 762 assertion, 88 failure; 19 PASS / 28 FAIL / 17 CAPTURED / 1 INCOMPLETE. Ba nhóm defect: BUG-FR17-001 thiếu/null field bắt buộc vẫn tạo coupon, BUG-FR17-002 giá trị sai kiểu/ngoài khoảng được chấp nhận, BUG-FR17-003 non-admin tạo được coupon. Screenshot và GitHub Issue để PENDING HUMAN; chưa push.
+```
+
+---
