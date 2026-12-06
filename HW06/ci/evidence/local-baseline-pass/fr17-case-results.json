@@ -1,0 +1,135 @@
+[
+  {
+    "caseId": "TC-FR17-001",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-002",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-007",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-020",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-025",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-028",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-035",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-044",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-045",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-046",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-047",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-048",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-054",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-057",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-060",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-061",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-062",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-063",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR17-065",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  }
+]

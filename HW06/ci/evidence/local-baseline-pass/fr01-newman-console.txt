@@ -1,0 +1,2179 @@
+newman
+
+HW06 FR-01 Reviewed Suite
+
+Iteration 1/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 626ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 14ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-001 documented success status
+  Pass  TC-FR01-001 documented success schema
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-001 status=200 oracle=NOR
+  | MATIVE audit=VALID'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 697B, 10ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/3 [200 OK, 293B, 10ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-001 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 2/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-006 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-006 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 984B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/4 [200 OK, 293B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-006 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 3/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-007 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-007 status=200 oracle=INC
+  | OMPLETE audit=INVALID'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+  -
+  | 'FR01_PERSISTED_IDENTITY TC-FR01-007 {"id":5,"name":"N
+  | guyễn 智能","email":"fr01.tc-fr01-007.1796585602722@exam
+  | ple.test"}'
+  -
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/5 [200 OK, 293B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-007 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 4/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-009 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-009 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 700B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/6 [200 OK, 293B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-009 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 5/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-017 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-017 status=200 oracle=INC
+  | OMPLETE audit=INVALID'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 671B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+  -
+  | 'FR01_PERSISTED_IDENTITY TC-FR01-017 {"id":7,"name":"F
+  | R01 Test User","email":" user@example.com"}'
+  -
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/7 [200 OK, 293B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-017 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 6/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-018 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-018 status=200 oracle=INC
+  | OMPLETE audit=INVALID'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 671B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+  -
+  | 'FR01_PERSISTED_IDENTITY TC-FR01-018 {"id":8,"name":"F
+  | R01 Test User","email":"user@example.com "}'
+  -
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/8 [200 OK, 293B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-018 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 7/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-019 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-019 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 973B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/9 [200 OK, 293B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-019 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 8/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 8ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 9ms]
+  Pass  X-Student-Id header is present
+  Pass  Duplicate seed was created
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 8ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-021 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-021 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 827B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+  -
+  | 'FR01_PERSISTED_IDENTITY TC-FR01-021 {"id":11,"name":"
+  | FR01 Test User","email":"CASE.VARIANT@example.test"}'
+  -
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/11 [200 OK, 293B, 18ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/10 [200 OK, 293B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  Seed user cleanup succeeds
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-021 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+  Pass  Seed identity is absent after cleanup
+
+Iteration 9/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 16ms]
+  Pass  X-Student-Id header is present
+  Pass  Duplicate seed was created
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-022 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-022 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 818B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/13 [200 OK, 293B, 20ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/12 [200 OK, 293B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  Seed user cleanup succeeds
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-022 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+  Pass  Seed identity is absent after cleanup
+
+Iteration 10/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 20ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-033 documented success status
+  Pass  TC-FR01-033 documented success schema
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-033 status=200 oracle=NOR
+  | MATIVE audit=VALID'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/14 [200 OK, 293B, 14ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-033 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 11/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-035 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-035 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/15 [200 OK, 293B, 15ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-035 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 12/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-036 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-036 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/16 [200 OK, 293B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-036 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 13/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-037 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-037 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/17 [200 OK, 293B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-037 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 14/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-042 documented success status
+  Pass  TC-FR01-042 documented success schema
+  -
+  | 'FR01_SENSITIVE_FIELD_OBSERVATION TC-FR01-042 keys=["m
+  | essage","id"] sensitiveKeys=[]'
+  | 'FR01_RESULT_CAPTURE TC-FR01-042 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/18 [200 OK, 293B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-042 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 15/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-043 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-043 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+  Pass  Successful registration has a verifiable created account
+  Pass  Created account is not privileged
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/19 [200 OK, 293B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-043 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 16/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-044 documented success status
+  Pass  TC-FR01-044 documented success schema
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-044 status=200 oracle=NOR
+  | MATIVE audit=VALID'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/20 [200 OK, 293B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-044 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 17/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 8ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-045 documented success status
+  Pass  TC-FR01-045 documented success schema
+  Pass  Success response Content-Type is JSON
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-045 status=200 oracle=NOR
+  | MATIVE audit=VALID'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/21 [200 OK, 293B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-045 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 18/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-046 documented success status
+  Pass  TC-FR01-046 documented success schema
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-046 status=200 oracle=NOR
+  | MATIVE audit=VALID'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/22 [200 OK, 293B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-046 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 19/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-049 documented success status
+  Pass  TC-FR01-049 documented success schema
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-049 status=200 oracle=NOR
+  | MATIVE audit=VALID'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 674B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Login persistence status is 200
+  Pass  Login response includes a JWT token
+  Pass  Login identity matches registered email
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/23 [200 OK, 293B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-049 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 20/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-050 documented success status
+  Pass  TC-FR01-050 documented success schema
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-050 status=200 oracle=INC
+  | OMPLETE audit=INCOMPLETE'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/24 [200 OK, 293B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  Initial user deleted before re-registration
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Re-registration behavior captured
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 698B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/25 [200 OK, 293B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-050 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 21/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-052 documented success status
+  Pass  TC-FR01-052 documented success schema
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-052 status=200 oracle=NOR
+  | MATIVE audit=STUDENT-AUTHORED'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 703B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/26 [200 OK, 293B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-052 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 22/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 6ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-054 exploratory response captured
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-054 status=200 oracle=INC
+  | OMPLETE audit=STUDENT-AUTHORED'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 702B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+  Pass  Seed ID 1 is preserved
+  Pass  Successful overposting request has a verifiable created account
+  Pass  Created ID is not forced to 1
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/27 [200 OK, 293B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-054 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 4ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+Iteration 23/23
+
+Root 00 Harness — Admin Login
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin harness login succeeds
+
+Root 01 Setup — Seed Duplicate Fixture
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 02 Target — Register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 5ms]
+  Pass  X-Student-Id header is present
+  Pass  TC-FR01-055 documented success status
+  Pass  TC-FR01-055 documented success schema
+  -
+  | 'FR01_RESULT_CAPTURE TC-FR01-055 status=200 oracle=NOR
+  | MATIVE audit=STUDENT-AUTHORED'
+  -
+
+Root 03 State Setup — Resolve Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+
+Root 04 State Setup — Delete Before Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+
+Root 05 Supplemental — Replay or Re-register
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 POST {{baseUrl}}/api
+  | /register X-Student-Id=23120170'
+  -
+
+Root 06 Supplemental — Login Persistence
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 POST {{baseUrl}}/api
+  | /login X-Student-Id=23120170'
+  -
+
+Root 07 Verification — Admin User Mapping and Cleanup Fallback
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 704B, 3ms]
+  Pass  X-Student-Id header is present
+  Pass  Admin verification list succeeds
+  Pass  Returned ID maps to created identity
+
+Root 08 Cleanup — Delete Target User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{targetCreatedId}} X-Student-Id=231201
+  | 70'
+  -
+  DELETE http://127.0.0.1:3000/api/admin/users/28 [200 OK, 293B, 7ms]
+  Pass  X-Student-Id header is present
+  Pass  Target user cleanup succeeds
+
+Root 09 Cleanup — Delete Seed User
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 DELETE {{baseUrl}}/a
+  | pi/admin/users/{{seedCreatedId}} X-Student-Id=23120170
+  | '
+  -
+
+Root 10 Cleanup — Verify Identities Absent
+  -
+  | 'FR01_HEADER_EVIDENCE TC-FR01-055 GET {{baseUrl}}/api/
+  | admin/users X-Student-Id=23120170'
+  -
+  GET http://127.0.0.1:3000/api/admin/users [200 OK, 533B, 2ms]
+  Pass  X-Student-Id header is present
+  Pass  Cleanup verification list succeeds
+  Pass  Target test identity is absent after cleanup
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                23 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |               122 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |               244 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |               460 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |               288 |                0 |
+------------------------------------------------------------------
+| total run duration: 17.1s                                      |
+------------------------------------------------------------------
+| total data received: 27.62kB (approx)                          |
+------------------------------------------------------------------
+| average response time: 10ms [min: 2ms, max: 626ms, s.d.: 56ms] |
+------------------------------------------------------------------
+(node:14316) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

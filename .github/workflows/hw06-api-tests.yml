@@ -1,0 +1,81 @@
+# Source of truth for the HW06 API-test pipeline (kept next to the evidence).
+# GitHub only runs workflows under <repo root>/.github/workflows, so the integration entrypoint is
+# Software-testing/.github/workflows/hw06-api-tests.yml and must stay identical to this file.
+name: HW06 API Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "HW06/api-tests/**"
+      - "HW06/ci/**"
+      - ".github/workflows/hw06-api-tests.yml"
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "baseline = case ids in HW06/ci/scope.json; full = every reviewed case (red by design: real defects)"
+        type: choice
+        options: [baseline, full]
+        default: baseline
+
+permissions:
+  contents: read
+
+env:
+  # SUT under test: pinned revision of the e-shop repository (public). Only its source is used;
+  # the database is created fresh by the job when the server starts.
+  SUT_REPOSITORY: thu2005/CSC13003_eshop
+  SUT_REF: 85af3ba875c88283615e22cb108f13e2fccaf0e9
+  SCOPE: ${{ github.event.inputs.scope || 'baseline' }}
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the test repository
+        uses: actions/checkout@v4
+
+      - name: Check out the SUT at the pinned revision
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SUT_REPOSITORY }}
+          ref: ${{ env.SUT_REF }}
+          path: sut
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install SUT dependencies (no database file is restored or cached)
+        run: npm ci --prefix sut/backend
+
+      - name: Install Newman and the HTML reporter
+        run: |
+          mkdir -p HW06/.runtime/newman
+          npm install --prefix HW06/.runtime/newman newman@6.2.1 newman-reporter-htmlextra@1.23.1 --no-audit --no-fund
+
+      - name: Run the HW06 API tests (fresh SUT workspace and database)
+        run: >
+          node HW06/api-tests/scripts/run-suite.js
+          --sut sut --scope "$SCOPE" --tag "ci-${{ github.run_id }}"
+          --out HW06/ci/artifacts --newman HW06/.runtime/newman
+
+      - name: Publish run summary
+        if: always()
+        run: |
+          if [ -f HW06/ci/artifacts/suite-summary.json ]; then
+            echo '### HW06 API tests' >> "$GITHUB_STEP_SUMMARY"
+            echo "scope: $SCOPE, commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            node -e "const s=require('./HW06/ci/artifacts/suite-summary.json');console.log(JSON.stringify(s.collections,null,2))" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Newman reports (HTML, console, sanitized JSON)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-newman-${{ github.run_id }}
+          path: HW06/ci/artifacts
+          if-no-files-found: error
