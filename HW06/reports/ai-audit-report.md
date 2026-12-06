@@ -2,7 +2,7 @@
 
 **Student:** Nguyễn Đoàn Xuân Thu  
 **Student ID:** 23120170  
-**Review date:** 06/12/2026
+**Review date:** 07/12/2026
 
 ## Verdict Summary
 
@@ -10,9 +10,9 @@
 |---|---:|
 | VALID | 0 |
 | INVALID | 0 |
-| INCOMPLETE | 5 |
-| PENDING HUMAN REVIEW | 2 |
-| **Finalized total** | **5** |
+| INCOMPLETE | 7 |
+| PENDING HUMAN REVIEW | 0 |
+| **Finalized total** | **7** |
 
 ## Entry #1 — M1 baseline, contracts, smoke test and generator design
 
@@ -315,15 +315,15 @@ ok, làm M4 nhé
 
 ### (3) Verdict
 
-**`PENDING HUMAN REVIEW`**
+**`INCOMPLETE`**
 
 ### (4) Reasoning
 
-Chưa có — sinh viên chưa đánh giá entry này.
+Cấu trúc output đúng: 59 case, không bịa status/schema, percent>100, ngày quá khứ, integer-only và coercion được giữ ở mức exploratory. Tuy vậy khi audit đủ 59 dòng tôi thấy output chưa dùng được ngay: `TC-FR17-050` đòi "non-error response" cho `code` chứa SQL metacharacter trong khi spec không quy định ký tự hợp lệ (verdict `INVALID`), `TC-FR17-058` (tạo lại code đã xoá) không có oracle và phải hạ xuống `INCOMPLETE` (nên 17 case INCOMPLETE chứ không phải 16), và cột Precondition bị copy y hệt cho mọi dòng dù nhiều case cần seeded code, không token hoặc user thường. AI cũng không có case nào về race khi tạo trùng, ranh giới ngày/số nguyên của giá trị đã lưu, vai trò client tự khai báo hay bản ghi gốc bị ghi đè khi trùng code.
 
 ### (5) Student Fix
 
-Chưa có — verdict, reasoning và student fix là human-only.
+Tôi audit đủ 59 dòng (41 VALID, 1 INVALID, 17 INCOMPLETE) trong `test-cases/fr17/audit.md`, sửa oracle của 050 và 058, yêu cầu sinh lại precondition từ cột Setup, và tự thêm 6 case `TC-FR17-060`–`065` kèm "Why AI missed this". Tôi chốt verdict Entry #6 là `INCOMPLETE`; các sửa đổi nằm trong audit và student-added, không chỉnh lại output AI gốc.
 
 ---
 
@@ -351,12 +351,12 @@ Harness FR-17 (engine, builder, collection, finalize script) và disposable run:
 
 ### (3) Verdict
 
-**`PENDING HUMAN REVIEW`**
+**`INCOMPLETE`**
 
 ### (4) Reasoning
 
-Chưa có — sinh viên chưa đánh giá entry này.
+Tôi đối chiếu với evidence thật: console Newman ghi 65 iteration, 757 request, 762 assertion, 88 failure; `fr17-case-results.json` cho 19 PASS / 28 FAIL / 17 CAPTURED / 1 INCOMPLETE; ba bug report `BUG-FR17-001..003` tồn tại và tổng 13 + 13 + 2 case FAIL khớp 28. Các con số AI báo đều đúng, bug đều bám FR-17 (trường bắt buộc, giá trị hợp lệ) và FR-12/SEC-03, và AI không hạ oracle hay tạo screenshot/issue giả. Tuy vậy entry chưa đạt `VALID` vì lúc bàn giao thiếu screenshot, GitHub Issue URL, UI evidence cho `TC-FR17-052` (SEC-04) và verdict của sinh viên; output cũng chỉ tóm tắt, chưa nói 17 case CAPTURED không phải bug và BUG-FR17-003 liên quan issue #65 đã có từ bài khác.
 
 ### (5) Student Fix
 
-Chưa có — verdict, reasoning và student fix là human-only.
+Tôi đã chụp screenshot cho ba bug từ khung Failed của `fr17-newman-report.html` (`reports/screenshots/BUG-FR17-001..003`) và chụp UI danh sách coupon của admin chứa code `<script>alert(1)</script>` cho `TC-FR17-052` (hiển thị như text, không có script chèn thêm, không có hộp thoại). Tôi duyệt payload ba GitHub Issue (không chứa token/secret) trước khi tạo; Tôi đã tạo ba issue (#73–#75) và ghi URL vào bug report; tôi cũng tự chụp ảnh header Postman Console cho FR-17. Tôi chốt verdict Entry #7 là `INCOMPLETE`; các bổ sung nằm ở phần Student Fix, không sửa output AI gốc.
