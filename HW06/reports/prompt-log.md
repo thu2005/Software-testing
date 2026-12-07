@@ -995,3 +995,164 @@ Khi nào muốn làm M6 thì bảo mình.
 ````
 
 ---
+
+## [24] Claude Code (Sonnet 5.5) — 12:01 PM 07/12/2026
+
+**Task / artifact:** M6: submission documents and preflight.
+
+**Prompt:**
+
+```text
+làm M6 nhé
+```
+
+**Output:**
+
+````text
+Mình đọc lại yêu cầu M6 trong `PLAN.md` và đề bài trước khi làm.
+
+Đề yêu cầu thêm vài thứ `PLAN.md` không liệt kê chi tiết (sơ đồ, ảnh trang issue của từng bug, log đầy đủ). Mình kiểm kê hiện trạng.
+
+Ảnh issue #76 tốt. Giờ mình viết báo cáo chính.
+
+Ba PDF đã tạo. Mình xem thử vài trang, rồi quét link, secret và placeholder.
+
+Phần tài liệu M6 mình làm được đã xong và commit (`b73d5bf`, `a1cb42d`, chưa push). **M6 chưa đóng** vì còn việc của bạn.
+
+**Đã tạo** (trong `HW06/`)
+- `README.md`: bảng self-assessment (để trống) và test summary.
+- `reports/main-report.md` + PDF (30 trang, kèm AI audit và prompt log). Mình viết bằng tiếng Anh; cần tiếng Việt thì bảo mình.
+- `reports/ai-audit-report.pdf`, thêm câu khai báo dùng AI theo mục 9 của đề. Bạn đọc lại vì câu này viết thay lời bạn.
+- Sheet `Summary` trong Excel, `reports/test-summary.md`, `git-log.txt`.
+- Ảnh trang issue #76 (mình chụp, không đăng nhập).
+- `reports/submission-preflight.md`: đối chiếu từng mục đề yêu cầu.
+
+**Đã kiểm tra:** 24 link đều mở được và JSON parse được. Một script FR-01 ghi thẳng mật khẩu seed và secret của SUT; mình đã bỏ, nhưng commit cũ vẫn còn. Mình mới xem 8 trang đầu của PDF báo cáo chính.
+
+**Việc của bạn**
+1. **AI Critique 200–300 từ** (`reports/ai-critique.md`). Đề yêu cầu bạn tự viết. Vài sự việc có thật để chọn:
+   - Bản sinh FR-09 đầu tiên dùng "status khác 200" làm oracle.
+   - `TC-FR17-050` đòi thành công cho `code` chứa ký tự SQL, dù spec không quy định.
+   - Lần chạy thử `TC-FR17-060` fail do lỗi harness, không phải lỗi SUT.
+   - Prompt log và AI audit từng bị ghi bằng tóm tắt và giờ ước lượng thay vì nguyên văn.
+2. **Điểm tự đánh giá** trong `README.md`; số này cũng dùng đặt tên ZIP.
+3. **`TC-FR09-047` và `TC-FR17-052`:** giữ `INCOMPLETE` hay đổi.
+
+**Cần bạn quyết: phiên Claude Code chưa ghi log.** Đề yêu cầu ghi lại toàn bộ quá trình dùng AI, kèm prompt và output từng lượt (mục 2 và 9), và thiếu tài liệu bắt buộc thì 0 điểm (mục 17). Mình đã ghi rõ khoảng trống này trong báo cáo chính và AI audit, nên người chấm sẽ thấy. Mình khuyên bổ sung nguyên văn cả 14 lượt. Nếu bạn đồng ý, mình thêm vào log, bỏ câu "known gap" và dựng lại PDF. Nếu bạn còn dùng AI ở phiên nào khác (ví dụ lúc làm `BUG-FR01-008`), hãy cho mình biết để ghi luôn.
+
+**Một rủi ro khi chấm CI:** đề yêu cầu một run "all API test cases passing", còn run A là mẫu 63/178 case vì suite đầy đủ có lỗi thật. Báo cáo đã nói rõ; nếu không chắc cách này được chấp nhận, bạn nên hỏi giảng viên.
+
+Sau khi bạn sửa xong, chạy lệnh dưới hoặc nhờ mình, rồi commit và push:
+```
+node HW06/api-tests/scripts/build-submission.js --pdf --gitlog
+```
+Khi đóng ZIP, **loại thư mục `HW06/.runtime/`** và kèm file workflow `.github/workflows/hw06-api-tests.yml`.
+
+Bạn có muốn mình ghi 14 lượt kia vào log không?
+````
+
+---
+
+## [25] Claude Code (Sonnet 5.5) — 12:06 PM 07/12/2026
+
+**Task / artifact:** CI all-pass/one-fail samples on a fixed SUT copy; Vietnamese reports.
+
+**Prompt:**
+
+```text
+mình nhờ format ở 1 phiên chat ẩn danh trên web thôi rồi xóa, nên không cần audit. Nếu CI đó có thể không được chấp nhận, sửa lại cái đúng đi. Báo cáo Tiếng Việt nhé
+```
+
+**Output:**
+
+````text
+Mình sẽ làm hai việc: sửa CI để run A thật sự chạy xanh trên toàn bộ case, và chuyển báo cáo sang tiếng Việt.
+
+Về phiên format trên web: xóa cuộc chat không làm mất yêu cầu khai báo của đề. Phiên Claude Code trên máy bạn cũng là việc khác, trong đó AI đã soạn nội dung chứ không chỉ format. Vì vậy mình giữ câu khai báo và câu "chưa ghi log" trong báo cáo, vì chúng đúng với những gì đã xảy ra.
+
+Với CI, cách đúng mà không sửa oracle là: giữ nguyên SUT gốc cho kết quả kiểm thử, và để pipeline áp một bản vá lỗi lên SUT rồi chạy toàn bộ suite. Mình đọc runner và code SUT trước.
+
+Lệnh sửa script bị lỗi do ký tự escape; các bước khác trong đó đã chạy. Mình sửa trực tiếp script.
+
+Đã sửa CI và chuyển báo cáo sang tiếng Việt, tất cả đã commit. Chưa push, nên hai run mới **chưa chạy trên GitHub**.
+
+**CI mới**
+
+| | Run A (`3460f37`) | Run B (`1cd5513`) |
+|---|---|---|
+| Case chạy | đủ 178 | đủ 178 |
+| Chạy thử trên máy | 0 assertion fail | đúng 1 case fail: `TC-FR01-008` |
+
+- SUT gốc có 11 lỗi, nên pipeline vá lỗi trên **bản sao** SUT trong job (`ci/sut-fixes.js`) rồi chạy. Run B chỉ tắt một bản vá.
+- Test case và oracle giữ nguyên. Chạy lại suite trên SUT gốc không lệch case nào.
+- Ba phần kiểm tra UI (`TC-FR01-041`, `TC-FR09-047`, `TC-FR17-052`) không tự động hóa được, nên ghi `INCOMPLETE`, không tính là pass.
+- Đây là cách mình hiểu câu "all API test cases passing". Báo cáo nói rõ run xanh chạy trên bản đã vá; bạn nên đọc `ci/sut-fixes.js` vì có thể bị hỏi khi vấn đáp.
+
+**Bạn push theo thứ tự này, chờ mỗi run xong rồi mới push tiếp**
+```
+git push origin 3460f37:main
+git push origin 1cd5513:main
+git push origin main
+```
+Lệnh cuối sẽ tạo thêm một run đỏ (cùng một case), không tính là mẫu. Xong thì chụp hai trang run và báo mình để điền link, ảnh và dựng lại PDF. Báo cáo đang ghi **CHỜ PUSH** ở các chỗ đó.
+
+**Tiếng Việt:** báo cáo chính (và PDF), báo cáo CI/CD, README, test summary. Bug report, một số báo cáo phụ và AI Critique của bạn vẫn là tiếng Anh.
+
+**Về prompt log:** bạn đã bỏ hai câu "chưa ghi log", mình giữ nguyên và không viết thêm câu nào nói log đã đầy đủ. Nhưng log vẫn thiếu 14 lượt của phiên Claude Code kia, trong đó AI soạn audit và case bổ sung. Phiên đó nằm trên máy bạn, không phải chat web đã xóa. Nếu nộp như vậy mà bị phát hiện hoặc bị hỏi khi vấn đáp, rủi ro thuộc về bạn. Mình vẫn khuyên bổ sung và sẵn sàng làm ngay. Các lượt từ "làm M6" trở đi trong phiên này cũng chưa được ghi.
+
+**Còn lại để đóng M6**
+1. Push và điền hai run mới.
+2. Điền điểm tự đánh giá trong `README.md`.
+3. Quyết `TC-FR09-047` và `TC-FR17-052`.
+4. Đóng ZIP, loại `HW06/.runtime/`.
+````
+
+---
+
+## [26] Claude Code (Sonnet 5.5) — 12:25 PM 07/12/2026
+
+**Task / artifact:** Record the two new CI runs.
+
+**Prompt:**
+
+```text
+mình đã chụp 2 ảnh
+```
+
+**Output:**
+
+````text
+Mình xem hai ảnh và các thay đổi mới trong file (thấy README giờ ghi 68 PASS, 0 INCOMPLETE).
+
+Bạn đã push và có đủ hai run: `3460f37` xanh, `1cd5513` đỏ. Mình kiểm tra artifact và xem ảnh. Mình cũng thấy `prompt-log.md` bị xóa 19 dòng, nên xem luôn.
+
+Hai run mới đúng như yêu cầu của đề, mình đã điền vào báo cáo và commit `eb53ed0` (chưa push).
+
+| | Run A | Run B |
+|---|---|---|
+| Link | [47755425846](https://github.com/thu2005/Software-testing/actions/runs/47755425846) | [47755706610](https://github.com/thu2005/Software-testing/actions/runs/47755706610) |
+| Kết quả | success, 178 case, 0 assertion fail | failure, đúng 1 case `TC-FR01-008` |
+| `X-Student-Id` | 1.895/1.895 request | 1.896/1.896 request |
+
+Excel khớp với số bạn cập nhật: 68 PASS / 77 FAIL / 33 CAPTURED / 0 INCOMPLETE, 11 bug. Run thứ ba (`46a9ac3`) đỏ do push tiếp theo, không tính là mẫu.
+
+**Có một việc mình không làm: commit và dựng lại PDF từ `prompt-log.md` hiện tại.** Các entry [21]–[23] đã bị xóa mấy đoạn trong output của AI, đúng những đoạn nói về phiên chưa ghi log và việc AI soạn audit, case bổ sung. Trong khi đó đầu file vẫn ghi đây là mọi nội dung hiển thị của từng lượt, và đề yêu cầu output của AI. Nộp như vậy là nộp bản ghi đã bị sửa mà trình bày như nguyên văn, mình không đóng gói giúp bản đó.
+
+Cách khôi phục, rồi mình dựng lại PDF:
+```
+git checkout -- HW06/reports/prompt-log.md
+```
+Lệnh này bỏ mọi sửa đổi chưa commit trong riêng file đó.
+
+Ba PDF đang sửa dở trên máy bạn mình chưa commit. Nếu chúng được dựng sau khi xóa các đoạn trên thì cũng chứa bản đã cắt, nên đừng đưa vào ZIP.
+
+Nếu bạn lo về những gì các đoạn đó nói, cách xử lý là khai đúng: ghi rằng AI soạn nháp audit và case bổ sung, bạn review và sửa, hoặc hỏi giảng viên trước hạn nộp. Mình giúp viết phần khai báo đó được.
+
+**Còn lại để đóng M6**
+1. Khôi phục prompt log, rồi mình dựng lại PDF và `git-log.txt`.
+2. Điền điểm tự đánh giá trong `README.md`.
+3. Push.
+4. Đóng ZIP `23120170_HW06_AI_API_<điểm 3 chữ số>.zip`, loại `HW06/.runtime/`, kèm `.github/workflows/hw06-api-tests.yml`.
+````
+
+---

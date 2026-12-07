@@ -78,7 +78,7 @@ omitting bodies, Authorization, tokens, cookies, and credentials.
 ## Evidence limitations
 
 - CLI and sanitized JSON are real Newman evidence, not screenshots.
-- The mandatory real Postman Console screenshot remains `PENDING HUMAN`; no image was generated.
+- The mandatory real Postman Console screenshot was pending at that time; it is now `reports/screenshots/m1-student-header.png`.
 - This run is a positive connectivity/contract smoke, not the final >=35-case suite and not evidence
   that every requirement is implemented correctly.
 

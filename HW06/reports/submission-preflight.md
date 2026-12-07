@@ -28,7 +28,7 @@ Checked on 07/12/2026.
 
 ## Open items (student)
 
-1. Resolve the edited entries [21]–[23] in `reports/prompt-log.md` before rebuilding the PDFs.
+1. Review whether the CI fix and M6 work need an AI Audit entry (prompt log entries [24]–[26]; the audit report stops at Entry #8).
 2. Fill the self-assessment table in `README.md`.
 3. After any edit: `node api-tests/scripts/build-submission.js --pdf --gitlog`, commit, push.
 4. Build `23120170_HW06_AI_API_<grade-3-digits>.zip` from `HW06/` plus `../.github/workflows/hw06-api-tests.yml`, **excluding

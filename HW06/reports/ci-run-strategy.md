@@ -51,7 +51,7 @@ give the first run honestly, and a run with 76 failures does not show "one faili
 |---|---|---|
 | Local full suite with M2–M4 reconciliation | `newman/reports/full-suite/`, `reports/m5-full-suite-summary.md` | done, 0 outcome differences |
 | Local rehearsal of runs A and B | `ci/evidence/local-baseline-pass/`, `ci/evidence/local-baseline-plus-one/` | done on the disposable SUT (not CI evidence) |
-| GitHub run A / run B URLs, screenshots, commit SHAs | `reports/cicd-report.md`, `ci/evidence/` | **PENDING HUMAN** — requires the student's push |
+| GitHub run A / run B URLs, screenshots, commit SHAs | `reports/cicd-report.md`, `ci/evidence/` | done; see `reports/cicd-report.md` |
 
 ## 6. Known risks
 

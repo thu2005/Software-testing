@@ -319,7 +319,7 @@ CI report + hai run evidence, Agent Skill hoàn thiện, diagram/pseudocode fina
 
 ### M6 — Báo cáo, critique, audit và submission preflight
 
-**Trạng thái:** Tài liệu đã dựng ngày 07/12/2026 (README, main report + PDF, test summary, AI audit PDF, git log, preflight: `reports/submission-preflight.md`). **Chưa đóng — PENDING HUMAN:** AI critique, self-assessment, xử lý phiên AI chưa ghi log, push, ZIP.
+**Trạng thái:** Tài liệu đã dựng ngày 07/12/2026 (README, main report + PDF, test summary, AI audit PDF, git log, preflight: `reports/submission-preflight.md`). AI critique đã có; hai run CI mới (47755425846 pass, 47755706610 fail một case) đã ghi. **Chưa đóng — PENDING HUMAN:** self-assessment, rà AI log/audit, push, ZIP.
 
 **Mục tiêu:** tạo submission tự nhất quán, truy ngược được và không thiếu tài liệu bắt buộc.
 
