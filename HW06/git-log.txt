@@ -1,0 +1,27 @@
+b73d5bf | 2026-12-07T12:04:47+07:00 | thu | [HW06] M6: add README, main report, test summary, PDFs and preflight
+15dc6f1 | 2026-12-07T11:59:01+07:00 | thu | [HW06] Close M5: audit Entry #8, BUG-FR01-008 evidence and issue screenshots
+9d97808 | 2026-12-07T11:42:44+07:00 | thu | [HW06] Use student-captured CI run screenshots
+8e13fa1 | 2026-12-07T11:40:51+07:00 | thu | [HW06] Restore verbatim Claude Code prompts and outputs from session transcript
+a208331 | 2026-12-07T11:36:16+07:00 | thu | [HW06] Add CI screenshots and Agent Skill demo link
+de0c91a | 2026-12-07T11:32:41+07:00 | thu | [HW06] Record GitHub Actions run A and run B evidence
+18a9bcc | 2026-12-07T02:41:31+07:00 | thu | [HW06] Complete M5 local full suite, CI evidence and skill review
+923e083 | 2026-12-07T02:40:19+07:00 | thu | [HW06] ci: add TC-FR09-029 missing-JWT case that exposes BUG-FR09-003
+de25076 | 2026-12-07T02:38:35+07:00 | thu | [HW06] ci: add GitHub Actions workflow and 63-case passing baseline
+aaa2d32 | 2026-12-07T02:28:48+07:00 | thu | [HW06] Close M4 FR-17 evidence: screenshots, issues, audit verdicts
+8d63b39 | 2026-12-07T01:44:19+07:00 | thu | [HW06] Complete FR-17 execution and bug evidence
+d8ecdcd | 2026-12-07T01:44:19+07:00 | thu | [HW06] Integrate FR-17 reviewed suite and harness
+d568914 | 2026-12-07T01:37:04+07:00 | thu | [HW06] Audit FR-17 generated test cases
+1092d4d | 2026-12-07T01:01:06+07:00 | thu | [HW06] Generate FR-17 M4 test inventory
+b115a51 | 2026-12-07T00:54:37+07:00 | thu | [HW06] Close M3 FR-09 evidence: screenshots, issues, audit verdict
+f864707 | 2026-12-07T00:12:42+07:00 | thu | [HW06] Complete FR-09 execution and bug evidence
+2238b4f | 2026-12-07T00:07:33+07:00 | thu | [HW06] Integrate FR-09 reviewed suite and harness
+96775c2 | 2026-12-06T23:57:27+07:00 | thu | [HW06] Audit FR-09 generated test cases
+bdf3aa7 | 2026-12-06T23:40:18+07:00 | thu | [HW06] Generate FR-09 M3 test inventory
+0f9be3e | 2026-12-06T23:24:04+07:00 | thu | [HW06] Complete FR-01 execution and bug evidence
+d3f0bea | 2026-12-06T23:23:57+07:00 | thu | [HW06] Integrate FR-01 reviewed suite and harness
+6b778d5 | 2026-12-06T23:23:42+07:00 | thu | [HW06] Audit FR-01 generated test cases
+f98a92e | 2026-12-04T01:48:03+07:00 | thu | [HW06] Normalize FR-01 generated artifacts
+a7a72ba | 2026-12-04T01:47:27+07:00 | thu | [HW06] Generate FR-01 M2 test inventory
+529ed9d | 2026-12-04T01:41:28+07:00 | thu | [HW06] Complete M1 API testing baseline
+7328ff4 | 2026-12-03T23:26:15+07:00 | thu | [HW06]: add skills for API testing
+92d4fb3 | 2026-11-12T19:15:09+07:00 | thu | [HW03] add skills
