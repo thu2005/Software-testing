@@ -1,7 +1,6 @@
 {
   "enabled": [
     "BUG-FR01-005",
-    "BUG-FR01-005:blank-name",
     "BUG-FR01-006",
     "BUG-FR01-007",
     "BUG-FR09-001",
