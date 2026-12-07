@@ -1,3 +1,7 @@
+be237fd | 2026-12-07T12:16:41+07:00 | thu | [HW06] Vietnamese reports, AI critique and updated CI sample description
+1cd5513 | 2026-12-07T12:15:13+07:00 | thu | [HW06] ci: disable the blank-name fix so TC-FR01-008 fails
+3460f37 | 2026-12-07T12:15:13+07:00 | thu | [HW06] ci: run all 178 cases on a fixed copy of the SUT (all passing)
+a1cb42d | 2026-12-07T12:04:48+07:00 | thu | [HW06] M6: export git commit log
 b73d5bf | 2026-12-07T12:04:47+07:00 | thu | [HW06] M6: add README, main report, test summary, PDFs and preflight
 15dc6f1 | 2026-12-07T11:59:01+07:00 | thu | [HW06] Close M5: audit Entry #8, BUG-FR01-008 evidence and issue screenshots
 9d97808 | 2026-12-07T11:42:44+07:00 | thu | [HW06] Use student-captured CI run screenshots
