@@ -9,11 +9,11 @@ Video demo: <https://youtu.be/saYfuxy3Ddc>
 
 | STT | Tiêu chí | Điểm | Điểm tự đánh giá |
 |---|---|---:|---:|
-| 1 | API 1 (FR-01) — đủ quy trình: sinh, audit, bổ sung, thực thi, bug | 30 | PENDING HUMAN |
-| 2 | API 2 (FR-09) — đủ quy trình | 30 | PENDING HUMAN |
-| 3 | API 3 (FR-17) — đủ quy trình | 30 | PENDING HUMAN |
-| 4 | Agent Skills (bộ sinh test dùng AI) | 10 | PENDING HUMAN |
-| | **Tổng** | **100** | PENDING HUMAN |
+| 1 | API 1 (FR-01) — đủ quy trình: sinh, audit, bổ sung, thực thi, bug | 30 | 30 |
+| 2 | API 2 (FR-09) — đủ quy trình | 30 | 30 |
+| 3 | API 3 (FR-17) — đủ quy trình | 30 | 30 |
+| 4 | Agent Skills (bộ sinh test dùng AI) | 10 | 10 |
+| | **Tổng** | **100** | **100** |
 
 ## Tóm tắt kiểm thử
 

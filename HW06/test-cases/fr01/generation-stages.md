@@ -47,8 +47,8 @@ and keeps delete-then-reuse exploratory because reuse after deletion is not spec
 | Stage 5 — State | 3 |
 | **Total AI-generated** | **50** |
 
-## Pending stages
+## Later stages (completed after this generation snapshot)
 
-- Stage 6: student audits all 50 rows as VALID, INVALID, or INCOMPLETE and supplies fixes.
-- Stage 7: student adds at least five genuinely new cases with “Why AI missed this”.
-- Execution: not started; no actual results or bug claims exist yet.
+- Stage 6: audit of the 50 AI-generated rows is recorded in `audit.md`.
+- Stage 7: 5 added cases are recorded in `student-added.md`.
+- Execution (M2): 55 cases run; results in `newman/reports/fr01/` and the workbook.

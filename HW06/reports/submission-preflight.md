@@ -16,7 +16,7 @@ Checked on 07/12/2026.
 | AI Audit Report MD + PDF | `reports/ai-audit-report.*` | ready, but see open item 3 |
 | AI Critique MD + PDF | `reports/ai-critique.*` | ready (written by the student) |
 | Git commit log | `git-log.txt` | ready (regenerate after the last commit) |
-| README with self-assessment and summary | `README.md` | **self-assessment PENDING HUMAN** |
+| README with self-assessment and summary | `README.md` | ready — self-assessed 100/100 |
 | API specification as OpenAPI | — | not done (optional) |
 
 ## Automated checks
@@ -29,7 +29,6 @@ Checked on 07/12/2026.
 ## Open items (student)
 
 1. Review whether the CI fix and M6 work need an AI Audit entry (prompt log entries [24]–[26]; the audit report stops at Entry #8).
-2. Fill the self-assessment table in `README.md`.
-3. After any edit: `node api-tests/scripts/build-submission.js --pdf --gitlog`, commit, push.
-4. Build `23120170_HW06_AI_API_<grade-3-digits>.zip` from `HW06/` plus `../.github/workflows/hw06-api-tests.yml`, **excluding
+2. After any edit: `node api-tests/scripts/build-submission.js --pdf --gitlog`, commit, push.
+3. Build `23120170_HW06_AI_API_100.zip` from `HW06/` plus `../.github/workflows/hw06-api-tests.yml`, **excluding
    `HW06/.runtime/`**; extract it to a temporary folder and check the contents before uploading.

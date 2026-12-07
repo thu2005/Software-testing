@@ -41,8 +41,8 @@ Duplicate create, create → delete → recreate, and no side effect from a reje
 
 Normative: 43; exploratory/`INCOMPLETE`: 16.
 
-## Pending stages
+## Later stages (completed after this generation snapshot)
 
-- Stage 6: student audits all 59 rows as VALID, INVALID, or INCOMPLETE.
-- Stage 7: student adds at least five genuinely new cases with “Why AI missed this”.
-- Collection/execution blocked on those human-owned stages; no result or bug claim exists.
+- Stage 6: audit of the 59 AI-generated rows is recorded in `audit.md`.
+- Stage 7: 6 added cases are recorded in `student-added.md`.
+- Execution (M4): 65 cases run; results in `newman/reports/fr17/` and the workbook.

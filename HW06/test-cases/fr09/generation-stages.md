@@ -46,8 +46,8 @@ count; whether it records usage is not a requirement oracle.
 | Stage 5 — Usage lifecycle | 7 |
 | **Total AI-generated** | **51** |
 
-## Pending stages
+## Later stages (completed after this generation snapshot)
 
-- Stage 6: student audits all 51 rows as VALID, INVALID, or INCOMPLETE and supplies corrections.
-- Stage 7: student adds at least five genuinely new cases with “Why AI missed this”.
-- Collection/execution: blocked on those human-owned stages; no result or bug claim exists yet.
+- Stage 6: audit of the 51 AI-generated rows is recorded in `audit.md`.
+- Stage 7: 7 added cases are recorded in `student-added.md`.
+- Execution (M3): 58 cases run; results in `newman/reports/fr09/` and the workbook.
