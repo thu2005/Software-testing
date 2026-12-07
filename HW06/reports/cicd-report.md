@@ -1,6 +1,6 @@
 # CI/CD Report — HW06 API Tests in GitHub Actions
 
-**Status:** both GitHub runs completed with the expected result (checked 07/12/2026 from the run metadata and downloaded artifacts). Screenshots were captured on 07/12/2026 by the AI agent, at the student's request, with headless Chrome (signed out, so job logs are not visible on the run pages).
+**Status:** both GitHub runs completed with the expected result (checked 07/12/2026 from the run metadata and downloaded artifacts). Run-page screenshots were captured by the student while signed in (07/12/2026); the two FR-09 artifact report screenshots were captured by the AI agent with headless Chrome at the student's request.
 
 ## 1. Pipeline configuration
 
