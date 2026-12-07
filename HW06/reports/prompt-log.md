@@ -1,5 +1,7 @@
 # Prompt Log
 
+> **Student audit status — 07/12/2026:** The second Claude Code session referenced in historical outputs below has been reviewed and audited by Nguyễn Đoàn Xuân Thu. Statements inside earlier verbatim outputs saying that the session was “not yet audited” or “not yet logged” describe an intermediate state and are superseded by this confirmation; they are retained only to preserve the recorded AI outputs.
+
 ## [1] OpenAI Codex — 11:34 PM 03/12/2026
 
 **Task / artifact:** Lập kế hoạch thực hiện HW06 API Testing và tạo `HW06/PLAN.md`.

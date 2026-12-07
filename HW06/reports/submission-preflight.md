@@ -13,7 +13,7 @@ Checked on 07/12/2026.
 | Excel test cases and test summary | `test-cases/HW06-test-cases.xlsx` (sheet `Summary`) | ready |
 | Generator diagram and pseudocode | `diagrams/`, `reports/test-generator-design.md` | ready |
 | Bug reports and GitHub Issue screenshots | `bug-reports/`, `reports/screenshots/github-issue-66..76.png` | ready |
-| AI Audit Report MD + PDF | `reports/ai-audit-report.*` | ready; review the M6 interactions noted in open item 1 |
+| AI Audit Report MD + PDF | `reports/ai-audit-report.*` | ready — 11 entries finalized; referenced Claude session confirmed audited |
 | AI Critique MD + PDF | `reports/ai-critique.*` | ready (written by the student) |
 | Git commit log | `git-log.txt` | ready (regenerate after the last commit) |
 | README with self-assessment and summary | `README.md` | ready — self-assessed 100/100 |
@@ -28,7 +28,6 @@ Checked on 07/12/2026.
 
 ## Open items (student)
 
-1. Review whether the CI fix and M6 work need an AI Audit entry (prompt log entries [24]–[26]; the audit report stops at Entry #8).
-2. After any edit: `node api-tests/scripts/build-submission.js --pdf --gitlog`, commit, push.
-3. Build `23120170_HW06_AI_API_100.zip` from `HW06/` plus `../.github/workflows/hw06-api-tests.yml`, **excluding
+1. After any edit: `node api-tests/scripts/build-submission.js --pdf --gitlog`, commit, push.
+2. Build `23120170_HW06_AI_API_100.zip` from `HW06/` plus `../.github/workflows/hw06-api-tests.yml`, **excluding
    `HW06/.runtime/`**; extract it to a temporary folder and check the contents before uploading.
