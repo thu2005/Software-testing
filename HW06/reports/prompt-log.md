@@ -515,3 +515,21 @@ Run #2 đỏ đúng như dự kiến, không phải lỗi môi trường: 63 cas
 ```
 
 ---
+
+## [18] Claude Code (Sonnet 5.5) — 11:37 AM 07/12/2026
+
+**Task / artifact:** M5: CI screenshots and demo video link.
+
+**Prompt:**
+
+```text
+chụp cho mình được không. video skill mình đã quay xong: https://youtu.be/saYfuxy3Ddc
+```
+
+**Output (summary):**
+
+```text
+Đã chụp 2 trang run và 2 báo cáo FR-09 trong artifact bằng Chrome headless, lưu vào reports/screenshots/; ghi link video vào test-generator-design.md và PLAN. Còn verdict AI Audit Entry #8.
+```
+
+---

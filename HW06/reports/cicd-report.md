@@ -1,6 +1,6 @@
 # CI/CD Report — HW06 API Tests in GitHub Actions
 
-**Status:** both GitHub runs completed with the expected result (checked 07/12/2026 from the run metadata and downloaded artifacts). CI screenshots are still **PENDING HUMAN**.
+**Status:** both GitHub runs completed with the expected result (checked 07/12/2026 from the run metadata and downloaded artifacts). Screenshots were captured on 07/12/2026 by the AI agent, at the student's request, with headless Chrome (signed out, so job logs are not visible on the run pages).
 
 ## 1. Pipeline configuration
 
@@ -28,7 +28,8 @@
 | GitHub run URL | https://github.com/thu2005/Software-testing/actions/runs/47693514118 | https://github.com/thu2005/Software-testing/actions/runs/47749489989 |
 | Run head commit / start (ICT) | `de25076`, 07/12/2026 02:46 | `18a9bcc` (push containing `923e083`, see below), 07/12/2026 11:28 |
 | Actual CI result | success — 63 PASS, 0 of 862 assertions failed, 679 requests | failure — 63 PASS, 1 FAIL (`TC-FR09-029`), 2 of 876 assertions failed, 694 requests |
-| Screenshot | **PENDING HUMAN** | **PENDING HUMAN** |
+| Screenshot (run page) | `reports/screenshots/ci-run-a-47693514118.png` | `reports/screenshots/ci-run-b-47749489989.png` |
+| Screenshot (FR-09 report from the downloaded artifact) | `reports/screenshots/ci-run-a-fr09-artifact-report.png` (21 iterations, 0 failed) | `reports/screenshots/ci-run-b-fr09-artifact-report.png` (22 iterations, 2 failed) |
 | Artifact (downloaded with `gh run download`, checked by AI) | `hw06-newman-47693514118`: HTML, console, sanitized JSON per API; header on 679/679 recorded executions | `hw06-newman-47749489989`: same files; header on 694/694 recorded executions |
 | Saved summaries | `reports/ci-evidence/run-a-47693514118/` | `reports/ci-evidence/run-b-47749489989/` |
 
@@ -40,10 +41,9 @@ Failed assertions in run B: `rejected with non-2xx status` (got 200) and `no doc
 The failing case in run B is a genuine requirement defect (`BUG-FR09-003`, issue #71): the oracle (SEC-02: a request without a valid JWT must be rejected)
 is unchanged, the pipeline has no `continue-on-error`, and the run is red.
 
-## 3. Remaining student evidence
+## 3. Optional extra evidence
 
-1. Screenshot each run page (summary and job log counts) and save to `reports/screenshots/`, then fill the Screenshot row above.
-2. Optional: trigger `workflow_dispatch` with `scope = full` to show the red full-suite run (expected: FR-01 28 FAIL, FR-09 20 FAIL, FR-17 28 FAIL).
+Trigger `workflow_dispatch` with `scope = full` to show the red full-suite run (expected: FR-01 28 FAIL, FR-09 20 FAIL, FR-17 28 FAIL). Not done.
 
 ## 4. Full-suite reference
 

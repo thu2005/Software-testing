@@ -76,3 +76,7 @@ none of them changes the student's architecture:
 3. **Human-owned gates.** Verdicts, screenshots, bug issues and the diagram stay outside the generator; the generator only emits `PENDING HUMAN`.
 
 The skill `.agents/skills/api-test-generator/SKILL.md` was updated to match this (output contract, gating rules, downstream pipeline, oracle source).
+
+## Demo video
+
+Agent Skill demo recorded by the student: https://youtu.be/saYfuxy3Ddc (title "HW06 Demo"; link resolved on 07/12/2026; video content not reviewed by the AI).
