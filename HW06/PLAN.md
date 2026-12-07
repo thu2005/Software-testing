@@ -213,7 +213,7 @@ phạm vi rõ ràng, không gộp lịch sử giả sau cùng).
 
 ### M3 — Full pipeline API Pool B: FR-09 Apply Discount Coupon
 
-**Trạng thái:** Stage 1–7 và disposable execution hoàn thành ngày 07/12/2026: 51 AI-generated case đã được human audit, 7 student-added case đã tích hợp, đủ 58 case đã chạy. Newman ghi 915 request, 856 assertion, 53 assertion failure; kết quả case: 21 PASS, 20 FAIL, 16 CAPTURED (exploratory), 1 INCOMPLETE. Bốn bug report cục bộ `BUG-FR09-001`–`004`; screenshot và GitHub Issue #69–#72 đã hoàn tất; AI Audit Entry #5 chốt `INCOMPLETE`; `TC-FR09-047` giữ `INCOMPLETE` (có screenshot UI, verdict do sinh viên quyết).
+**Trạng thái:** Stage 1–7 và disposable execution hoàn thành ngày 07/12/2026: 51 AI-generated case đã được human audit, 7 student-added case đã tích hợp, đủ 58 case đã chạy. Newman ghi 915 request, 856 assertion, 53 assertion failure; kết quả case: 21 PASS, 20 FAIL, 16 CAPTURED (exploratory), 1 INCOMPLETE. Bốn bug report cục bộ `BUG-FR09-001`–`004`; screenshot và GitHub Issue #69–#72 đã hoàn tất; AI Audit Entry #5 chốt `INCOMPLETE`; Sau kiểm tra UI, `TC-FR09-047` là PASS: 22 PASS, 20 FAIL, 16 CAPTURED, 0 INCOMPLETE.
 
 **Mục tiêu:** kiểm thử đủ năm điều kiện áp dụng coupon, công thức giảm giá và usage state bằng fixture
 độc lập.
@@ -251,7 +251,7 @@ nếu có và log AI.
 
 ### M4 — Full pipeline API Pool C: FR-17 Create Admin Coupon
 
-**Trạng thái:** Stage 1–7 và disposable execution hoàn thành ngày 07/12/2026: 59 AI-generated case đã được human audit, 6 student-added case đã tích hợp, đủ 65 case đã chạy. Newman ghi 757 request, 762 assertion, 88 assertion failure; kết quả case: 19 PASS, 28 FAIL, 17 CAPTURED (exploratory), 1 INCOMPLETE. Ba bug report cục bộ `BUG-FR17-001`–`003`; screenshot và GitHub Issue #73–#75 đã hoàn tất; AI Audit Entry #6–#7 chốt `INCOMPLETE`; `TC-FR17-052` giữ `INCOMPLETE` (có screenshot UI, verdict do sinh viên quyết).
+**Trạng thái:** Stage 1–7 và disposable execution hoàn thành ngày 07/12/2026: 59 AI-generated case đã được human audit, 6 student-added case đã tích hợp, đủ 65 case đã chạy. Newman ghi 757 request, 762 assertion, 88 assertion failure; kết quả case: 19 PASS, 28 FAIL, 17 CAPTURED (exploratory), 1 INCOMPLETE. Ba bug report cục bộ `BUG-FR17-001`–`003`; screenshot và GitHub Issue #73–#75 đã hoàn tất; AI Audit Entry #6–#7 chốt `INCOMPLETE`; Sau kiểm tra UI, `TC-FR17-052` là PASS: 20 PASS, 28 FAIL, 17 CAPTURED, 0 INCOMPLETE.
 
 **Mục tiêu:** hoàn thành API tạo coupon của admin, kiểm chứng validation, unique code, authorization và
 vòng đời create → verify → delete.
@@ -282,7 +282,7 @@ Postman/Newman evidence, Excel sheet FR-17, bug evidence nếu có và log AI.
 
 ### M5 — Full-suite, CI/CD và hoàn thiện Agent Skill
 
-**Trạng thái:** Phần kỹ thuật cục bộ hoàn thành ngày 07/12/2026: `ci-run-strategy.md` chốt trước sample commit; full suite cục bộ 178 case (1.955 request, 2.269 assertion, 168 failure; 66 PASS / 76 FAIL / 33 CAPTURED / 3 INCOMPLETE) khớp 0 khác biệt với M2–M4; workflow GitHub Actions (`.github/workflows/hw06-api-tests.yml`) và hai sample commit `de25076` (63 case pass) / `923e083` (+TC-FR09-029, đúng 1 case fail) đã tạo, rehearsal cục bộ đạt. Đã push; run A [47693514118] success (63 PASS), run B [47749489989] fail đúng 1 case `TC-FR09-029` (head `18a9bcc`, gồm `923e083`). Screenshot CI đã lưu trong `reports/screenshots/ci-run-*` (AI chụp theo yêu cầu sinh viên); video demo skill: https://youtu.be/saYfuxy3Ddc. AI Audit Entry #8 chốt `INCOMPLETE`. Sau kiểm tra UI, `TC-FR01-041` là FAIL (`BUG-FR01-008`, issue #76): tổng cuối 66 PASS / 77 FAIL / 33 CAPTURED / 2 INCOMPLETE, 11 bug. **M5 đóng ngày 07/12/2026** (còn `git push`).
+**Trạng thái:** Phần kỹ thuật cục bộ hoàn thành ngày 07/12/2026: `ci-run-strategy.md` chốt trước sample commit; full suite cục bộ 178 case (1.955 request, 2.269 assertion, 168 failure; 66 PASS / 76 FAIL / 33 CAPTURED / 3 INCOMPLETE) khớp 0 khác biệt với M2–M4; workflow GitHub Actions (`.github/workflows/hw06-api-tests.yml`) và hai sample commit `de25076` (63 case pass) / `923e083` (+TC-FR09-029, đúng 1 case fail) đã tạo, rehearsal cục bộ đạt. Đã push; run A [47693514118] success (63 PASS), run B [47749489989] fail đúng 1 case `TC-FR09-029` (head `18a9bcc`, gồm `923e083`). Screenshot CI đã lưu trong `reports/screenshots/ci-run-*`; video demo skill: https://youtu.be/saYfuxy3Ddc. AI Audit Entry #8 chốt `INCOMPLETE`. Sau kiểm tra UI, `TC-FR01-041` là FAIL (`BUG-FR01-008`, issue #76): `TC-FR09-047` và `TC-FR17-052` là PASS: tổng cuối 68 PASS / 77 FAIL / 33 CAPTURED / 0 INCOMPLETE, 11 bug. **M5 đóng ngày 07/12/2026** (còn `git push`).
 
 **Mục tiêu:** chứng minh suite chạy tích hợp, tái lập được trên CI và generator có thể tái sử dụng.
 
@@ -319,7 +319,7 @@ CI report + hai run evidence, Agent Skill hoàn thiện, diagram/pseudocode fina
 
 ### M6 — Báo cáo, critique, audit và submission preflight
 
-**Trạng thái:** Tài liệu đã dựng ngày 07/12/2026 (README, main report + PDF, test summary, AI audit PDF, git log, preflight: `reports/submission-preflight.md`). AI critique đã có; hai run CI mới (47755425846 pass, 47755706610 fail một case) đã ghi. **Chưa đóng — PENDING HUMAN:** self-assessment, rà AI log/audit, push, ZIP.
+**Trạng thái:** Tài liệu đã dựng ngày 07/12/2026 (README, main report + PDF, test summary, AI audit PDF, git log, preflight: `reports/submission-preflight.md`). AI critique đã có; hai run CI mới (47755425846 pass, 47755706610 fail một case) đã ghi. Self-assessment đã điền (100/100). **Còn lại:** rà AI audit cho các lượt CI fix/M6, push, ZIP.
 
 **Mục tiêu:** tạo submission tự nhất quán, truy ngược được và không thiếu tài liệu bắt buộc.
 

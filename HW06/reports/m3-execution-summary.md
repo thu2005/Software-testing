@@ -57,7 +57,7 @@ discount fields satisfies the documented rule, and the following valid request w
 - Run/isolation details: `reports/m3-run-manifest.md`
 - Bug reports: `bug-reports/BUG-FR09-001.md` – `BUG-FR09-004.md`
 
-## Still human-owned
+## Human-owned items — done
 
 - Header evidence: `reports/screenshots/m3-fr09-student-header.png` (Postman Console, `X-Student-Id=23120170` on
   `POST /api/apply-coupon`, HTTP 200).
@@ -65,4 +65,4 @@ discount fields satisfies the documented rule, and the following valid request w
   reports and the workbook.
 - `TC-FR09-047` is `PASS` after the manual UI check (`reports/screenshots/TC-FR09-047-checkout-xss-code.png`, web Checkout: the code
   stays literal text, the error message does not echo it, no injected script element, no dialog; mobile app not executed). The
-  Newman run recorded `INCOMPLETE` (21 PASS); its raw outputs are unchanged. The AI-audit Entry #5 verdict is the student's to confirm.
+  Newman run recorded `INCOMPLETE` (21 PASS); its raw outputs are unchanged. The AI-audit Entry #5 verdict is recorded.

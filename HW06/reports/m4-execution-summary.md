@@ -63,4 +63,4 @@ deleted code (058). These are not bugs: the requirements do not define them.
 - `TC-FR17-052` UI evidence: `reports/screenshots/TC-FR17-052-admin-coupon-list-xss-code.png` (code `<script>alert(1)</script>`
   shown as text, no injected script element, no dialog; test coupon deleted afterwards). Verdict: `PASS`. The Newman run recorded
   `INCOMPLETE` (19 PASS); its raw outputs are unchanged.
-- The verdicts of AI-audit Entries #6 and #7 are recorded as `INCOMPLETE`; the student confirms them.
+- The verdicts of AI-audit Entries #6 and #7 are recorded as `INCOMPLETE` (done).

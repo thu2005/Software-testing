@@ -13,7 +13,7 @@ Checked on 07/12/2026.
 | Excel test cases and test summary | `test-cases/HW06-test-cases.xlsx` (sheet `Summary`) | ready |
 | Generator diagram and pseudocode | `diagrams/`, `reports/test-generator-design.md` | ready |
 | Bug reports and GitHub Issue screenshots | `bug-reports/`, `reports/screenshots/github-issue-66..76.png` | ready |
-| AI Audit Report MD + PDF | `reports/ai-audit-report.*` | ready, but see open item 3 |
+| AI Audit Report MD + PDF | `reports/ai-audit-report.*` | ready; review the M6 interactions noted in open item 1 |
 | AI Critique MD + PDF | `reports/ai-critique.*` | ready (written by the student) |
 | Git commit log | `git-log.txt` | ready (regenerate after the last commit) |
 | README with self-assessment and summary | `README.md` | ready — self-assessed 100/100 |
