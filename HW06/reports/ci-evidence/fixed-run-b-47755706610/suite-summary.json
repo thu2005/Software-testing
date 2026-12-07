@@ -1,0 +1,67 @@
+{
+  "scope": "fixed",
+  "tag": "ci-47755706610",
+  "started": "2026-12-07T05:22:01.365Z",
+  "sutRevision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "database": "created fresh by the SUT at server start (not copied)",
+  "collections": {
+    "fr01": {
+      "cases": 55,
+      "requests": 257,
+      "assertions": 598,
+      "assertionFailures": 1,
+      "outcomes": {
+        "PASS": 53,
+        "FAIL": 1,
+        "INCOMPLETE": 1
+      },
+      "newmanExit": 1
+    },
+    "fr09": {
+      "cases": 58,
+      "requests": 915,
+      "assertions": 855,
+      "assertionFailures": 0,
+      "outcomes": {
+        "PASS": 41,
+        "CAPTURED": 16,
+        "INCOMPLETE": 1
+      },
+      "newmanExit": 0
+    },
+    "fr17": {
+      "cases": 65,
+      "requests": 724,
+      "assertions": 761,
+      "assertionFailures": 0,
+      "outcomes": {
+        "PASS": 47,
+        "CAPTURED": 17,
+        "INCOMPLETE": 1
+      },
+      "newmanExit": 0
+    }
+  },
+  "sutFixesApplied": [
+    "BUG-FR01-005",
+    "BUG-FR01-006",
+    "BUG-FR01-007",
+    "BUG-FR09-001",
+    "BUG-FR09-002",
+    "BUG-FR09-003",
+    "BUG-FR09-004",
+    "BUG-FR17-001",
+    "BUG-FR17-002",
+    "BUG-FR17-003"
+  ],
+  "uiChecksNotAutomated": [
+    "TC-FR01-041",
+    "TC-FR09-047",
+    "TC-FR17-052"
+  ],
+  "failedCases": [
+    "TC-FR01-008"
+  ],
+  "databaseSha256AfterStop": "E0E3689D25CD62D747A3AD33D2C75CBB2D4E9E4F516BE1FA62DDC2876E6ABD8F",
+  "finished": "2026-12-07T05:22:29.486Z"
+}

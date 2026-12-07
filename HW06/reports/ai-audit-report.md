@@ -347,7 +347,7 @@ Tôi đối chiếu output với evidence thật: console Newman ghi 58 iteratio
 
 ### (5) Student Fix
 
-Đã bổ sung screenshot cho bốn bug từ khung Failed của `fr09-newman-report.html` (`reports/screenshots/BUG-FR09-001..004`) và ghi đường dẫn vào bug report. Tôi duyệt payload bốn GitHub Issue (không chứa token/secret; `X-Student-Id: 23120170` được giữ vì là yêu cầu của bài) trước khi tạo issue. Tôi đã tạo bốn issue (#69–#72) và ghi URL vào bug report; Sau đó bổ sung ảnh UI Checkout cho `TC-FR09-047` (`reports/screenshots/TC-FR09-047-checkout-xss-code.png`); outcome của case trong workbook vẫn là `INCOMPLETE`. Tôi giữ nguyên output AI gốc, các bổ sung nằm ở phần Student Fix này.
+Đã bổ sung screenshot cho bốn bug từ khung Failed của `fr09-newman-report.html` (`reports/screenshots/BUG-FR09-001..004`) và ghi đường dẫn vào bug report. Tôi duyệt payload bốn GitHub Issue (không chứa token/secret; `X-Student-Id: 23120170` được giữ vì là yêu cầu của bài) trước khi tạo issue. Tôi đã tạo bốn issue (#69–#72) và ghi URL vào bug report; Sau đó bổ sung ảnh UI Checkout cho `TC-FR09-047` (`reports/screenshots/TC-FR09-047-checkout-xss-code.png`); case được chốt `PASS` sau kiểm tra UI. Tôi giữ nguyên output AI gốc, các bổ sung nằm ở phần Student Fix này.
 
 ---
 

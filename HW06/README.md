@@ -22,9 +22,9 @@ Số API: 3.
 | API | AI sinh | Bổ sung | Đã chạy | Pass | Fail | Captured | Incomplete | Bug |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | FR-01 `POST /api/register` | 50 | 5 | 55 | 26 | 29 | 0 | 0 | 4 |
-| FR-09 `POST /api/apply-coupon` | 51 | 7 | 58 | 21 | 20 | 16 | 1 | 4 |
-| FR-17 `POST /api/admin/coupons` | 59 | 6 | 65 | 19 | 28 | 17 | 1 | 3 |
-| **Tổng** | **160** | **18** | **178** | **66** | **77** | **33** | **2** | **11** |
+| FR-09 `POST /api/apply-coupon` | 51 | 7 | 58 | 22 | 20 | 16 | 0 | 4 |
+| FR-17 `POST /api/admin/coupons` | 59 | 6 | 65 | 20 | 28 | 17 | 0 | 3 |
+| **Tổng** | **160** | **18** | **178** | **68** | **77** | **33** | **0** | **11** |
 
 Số liệu trên là kết quả trên SUT gốc. Case thăm dò của FR-01 được tính là pass; cách đọc số liệu ở mục 3 báo cáo chính.
 

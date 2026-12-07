@@ -8,10 +8,10 @@ changed to make a case pass.
 
 | Outcome | Cases |
 |---|---:|
-| PASS | 21 |
+| PASS | 22 |
 | FAIL — genuine requirement/security defect | 20 |
 | CAPTURED — exploratory (`INCOMPLETE` oracle), behavior recorded, no verdict | 16 |
-| INCOMPLETE — SEC-04 needs UI evidence (`TC-FR09-047`) | 1 |
+| INCOMPLETE | 0 |
 | **Total** | **58** |
 
 ## Defect groups
@@ -63,6 +63,6 @@ discount fields satisfies the documented rule, and the following valid request w
   `POST /api/apply-coupon`, HTTP 200).
 - Screenshots (`reports/screenshots/BUG-FR09-00*.png`) and GitHub Issues #69–#72 are recorded in the bug
   reports and the workbook.
-- `TC-FR09-047` UI evidence captured: `reports/screenshots/TC-FR09-047-checkout-xss-code.png` (web Checkout,
-  code `<script>alert(1)</script>`: shown only as input text, the error message does not echo the code, no script
-  element injected, no dialog). The case verdict in the workbook is left for the student. The AI-audit Entry #5 verdict is the student's to confirm.
+- `TC-FR09-047` is `PASS` after the manual UI check (`reports/screenshots/TC-FR09-047-checkout-xss-code.png`, web Checkout: the code
+  stays literal text, the error message does not echo it, no injected script element, no dialog; mobile app not executed). The
+  Newman run recorded `INCOMPLETE` (21 PASS); its raw outputs are unchanged. The AI-audit Entry #5 verdict is the student's to confirm.

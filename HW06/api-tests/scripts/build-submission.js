@@ -30,7 +30,8 @@ const summaryText = [
   "MSSV 23120170. Số API: 3. Sinh từ `test-cases/HW06-test-cases.xlsx` (kết quả trên SUT gốc).", "",
   table, "",
   "- Case thăm dò của FR-01 được tính là PASS (FR-01 không có kết quả CAPTURED).",
-  "- `TC-FR01-041` là FAIL sau kiểm tra UI thủ công; lần chạy tự động ghi INCOMPLETE.", "",
+  "- `TC-FR01-041` là FAIL sau kiểm tra UI thủ công; lần chạy tự động ghi INCOMPLETE.",
+  "- `TC-FR09-047` và `TC-FR17-052` là PASS sau kiểm tra UI thủ công; lần chạy tự động ghi INCOMPLETE.", "",
 ].join("\n");
 fs.writeFileSync(p("reports/test-summary.md"), summaryText, "utf8");
 console.log(table);

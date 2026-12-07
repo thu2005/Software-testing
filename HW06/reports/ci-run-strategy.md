@@ -69,3 +69,5 @@ This strategy was fixed before the sample runs. After the 07/12/2026 manual UI c
 Đề yêu cầu một run có toàn bộ test case pass, nên mẫu `baseline` 63 case được thay bằng scope `fixed`: đủ 178 case trên bản sao SUT đã vá
 (`ci/sut-fixes.js`), oracle không đổi. Run A = `3460f37`; run B = `1cd5513` tắt công tắc `BUG-FR01-005:blank-name`, kỳ vọng chỉ `TC-FR01-008` fail.
 Hai commit đã được tạo và chạy thử cục bộ trước khi ghi mục này.
+
+Kết quả: run A https://github.com/thu2005/Software-testing/actions/runs/47755425846 (success), run B https://github.com/thu2005/Software-testing/actions/runs/47755706610 (fail đúng `TC-FR01-008`). Sau kiểm tra UI, tổng trên SUT gốc là 68 PASS / 77 FAIL / 33 CAPTURED / 0 INCOMPLETE.

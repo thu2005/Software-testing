@@ -51,9 +51,9 @@ Kết quả case: **PASS** (mọi assertion quyết định đều đạt), **FA
 | API | AI sinh | Bổ sung | Đã chạy | PASS | FAIL | CAPTURED | INCOMPLETE | Bug |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | FR-01 | 50 | 5 | 55 | 26 | 29 | 0 | 0 | 4 |
-| FR-09 | 51 | 7 | 58 | 21 | 20 | 16 | 1 | 4 |
-| FR-17 | 59 | 6 | 65 | 19 | 28 | 17 | 1 | 3 |
-| **Tổng** | **160** | **18** | **178** | **66** | **77** | **33** | **2** | **11** |
+| FR-09 | 51 | 7 | 58 | 22 | 20 | 16 | 0 | 4 |
+| FR-17 | 59 | 6 | 65 | 20 | 28 | 17 | 0 | 3 |
+| **Tổng** | **160** | **18** | **178** | **68** | **77** | **33** | **0** | **11** |
 
 | API | Audit case AI (VALID / INVALID / INCOMPLETE) | Request Newman | Assertion | Assertion fail |
 |---|---|---:|---:|---:|
@@ -67,6 +67,7 @@ Lưu ý khi đọc số liệu:
   trực tiếp được với hai API còn lại.
 - Newman ghi `TC-FR01-041` là `INCOMPLETE`. Kiểm tra UI sau đó cho thấy lỗi, nên kết quả cuối là `FAIL` (`BUG-FR01-008`). File Newman
   gốc giữ kết quả tự động (FR-01: 28 FAIL / 1 INCOMPLETE).
+- Tương tự, Newman ghi `TC-FR09-047` và `TC-FR17-052` là `INCOMPLETE`; sau kiểm tra UI thủ công cả hai là `PASS`.
 - Lỗi của `TC-FR01-038` (kiểm tra lưu trữ) và `TC-FR01-051` (đồng thời) đến từ adapter ngoài, không phải assertion Newman.
 - Tổng request bao gồm các lời gọi `pm.sendRequest` để tạo fixture, xác minh và dọn dữ liệu.
 
@@ -142,10 +143,16 @@ sao** SUT trong job, rồi chạy đủ 178 case với nguyên bộ assertion. S
 | Commit | `3460f37` | `1cd5513` (tắt đúng một công tắc vá lỗi: tên chỉ gồm khoảng trắng) |
 | Kết quả kỳ vọng | 178 case, 0 assertion fail | đúng 1 case fail: `TC-FR01-008` |
 | Chạy thử cục bộ | đạt đúng kỳ vọng | đạt đúng kỳ vọng |
-| Link run trên GitHub | **CHỜ PUSH** | **CHỜ PUSH** |
+| Kết quả trên GitHub | success, 0 assertion fail | failure, đúng 1 case fail |
+| Link run | [47755425846](https://github.com/thu2005/Software-testing/actions/runs/47755425846) | [47755706610](https://github.com/thu2005/Software-testing/actions/runs/47755706610) |
 
 Giới hạn: phần kiểm tra hiển thị UI của `TC-FR01-041`, `TC-FR09-047`, `TC-FR17-052` không được pipeline tự động hóa; request và
-assertion API của ba case vẫn chạy, và chúng được ghi `INCOMPLETE`, không tính là PASS.
+assertion API của ba case vẫn chạy, và pipeline ghi chúng là `INCOMPLETE`. Verdict cuối theo kiểm tra UI thủ công: `041` FAIL,
+`047` và `052` PASS.
+
+![Run A: toàn bộ pass](screenshots/ci-fixed-run-a-47755425846.png)
+
+![Run B: một case fail](screenshots/ci-fixed-run-b-47755706610.png)
 
 ## 8. Bộ sinh test dùng AI
 
@@ -163,7 +170,8 @@ báo cáo. Phần review, quyết định và chỉnh sửa của sinh viên n�
 ## 10. Hạn chế
 
 - Run "toàn bộ pass" chạy trên bản sao SUT đã vá, không phải SUT gốc (mục 7).
-- `TC-FR09-047` và `TC-FR17-052` (SEC-04) còn `INCOMPLETE`; có ảnh UI đính kèm nhưng chưa chốt verdict cho case.
+- `TC-FR09-047` và `TC-FR17-052` (SEC-04) là PASS trong phạm vi UI đã kiểm tra (web Checkout, danh sách coupon của admin); ứng dụng
+  mobile chưa được chạy.
 - Status và schema lỗi không được đặc tả nên không assert chính xác.
 - Case đồng thời dùng hai request gần như cùng lúc, không phải load hay stress test.
 - `BUG-FR01-008`: chưa kiểm tra việc thực thi script qua markup khác và ảnh hưởng tới người dùng khác.

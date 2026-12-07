@@ -8,10 +8,10 @@ changed to make a case pass.
 
 | Outcome | Cases |
 |---|---:|
-| PASS | 19 |
+| PASS | 20 |
 | FAIL — genuine requirement/security defect | 28 |
 | CAPTURED — exploratory (`INCOMPLETE` oracle), behavior recorded, no verdict | 17 |
-| INCOMPLETE — SEC-04 needs UI evidence (`TC-FR17-052`) | 1 |
+| INCOMPLETE | 0 |
 | **Total** | **65** |
 
 ## Defect groups
@@ -61,5 +61,6 @@ deleted code (058). These are not bugs: the requirements do not define them.
 - Header evidence: `reports/screenshots/m4-fr17-student-header.png` (Postman Console, `X-Student-Id=23120170` on
   `POST /api/login` and `POST /api/admin/coupons`, HTTP 200).
 - `TC-FR17-052` UI evidence: `reports/screenshots/TC-FR17-052-admin-coupon-list-xss-code.png` (code `<script>alert(1)</script>`
-  shown as text, no injected script element, no dialog; test coupon deleted afterwards). The workbook verdict is the student's.
+  shown as text, no injected script element, no dialog; test coupon deleted afterwards). Verdict: `PASS`. The Newman run recorded
+  `INCOMPLETE` (19 PASS); its raw outputs are unchanged.
 - The verdicts of AI-audit Entries #6 and #7 are recorded as `INCOMPLETE`; the student confirms them.

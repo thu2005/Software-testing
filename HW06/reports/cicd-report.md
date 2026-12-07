@@ -1,6 +1,6 @@
 # Báo cáo CI/CD — Kiểm thử API HW06 trên GitHub Actions
 
-**Trạng thái:** hai commit mẫu đã tạo và chạy thử cục bộ đúng kỳ vọng; hai run chính thức trên GitHub **đang chờ push**.
+**Trạng thái:** hai run mẫu đã chạy trên GitHub ngày 07/12/2026 với đúng kết quả kỳ vọng (đối chiếu từ artifact tải về).
 
 ## 1. Cấu hình pipeline
 
@@ -32,22 +32,18 @@ oracle và assertion giữ nguyên giữa `full` và `fixed`.
 | Khác biệt | — | bỏ một dòng `BUG-FR01-005:blank-name` trong `ci/sut-fixes.json` |
 | Kỳ vọng | 178 case, 0 assertion fail | `TC-FR01-008` fail, các case khác không đổi |
 | Chạy thử cục bộ (Windows) | FR-01 54 PASS + 1 INCOMPLETE; FR-09 41 PASS, 16 CAPTURED, 1 INCOMPLETE; FR-17 47 PASS, 17 CAPTURED, 1 INCOMPLETE | 1 FAIL (`TC-FR01-008`), 1 assertion |
-| Link run GitHub | **CHỜ PUSH** | **CHỜ PUSH** |
-| Ảnh chụp | **CHỜ PUSH** | **CHỜ PUSH** |
+| Link run GitHub | [47755425846](https://github.com/thu2005/Software-testing/actions/runs/47755425846) | [47755706610](https://github.com/thu2005/Software-testing/actions/runs/47755706610) |
+| Kết quả trên GitHub | success: 178 case, 2.212 assertion, 0 fail; header 1.895/1.895 request | failure: `TC-FR01-008` fail; 2.214 assertion, 1 fail; header 1.896/1.896 request |
+| Tóm tắt lưu lại | `reports/ci-evidence/fixed-run-a-47755425846/` | `reports/ci-evidence/fixed-run-b-47755706610/` |
+| Ảnh chụp (sinh viên chụp) | `reports/screenshots/ci-fixed-run-a-47755425846.png` | `reports/screenshots/ci-fixed-run-b-47755706610.png` |
 
 **Giới hạn cần đọc cùng kết quả:** ba phần kiểm tra hiển thị UI (`TC-FR01-041`, `TC-FR09-047`, `TC-FR17-052`) không được tự động hóa.
 Pipeline bỏ đúng assertion "chờ bằng chứng UI", vẫn chạy mọi request và assertion API, và ghi ba case là `INCOMPLETE`. `CAPTURED` là
 case thăm dò không có verdict.
 
-## 4. Cách đẩy hai run
+## 4. Cách tạo hai run
 
-Push từng commit, chờ run trước xong rồi mới push tiếp:
-
-```bash
-git push origin 3460f37:main
-git push origin 1cd5513:main
-git push origin main
-```
+Hai commit được push lần lượt để mỗi commit có một run riêng.
 
 ## 5. Hai run đầu tiên (mẫu có phạm vi, đã thay thế)
 
@@ -62,8 +58,8 @@ Hai run này chạy scope `baseline` (không phải toàn bộ case) nên đư�
 
 ## 6. Kết quả toàn bộ suite trên SUT gốc
 
-178 case: 66 PASS / 77 FAIL / 33 CAPTURED / 2 INCOMPLETE, 11 bug. Lần chạy tự động ghi 76 FAIL và 3 INCOMPLETE; `TC-FR01-041` chuyển
-sang FAIL sau kiểm tra UI. Xem `newman/reports/full-suite/` và `reports/m5-full-suite-summary.md`. Chạy lại ngày 07/12/2026 sau khi thêm
+178 case: 68 PASS / 77 FAIL / 33 CAPTURED / 0 INCOMPLETE, 11 bug. Lần chạy tự động ghi 76 FAIL và 3 INCOMPLETE; sau kiểm tra UI thủ công,
+`TC-FR01-041` là FAIL, `TC-FR09-047` và `TC-FR17-052` là PASS. Xem `newman/reports/full-suite/` và `reports/m5-full-suite-summary.md`. Chạy lại ngày 07/12/2026 sau khi thêm
 scope `fixed`: kết quả tự động không lệch case nào.
 
 ## 7. Run phát sinh
