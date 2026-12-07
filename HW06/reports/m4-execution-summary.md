@@ -59,7 +59,7 @@ deleted code (058). These are not bugs: the requirements do not define them.
 
 - Screenshots (`reports/screenshots/BUG-FR17-00*.png`) and GitHub Issues #73–#75 are recorded in the bug reports and workbook.
 - Header evidence: `reports/screenshots/m4-fr17-student-header.png` (Postman Console, `X-Student-Id=23120170` on
-  `POST /api/login` and `POST /api/admin/coupons`, HTTP 200), captured by the student.
+  `POST /api/login` and `POST /api/admin/coupons`, HTTP 200).
 - `TC-FR17-052` UI evidence: `reports/screenshots/TC-FR17-052-admin-coupon-list-xss-code.png` (code `<script>alert(1)</script>`
   shown as text, no injected script element, no dialog; test coupon deleted afterwards). The workbook verdict is the student's.
 - The verdicts of AI-audit Entries #6 and #7 are recorded as `INCOMPLETE`; the student confirms them.

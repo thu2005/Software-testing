@@ -60,7 +60,7 @@ discount fields satisfies the documented rule, and the following valid request w
 ## Still human-owned
 
 - Header evidence: `reports/screenshots/m3-fr09-student-header.png` (Postman Console, `X-Student-Id=23120170` on
-  `POST /api/apply-coupon`, HTTP 200), captured by the student.
+  `POST /api/apply-coupon`, HTTP 200).
 - Screenshots (`reports/screenshots/BUG-FR09-00*.png`) and GitHub Issues #69–#72 are recorded in the bug
   reports and the workbook.
 - `TC-FR09-047` UI evidence captured: `reports/screenshots/TC-FR09-047-checkout-xss-code.png` (web Checkout,

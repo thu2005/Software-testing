@@ -1,0 +1,8 @@
+TC-FR01-041 UI check — frontend-web header after login (http://127.0.0.1:5173/)
+Registered name: <script>alert(1)</script>
+{
+  "outerHTML": "<a class=\"hover:underline text-yellow-300\" href=\"/profile\" data-discover=\"true\"><span>Chào, <script>alert(1)</script></span></a>",
+  "visibleText": "Chào,",
+  "scriptElementsInside": 1,
+  "dialogs": []
+}

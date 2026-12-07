@@ -10,9 +10,9 @@
 |---|---:|
 | VALID | 0 |
 | INVALID | 0 |
-| INCOMPLETE | 7 |
-| PENDING HUMAN REVIEW | 1 |
-| **Finalized total** | **7** |
+| INCOMPLETE | 8 |
+| PENDING HUMAN REVIEW | 0 |
+| **Finalized total** | **8** |
 
 ## Entry #1 — M1 baseline, contracts, smoke test and generator design
 
@@ -273,7 +273,7 @@ Tôi đã chụp đủ ba screenshot từ Newman HTML và sanitized JSON evidenc
 
 ### (2) AI Output
 
-_Verbatim, restored on 07/12/2026 from the session transcript. The verdict and reasoning below were written while this section held a condensed summary; re-check them against this text._
+_Verbatim, restored on 07/12/2026 from the session transcript. The reasoning below was re-checked against this text on 07/12/2026._
 
 ```text
 Mình đang đọc backend (route `apply-coupon`, `coupon-usage`, JWT) và harness FR-01 để dựng collection/Newman cho FR-09 theo cùng mô hình.
@@ -337,11 +337,11 @@ Tóm tắt kết quả nằm trong `reports/m3-execution-summary.md`. Thông tin
 
 ### (4) Reasoning
 
-Tôi đối chiếu output với evidence thật: console Newman ghi 58 iteration, 915 request, 856 assertion, 53 failure; `fr09-case-results.json` cho 21 PASS / 20 FAIL / 16 CAPTURED / 1 INCOMPLETE; bốn bug report `BUG-FR09-001..004` tồn tại. Các con số của AI đều đúng, bốn bug đều bám FR-09 C3/C4/C5, SEC-02 và công thức, và AI không hạ oracle hay giả screenshot/issue. Tuy vậy entry chưa đạt `VALID` vì tại thời điểm bàn giao còn thiếu screenshot bug, GitHub Issue URL và UI evidence cho `TC-FR09-047` (SEC-04); output cũng chỉ tóm tắt, chưa nói các case exploratory (16 CAPTURED) không được tính là bug và `TC-FR09-057` bước no-body trả HTTP 500 nhưng vẫn thoả oracle "non-2xx, không có trường giảm giá".
+Tôi đối chiếu output với evidence thật: console Newman ghi 58 iteration, 915 request, 856 assertion, 53 failure; `fr09-case-results.json` cho 21 PASS / 20 FAIL / 16 CAPTURED / 1 INCOMPLETE; bốn bug report `BUG-FR09-001..004` tồn tại. Các con số của AI đều đúng, bốn bug đều bám FR-09 C3/C4/C5, SEC-02 và công thức, và AI không hạ oracle hay giả screenshot/issue. Tuy vậy entry chưa đạt `VALID` vì tại thời điểm bàn giao còn thiếu screenshot bug, GitHub Issue URL và UI evidence cho `TC-FR09-047` (SEC-04). Output đã nói rõ CAPTURED là case exploratory không có verdict, nhưng chưa nêu việc `TC-FR09-057` bước no-body trả HTTP 500 dù case vẫn thoả oracle "non-2xx, không có trường giảm giá".
 
 ### (5) Student Fix
 
-Tôi đã chụp screenshot cho bốn bug từ khung Failed của `fr09-newman-report.html` (`reports/screenshots/BUG-FR09-001..004`), rồi cập nhật đường dẫn vào bug report. Tôi duyệt payload bốn GitHub Issue (không chứa token/secret; `X-Student-Id: 23120170` được giữ vì là yêu cầu của bài) trước khi tạo issue. Tôi đã tạo bốn issue (#69–#72) và ghi URL vào bug report; `TC-FR09-047` vẫn `INCOMPLETE` cho đến khi có bằng chứng UI. Tôi giữ nguyên output AI gốc, các bổ sung nằm ở phần Student Fix này.
+Đã bổ sung screenshot cho bốn bug từ khung Failed của `fr09-newman-report.html` (`reports/screenshots/BUG-FR09-001..004`) và ghi đường dẫn vào bug report. Tôi duyệt payload bốn GitHub Issue (không chứa token/secret; `X-Student-Id: 23120170` được giữ vì là yêu cầu của bài) trước khi tạo issue. Tôi đã tạo bốn issue (#69–#72) và ghi URL vào bug report; Sau đó bổ sung ảnh UI Checkout cho `TC-FR09-047` (`reports/screenshots/TC-FR09-047-checkout-xss-code.png`); outcome của case trong workbook vẫn là `INCOMPLETE`. Tôi giữ nguyên output AI gốc, các bổ sung nằm ở phần Student Fix này.
 
 ---
 
@@ -430,7 +430,7 @@ Tôi audit đủ 59 dòng (41 VALID, 1 INVALID, 17 INCOMPLETE) trong `test-cases
 
 ### (2) AI Output
 
-_Verbatim, restored on 07/12/2026 from the session transcript. The verdict and reasoning below were written while this section held a condensed summary; re-check them against this text._
+_Verbatim, restored on 07/12/2026 from the session transcript. The reasoning below was re-checked against this text on 07/12/2026._
 
 ```text
 M4 (FR-17 `POST /api/admin/coupons`) đã chạy xong và commit, nhưng chưa đóng. Bạn còn việc screenshot, issue và verdict. Mình chưa push và chưa tạo GitHub Issue nào.
@@ -476,11 +476,11 @@ M4 (FR-17 `POST /api/admin/coupons`) đã chạy xong và commit, nhưng chưa �
 
 ### (4) Reasoning
 
-Tôi đối chiếu với evidence thật: console Newman ghi 65 iteration, 757 request, 762 assertion, 88 failure; `fr17-case-results.json` cho 19 PASS / 28 FAIL / 17 CAPTURED / 1 INCOMPLETE; ba bug report `BUG-FR17-001..003` tồn tại và tổng 13 + 13 + 2 case FAIL khớp 28. Các con số AI báo đều đúng, bug đều bám FR-17 (trường bắt buộc, giá trị hợp lệ) và FR-12/SEC-03, và AI không hạ oracle hay tạo screenshot/issue giả. Tuy vậy entry chưa đạt `VALID` vì lúc bàn giao thiếu screenshot, GitHub Issue URL, UI evidence cho `TC-FR17-052` (SEC-04) và verdict của sinh viên; output cũng chỉ tóm tắt, chưa nói 17 case CAPTURED không phải bug và BUG-FR17-003 liên quan issue #65 đã có từ bài khác.
+Tôi đối chiếu với evidence thật: console Newman ghi 65 iteration, 757 request, 762 assertion, 88 failure; `fr17-case-results.json` cho 19 PASS / 28 FAIL / 17 CAPTURED / 1 INCOMPLETE; ba bug report `BUG-FR17-001..003` tồn tại và tổng 13 + 13 + 2 case FAIL khớp 28. Các con số AI báo đều đúng, bug đều bám FR-17 (trường bắt buộc, giá trị hợp lệ) và FR-12/SEC-03, và AI không hạ oracle hay tạo screenshot/issue giả. Tuy vậy entry chưa đạt `VALID` vì lúc bàn giao thiếu screenshot, GitHub Issue URL, UI evidence cho `TC-FR17-052` (SEC-04) và verdict của sinh viên. Output đã nói rõ CAPTURED là case exploratory không có verdict và BUG-FR17-003 liên quan issue #65 có sẵn.
 
 ### (5) Student Fix
 
-Tôi đã chụp screenshot cho ba bug từ khung Failed của `fr17-newman-report.html` (`reports/screenshots/BUG-FR17-001..003`) và chụp UI danh sách coupon của admin chứa code `<script>alert(1)</script>` cho `TC-FR17-052` (hiển thị như text, không có script chèn thêm, không có hộp thoại). Tôi duyệt payload ba GitHub Issue (không chứa token/secret) trước khi tạo; Tôi đã tạo ba issue (#73–#75) và ghi URL vào bug report; tôi cũng tự chụp ảnh header Postman Console cho FR-17. Tôi chốt verdict Entry #7 là `INCOMPLETE`; các bổ sung nằm ở phần Student Fix, không sửa output AI gốc.
+Đã bổ sung screenshot cho ba bug từ khung Failed của `fr17-newman-report.html` (`reports/screenshots/BUG-FR17-001..003`) và UI danh sách coupon của admin chứa code `<script>alert(1)</script>` cho `TC-FR17-052` (hiển thị như text, không có script chèn thêm, không có hộp thoại). Tôi duyệt payload ba GitHub Issue (không chứa token/secret) trước khi tạo. Tôi đã cho tạo ba issue (#73–#75) và ghi URL vào bug report; ảnh header Postman Console cho FR-17 cũng đã được bổ sung. Tôi chốt verdict Entry #7 là `INCOMPLETE`; các bổ sung nằm ở phần Student Fix, không sửa output AI gốc.
 
 ---
 
@@ -546,12 +546,12 @@ Khi bạn push xong run A và run B, báo mình để mình điền số liệu 
 
 ### (3) Verdict
 
-**`PENDING HUMAN REVIEW`**
+**`INCOMPLETE`**
 
 ### (4) Reasoning
 
-Chưa có — sinh viên chưa đánh giá entry này.
+Tôi đối chiếu output với file trong repo: `suite-summary.json` cho 178 case, 1.955 request, 2.269 assertion, 168 failure, 66 PASS / 76 FAIL / 33 CAPTURED / 3 INCOMPLETE và không lệch case nào so với M2–M4; baseline là 23 + 21 + 19 = 63 case; commit `923e083` chỉ thêm một dòng vào `ci/scope.json`; workflow trùng với `ci/workflow-source.yml`. Output cũng trung thực rằng full suite luôn đỏ, run "all passing" chỉ là mẫu có phạm vi và oracle không bị đổi. Entry chưa đạt `VALID` vì ba điểm: (1) lúc bàn giao chưa push, chưa có URL và screenshot run thật nên phần CI mới chỉ được chạy thử cục bộ (output tự nêu); (2) file `.github/workflows/hw06-api-tests.yml` nằm ngoài `HW06/` được tạo trước khi tôi xác nhận, trái với PLAN (output có nói rõ); (3) tổng 66 PASS gộp cả case exploratory của FR-01, trong khi FR-09/FR-17 tách riêng thành CAPTURED, và output không nêu khác biệt này.
 
 ### (5) Student Fix
 
-Chưa có — verdict, reasoning và student fix là human-only.
+Tôi giữ file workflow và push theo hai bước. Run A (`de25076`) xanh với 63 PASS; run B đỏ đúng một case `TC-FR09-029`, URL và số liệu ghi trong `reports/cicd-report.md`. Run B được kích hoạt bằng một lần push gồm `923e083` và `18a9bcc`, điều này được ghi rõ trong report. Screenshot hai trang run và hai report FR-09 trong artifact đã được lưu vào `reports/screenshots/`. Khi dùng số tổng phải kèm ghi chú về cách đếm exploratory của FR-01 (đã có trong `reports/m5-full-suite-summary.md`). Tôi chốt verdict Entry #8 là `INCOMPLETE`, không sửa output AI gốc.

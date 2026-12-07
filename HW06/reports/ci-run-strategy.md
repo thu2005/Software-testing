@@ -59,3 +59,7 @@ give the first run honestly, and a run with 76 failures does not show "one faili
   the run is repeated — the baseline cases and oracles are not changed.
 - `.github/workflows/hw06-api-tests.yml` is the only file outside `HW06/` (GitHub requirement). It must equal `HW06/ci/workflow-source.yml`.
 - The SUT repository must be public (the checkout uses no token).
+
+## Later update
+
+This strategy was fixed before the sample runs. After the 07/12/2026 manual UI check, `TC-FR01-041` is `FAIL` (`BUG-FR01-008`, issue #76): final totals are 66 PASS / 77 FAIL / 33 CAPTURED / 2 INCOMPLETE, 11 bugs. The figures here are the automated run.

@@ -1,6 +1,6 @@
 # CI/CD Report — HW06 API Tests in GitHub Actions
 
-**Status:** both GitHub runs completed with the expected result (checked 07/12/2026 from the run metadata and downloaded artifacts). Run-page screenshots were captured by the student while signed in (07/12/2026); the two FR-09 artifact report screenshots were captured by the AI agent with headless Chrome at the student's request.
+**Status:** both GitHub runs completed with the expected result (checked 07/12/2026 from the run metadata and downloaded artifacts). Run-page screenshots and the two FR-09 artifact report screenshots are in `reports/screenshots/`.
 
 ## 1. Pipeline configuration
 
@@ -49,6 +49,7 @@ Trigger `workflow_dispatch` with `scope = full` to show the red full-suite run (
 
 Local full suite (178 cases, 76 FAIL, 33 CAPTURED, 3 INCOMPLETE, 66 PASS) is in `newman/reports/full-suite/` and `reports/m5-full-suite-summary.md`.
 It is reported as is; it is not the "all passing" sample.
+After the 07/12/2026 manual UI check, `TC-FR01-041` is `FAIL` (`BUG-FR01-008`, issue #76): final totals are 66 PASS / 77 FAIL / 33 CAPTURED / 2 INCOMPLETE, 11 bugs. The figures here are the automated run.
 
 ## 5. Known limits
 

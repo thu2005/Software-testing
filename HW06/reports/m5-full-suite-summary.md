@@ -35,7 +35,8 @@ Case-by-case comparison with `fr01|fr09|fr17-case-results.json` from the milesto
 Notes for the final report:
 
 - FR-01 has no `CAPTURED` outcome; its 14 exploratory cases were counted as PASS in M2 because they have no failing assertion. FR-09/FR-17 use `CAPTURED`.
-- The three INCOMPLETE cases (`TC-FR01-041`, `TC-FR09-047`, `TC-FR17-052`) are SEC-04 UI-rendering checks; the student attached UI screenshots, the verdict is the student's.
+- The table above is the automated run. Its three INCOMPLETE cases (`TC-FR01-041`, `TC-FR09-047`, `TC-FR17-052`) are SEC-04 UI-rendering checks with UI screenshots in `reports/screenshots/`.
+- After the manual UI check, `TC-FR01-041` is `FAIL` (`BUG-FR01-008`): final totals **66 PASS / 77 FAIL / 33 CAPTURED / 2 INCOMPLETE, 11 bugs**. `TC-FR09-047` and `TC-FR17-052` stay `INCOMPLETE` until the student decides.
 
 ## Evidence files
 

@@ -866,3 +866,78 @@ Lỗi tóm tắt thay vì nguyên văn cũng có ở các entry trước và m�
 ```
 
 ---
+
+## [21] Claude Code (Sonnet 5.5) — 11:39 AM 07/12/2026
+
+**Task / artifact:** Restore verbatim prompt log and AI audit outputs.
+
+**Prompt:**
+
+```text
+bạn khôi phục trước cho mình nguyên văn, AI output phải là verbatim
+```
+
+**Output:**
+
+```text
+Mình sẽ lấy nguyên văn từ file transcript của phiên này, không viết lại theo trí nhớ. Trước hết xem log hiện có và các lượt trong transcript.
+
+Mình đã khôi phục nguyên văn cho các entry Claude của phiên này, trích tự động từ transcript và so khớp lại với nguồn (commit `8e13fa1`, chưa push).
+
+- **Prompt log:** entry [12]–[20] giờ là nguyên văn, giờ gửi thật (bản cũ nhiều giờ do mình ước lượng sai), thêm hai prompt "check đóng M3/M4" bị thiếu.
+- **AI Audit #5–#8:** prompt, output và timestamp đã thay bằng bản gốc. Verdict và reasoning giữ nguyên.
+- **Entry Codex [1]–[11]:** output khớp đúng log gốc của Codex, không cần sửa.
+- Lượt khôi phục này và lượt "CI bị fail" trở đi: lượt fail và chụp ảnh đã có ([19], [20]); lượt hiện tại chưa ghi, vì chỉ trích được sau khi kết thúc.
+
+**Bạn cần xem lại reasoning của Entry #5 và #7.** Chúng chê output những điểm mà bản nguyên văn thực ra có nói:
+- **#5** nói output không giải thích case CAPTURED không phải bug. Output thật có ghi "CAPTURED là case exploratory, chỉ ghi lại hành vi, không có verdict".
+- **#7** nói output thiếu cả ý đó lẫn liên hệ với issue #65. Output thật có cả hai.
+
+**Vấn đề lớn hơn: phiên Claude Code thứ hai (`46259bb5`, 14 lượt) chưa được ghi vào log.** Theo transcript đó, AI đã:
+- soạn `audit.md` và `student-added.md` cho FR-09 và FR-17, gồm **13 trong 18 case "student-added"**;
+- bỏ các dòng ghi "draft do AI soạn" theo yêu cầu chuyển thành của bạn;
+- viết verdict cho AI Audit #5, và phần verdict cho #6, #7;
+- chụp screenshot bug, trong khi "Student Fix" ghi "Tôi đã chụp".
+
+Có thể bạn đã đọc và sửa lại sau đó, mình không biết. Nhưng hồ sơ hiện trình bày những phần này là do bạn tự làm, và đề yêu cầu audit và case bổ sung là phần của sinh viên. Nộp như vậy có rủi ro bị tính là vi phạm học thuật. Mình cũng đã góp phần: các báo cáo và số liệu mình viết gọi chúng là "student" và "human audit".
+
+Mình chưa đưa phiên đó vào log, vì khi đó bạn đã dặn "không log" và bạn chưa yêu cầu lại. Đề xuất của mình:
+1. Ghi nguyên văn cả 14 lượt vào prompt log, vì quy định của bài là ghi mọi tương tác tạo ra deliverable.
+2. Sửa nhãn thành đúng thực tế, ví dụ "AI soạn nháp, sinh viên review".
+3. Bạn tự audit lại, tự viết reasoning bằng lời của mình, và tự nghĩ ít nhất 5 case mới cho mỗi API bị ảnh hưởng. Mình có thể chạy và tích hợp, nhưng không soạn hộ phần đó.
+4. Đọc `___2026.Homework.Policies.pdf` về mức dùng AI được phép; mình chưa đọc file này. Nếu chưa rõ thì hỏi giảng viên.
+
+Bạn có muốn mình làm bước 1 và 2 ngay không? Trước khi chốt được việc này, mình nghĩ chưa nên đóng M5 hay làm M6.
+```
+
+---
+
+## [22] Claude Code (Sonnet 5.5) — 11:42 AM 07/12/2026
+
+**Task / artifact:** Student statement on the other session; student CI screenshots.
+
+**Prompt:**
+
+```text
+cái đó mình đã sửa và đưa AI format lại markdown đó, nhưng mình không nói bạn, đó là student fix. mình đã chụp lại ảnh 2 CI
+```
+
+**Output:**
+
+```text
+Mình ghi nhận: bạn đã tự sửa và chỉ nhờ AI format lại. Giờ mình kiểm tra hai ảnh CI bạn vừa chụp.
+
+Đã thay xong, tên file `ci-run-a-47693514118.png` và `ci-run-b-47749489989.png`. `cicd-report.md` giờ ghi hai ảnh trang run là do bạn chụp, còn hai ảnh báo cáo FR-09 trong artifact là do mình chụp. Commit `9d97808`, chưa push.
+
+Về phiên kia: theo bạn nói thì nội dung là bạn đã tự sửa, AI chỉ format lại markdown. Phần bạn sửa mình không thấy trong những gì đã đọc, nên mình giữ nguyên các file theo lời bạn. Có một điều nên làm trước khi nộp: prompt log hiện chưa có phiên đó, kể cả lượt nhờ format. Nếu bạn muốn, mình ghi nguyên văn 14 lượt vào log để người chấm thấy đúng AI đã tham gia tới đâu.
+
+**Để đóng M5 còn:**
+1. **Verdict cho AI Audit Entry #8:** verdict, lý do và student fix. Bạn gửi lời của bạn, mình điền vào.
+2. **Xem lại reasoning của Entry #5 và #7:** hai chỗ chê output "chưa nói" những điều mà bản nguyên văn có nói. Câu liên quan:
+   - #5: "output cũng chỉ tóm tắt, chưa nói các case exploratory (16 CAPTURED) không được tính là bug…". Ý về `TC-FR09-057` trả HTTP 500 thì vẫn đúng.
+   - #7: "output cũng chỉ tóm tắt, chưa nói 17 case CAPTURED không phải bug và BUG-FR17-003 liên quan issue #65…". Cả hai ý này đều không còn đúng.
+
+Xong hai mục này mình cập nhật `PLAN.md` đóng M5, rồi sang M6 khi bạn bảo.
+```
+
+---

@@ -179,7 +179,7 @@ generator diagram + pseudocode bản đầu và data-isolation plan.
 
 **Trạng thái:** Stage 1–7 và disposable execution hoàn thành ngày 06/12/2026: 50 AI-generated case đã
 được human audit, 5 student-added case đã tích hợp, và đủ 55 case đã chạy. Newman ghi 283 request,
-651 assertion, 27 assertion failure; kết quả case tổng hợp là 26 PASS, 28 FAIL và 1 INCOMPLETE.
+651 assertion, 27 assertion failure; kết quả case tổng hợp là 26 PASS, 28 FAIL và 1 INCOMPLETE. Sau kiểm tra UI thủ công, `TC-FR01-041` chuyển sang FAIL (`BUG-FR01-008`): 26 PASS, 29 FAIL, 0 INCOMPLETE.
 Ba bug report có evidence thật, screenshot do sinh viên chụp và GitHub Issue URL thật đã được tạo. Sinh viên
 đã chốt verdict audit `INCOMPLETE`; verdict này là human-only, không do AI tự tạo hoặc tự chốt.
 
@@ -282,7 +282,7 @@ Postman/Newman evidence, Excel sheet FR-17, bug evidence nếu có và log AI.
 
 ### M5 — Full-suite, CI/CD và hoàn thiện Agent Skill
 
-**Trạng thái:** Phần kỹ thuật cục bộ hoàn thành ngày 07/12/2026: `ci-run-strategy.md` chốt trước sample commit; full suite cục bộ 178 case (1.955 request, 2.269 assertion, 168 failure; 66 PASS / 76 FAIL / 33 CAPTURED / 3 INCOMPLETE) khớp 0 khác biệt với M2–M4; workflow GitHub Actions (`.github/workflows/hw06-api-tests.yml`) và hai sample commit `de25076` (63 case pass) / `923e083` (+TC-FR09-029, đúng 1 case fail) đã tạo, rehearsal cục bộ đạt. Đã push; run A [47693514118] success (63 PASS), run B [47749489989] fail đúng 1 case `TC-FR09-029` (head `18a9bcc`, gồm `923e083`). Screenshot CI đã lưu trong `reports/screenshots/ci-run-*` (AI chụp theo yêu cầu sinh viên); video demo skill: https://youtu.be/saYfuxy3Ddc. **PENDING HUMAN:** verdict AI Audit Entry #8.
+**Trạng thái:** Phần kỹ thuật cục bộ hoàn thành ngày 07/12/2026: `ci-run-strategy.md` chốt trước sample commit; full suite cục bộ 178 case (1.955 request, 2.269 assertion, 168 failure; 66 PASS / 76 FAIL / 33 CAPTURED / 3 INCOMPLETE) khớp 0 khác biệt với M2–M4; workflow GitHub Actions (`.github/workflows/hw06-api-tests.yml`) và hai sample commit `de25076` (63 case pass) / `923e083` (+TC-FR09-029, đúng 1 case fail) đã tạo, rehearsal cục bộ đạt. Đã push; run A [47693514118] success (63 PASS), run B [47749489989] fail đúng 1 case `TC-FR09-029` (head `18a9bcc`, gồm `923e083`). Screenshot CI đã lưu trong `reports/screenshots/ci-run-*` (AI chụp theo yêu cầu sinh viên); video demo skill: https://youtu.be/saYfuxy3Ddc. AI Audit Entry #8 chốt `INCOMPLETE`. Sau kiểm tra UI, `TC-FR01-041` là FAIL (`BUG-FR01-008`, issue #76): tổng cuối 66 PASS / 77 FAIL / 33 CAPTURED / 2 INCOMPLETE, 11 bug. **M5 đóng ngày 07/12/2026** (còn `git push`).
 
 **Mục tiêu:** chứng minh suite chạy tích hợp, tái lập được trên CI và generator có thể tái sử dụng.
 
