@@ -1,0 +1,41 @@
+{
+  "scope": "baseline",
+  "tag": "ci-47693514118",
+  "started": "2026-12-06T19:47:06.992Z",
+  "sutRevision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "database": "created fresh by the SUT at server start (not copied)",
+  "collections": {
+    "fr01": {
+      "cases": 23,
+      "requests": 122,
+      "assertions": 288,
+      "assertionFailures": 0,
+      "outcomes": {
+        "PASS": 23
+      },
+      "newmanExit": 0
+    },
+    "fr09": {
+      "cases": 21,
+      "requests": 323,
+      "assertions": 319,
+      "assertionFailures": 0,
+      "outcomes": {
+        "PASS": 21
+      },
+      "newmanExit": 0
+    },
+    "fr17": {
+      "cases": 19,
+      "requests": 234,
+      "assertions": 255,
+      "assertionFailures": 0,
+      "outcomes": {
+        "PASS": 19
+      },
+      "newmanExit": 0
+    }
+  },
+  "databaseSha256AfterStop": "0BD2033BA03FFB335C4BB1705995B061EE9C3F7D19BA9166F7C2E2B800618282",
+  "finished": "2026-12-06T19:47:18.027Z"
+}

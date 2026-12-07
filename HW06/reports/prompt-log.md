@@ -471,3 +471,47 @@ ok, làm M5 nhé
 ```
 
 ---
+
+## [17] Claude Code (Sonnet 5.5) — 11:32 AM 07/12/2026
+
+**Task / artifact:** M5: check the two GitHub runs and fill CI evidence.
+
+**Prompt:**
+
+```text
+mình thấy ci sau bị fail: 
+
+2 workflow runs
+[HW06] Complete M5 local full suite, CI evidence and skill review
+failed:
+HW06 API Tests
+#2:
+Commit
+18a9bcc
+pushed
+by
+thu2005
+main
+2 minutes ago
+43s
+[HW06] ci: add GitHub Actions workflow and 63-case passing baseline
+completed successfully:
+HW06 API Tests
+#1:
+Commit
+de25076
+pushed
+by
+thu2005
+main
+Today at 02:46
+39s
+```
+
+**Output (summary):**
+
+```text
+Run #2 đỏ đúng như dự kiến, không phải lỗi môi trường: 63 case PASS, chỉ TC-FR09-029 FAIL với 2 assertion (request không có JWT vẫn trả 200 kèm discount, bug #71). Đã điền URL và số liệu hai run vào cicd-report.md, lưu tóm tắt vào reports/ci-evidence/, cập nhật PLAN. Còn screenshot CI và verdict AI Audit Entry #8.
+```
+
+---

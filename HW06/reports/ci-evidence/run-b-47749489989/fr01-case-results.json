@@ -1,0 +1,163 @@
+[
+  {
+    "caseId": "TC-FR01-001",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-006",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-007",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-009",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-017",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-018",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-019",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-021",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-022",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-033",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-035",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-036",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-037",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-042",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-043",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-044",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-045",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-046",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-049",
+    "source": "AI",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-050",
+    "source": "AI",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-052",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-054",
+    "source": "Student",
+    "oracle": "INCOMPLETE",
+    "outcome": "PASS",
+    "failures": []
+  },
+  {
+    "caseId": "TC-FR01-055",
+    "source": "Student",
+    "oracle": "NORMATIVE",
+    "outcome": "PASS",
+    "failures": []
+  }
+]

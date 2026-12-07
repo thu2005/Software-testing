@@ -1,7 +1,6 @@
 # CI/CD Report — HW06 API Tests in GitHub Actions
 
-**Status:** pipeline and commits prepared locally; the two GitHub runs are **PENDING HUMAN** (they need the student's `git push`).
-No run URL, screenshot or timestamp below has been invented.
+**Status:** both GitHub runs completed with the expected result (checked 07/12/2026 from the run metadata and downloaded artifacts). CI screenshots are still **PENDING HUMAN**.
 
 ## 1. Pipeline configuration
 
@@ -26,20 +25,25 @@ No run URL, screenshot or timestamp below has been invented.
 | Difference | — | one added line in `HW06/ci/scope.json` |
 | Expected | 63 PASS, 0 assertion failures | 63 PASS, 1 FAIL (`TC-FR09-029`, 2 failed assertions: no-token request returned 200 with a discount) |
 | Local rehearsal (disposable SUT, not CI evidence) | `ci/evidence/local-baseline-pass/` — 63 PASS, 0 failures | `ci/evidence/local-baseline-plus-one/` — 63 PASS, 1 FAIL |
-| GitHub run URL | **PENDING HUMAN** | **PENDING HUMAN** |
+| GitHub run URL | https://github.com/thu2005/Software-testing/actions/runs/47693514118 | https://github.com/thu2005/Software-testing/actions/runs/47749489989 |
+| Run head commit / start (ICT) | `de25076`, 07/12/2026 02:46 | `18a9bcc` (push containing `923e083`, see below), 07/12/2026 11:28 |
+| Actual CI result | success — 63 PASS, 0 of 862 assertions failed, 679 requests | failure — 63 PASS, 1 FAIL (`TC-FR09-029`), 2 of 876 assertions failed, 694 requests |
 | Screenshot | **PENDING HUMAN** | **PENDING HUMAN** |
-| Downloaded artifact check | **PENDING HUMAN** | **PENDING HUMAN** |
+| Artifact (downloaded with `gh run download`, checked by AI) | `hw06-newman-47693514118`: HTML, console, sanitized JSON per API; header on 679/679 recorded executions | `hw06-newman-47749489989`: same files; header on 694/694 recorded executions |
+| Saved summaries | `reports/ci-evidence/run-a-47693514118/` | `reports/ci-evidence/run-b-47749489989/` |
+
+Run B was triggered by one push of `923e083` together with `18a9bcc`, so GitHub labels it with the head commit `18a9bcc`. Between those two commits the only changes under
+`HW06/api-tests`, `HW06/ci` and `.github` are added local rehearsal files in `ci/evidence/local-baseline-plus-one/`; scope, collections, scripts and workflow are the same as at `923e083`.
+
+Failed assertions in run B: `rejected with non-2xx status` (got 200) and `no documented discount result is returned`.
 
 The failing case in run B is a genuine requirement defect (`BUG-FR09-003`, issue #71): the oracle (SEC-02: a request without a valid JWT must be rejected)
 is unchanged, the pipeline has no `continue-on-error`, and the run is red.
 
-## 3. How the student produces the evidence
+## 3. Remaining student evidence
 
-1. Push the commits up to `de25076` first (`git push origin de25076:main` or push the branch before the B commit), wait for the run, then push `923e083`.
-   Pushing both together triggers only one run (for the head commit).
-2. For each run: open the Actions run page, screenshot the summary and the job log tail (counts), download the artifact and open the HTML report.
-3. Paste the URLs/SHAs and screenshot paths into the table above and into `ci/evidence/`.
-4. Optional: trigger `workflow_dispatch` with `scope = full` to show the honest red full-suite run (expected: FR-01 28 FAIL, FR-09 20 FAIL, FR-17 28 FAIL).
+1. Screenshot each run page (summary and job log counts) and save to `reports/screenshots/`, then fill the Screenshot row above.
+2. Optional: trigger `workflow_dispatch` with `scope = full` to show the red full-suite run (expected: FR-01 28 FAIL, FR-09 20 FAIL, FR-17 28 FAIL).
 
 ## 4. Full-suite reference
 
@@ -48,8 +52,8 @@ It is reported as is; it is not the "all passing" sample.
 
 ## 5. Known limits
 
-- Run A/B were rehearsed on Windows/Node 24; the first GitHub run is also the first Linux/Node 22 execution. An environment-only failure would be fixed in the
-  tooling and re-run, never by changing a case or oracle.
+- Run A/B were rehearsed on Windows/Node 24 and ran on GitHub (Linux, Node 22) with the same outcomes.
+- GitHub reports a Node.js 20 deprecation warning for the `@v4` actions; it does not affect the results.
 - The workflow checks out the SUT repository without a token, so that repository must stay public.
 
 ## 6. Extra runs
