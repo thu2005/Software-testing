@@ -1,3 +1,6 @@
+d628505 | 2026-12-07T12:28:24+07:00 | thu | [HW06] M6: complete prompt log, rebuild PDFs and update status notes
+eb53ed0 | 2026-12-07T12:26:24+07:00 | thu | [HW06] Record all-pass and one-fail CI runs; SEC-04 UI verdicts
+46a9ac3 | 2026-12-07T12:16:42+07:00 | thu | [HW06] Refresh git commit log
 be237fd | 2026-12-07T12:16:41+07:00 | thu | [HW06] Vietnamese reports, AI critique and updated CI sample description
 1cd5513 | 2026-12-07T12:15:13+07:00 | thu | [HW06] ci: disable the blank-name fix so TC-FR01-008 fails
 3460f37 | 2026-12-07T12:15:13+07:00 | thu | [HW06] ci: run all 178 cases on a fixed copy of the SUT (all passing)
