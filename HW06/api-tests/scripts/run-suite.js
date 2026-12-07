@@ -3,9 +3,11 @@
 // starts the fixture helper, runs the FR-01 / FR-09 / FR-17 Newman collections, stops everything and writes
 // console + HTML + sanitized evidence and a per-case result matrix.
 //
-//   node run-suite.js --sut <SUT repo root> --scope full|baseline --out <dir> [--tag name] [--newman <dir>]
+//   node run-suite.js --sut <SUT repo root> --scope full|fixed|baseline --out <dir> [--tag name] [--newman <dir>]
 //
 // scope=full      every reviewed case (FR-01 external adapters are executed first), compared with M2-M4 results
+// scope=fixed     every reviewed case against the disposable SUT copy with the bug fixes enabled in ci/sut-fixes.json;
+//                 the three UI-rendering gates are not automated (those cases stay INCOMPLETE). Any FAIL => exit 1.
 // scope=baseline  the case ids listed in ci/scope.json (cases that passed in the full run)
 // Never touches the original SUT working copy: it is only read (copied without database.sqlite).
 const fs = require("fs");
@@ -21,7 +23,8 @@ const tag = arg("tag", `${scope}-${Date.now()}`);
 const sutRoot = path.resolve(arg("sut", path.join(hw, "../../CSC13003-eshop")));
 const outDir = path.resolve(arg("out", path.join(hw, "newman/reports/full-suite")));
 const newmanDir = path.resolve(arg("newman", path.join(hw, ".runtime/newman")));
-if (!["full", "baseline"].includes(scope)) throw new Error("--scope must be full or baseline");
+if (!["full", "fixed", "baseline"].includes(scope)) throw new Error("--scope must be full, fixed or baseline");
+const UI_ONLY = ["TC-FR01-041", "TC-FR09-047", "TC-FR17-052"];
 
 const ws = path.join(hw, ".runtime", `sut-${tag}`);
 const privateDir = path.join(ws, "private");
@@ -84,6 +87,14 @@ async function stopAll() {
 function selectCases(def) {
   const all = JSON.parse(fs.readFileSync(path.join(hw, "api-tests/data", def.data), "utf8"));
   if (scope === "full") return all;
+  if (scope === "fixed") {
+    // Drop only the "UI evidence pending" gate; every API request and assertion of these cases still runs.
+    return all.map((c) => {
+      if (!UI_ONLY.includes(c._id)) return c;
+      if (def.key === "fr01") return { ...c, harness: { ...c.harness, externalChecks: [] } };
+      return { ...c, exec: { ...c.exec, uiPending: false } };
+    });
+  }
   const wanted = JSON.parse(fs.readFileSync(path.join(hw, "ci/scope.json"), "utf8")).baseline[def.key] || [];
   const byId = new Map(all.map((c) => [c._id, c]));
   return wanted.map((id) => { if (!byId.has(id)) throw new Error(`scope.json lists unknown case ${id}`); return byId.get(id); });
@@ -132,11 +143,11 @@ function evaluate(def, rows, raw, externalDir) {
     if (def.key === "fr01") {
       const ext = FR01_EXTERNAL.includes(c._id) ? externalPassed(c._id, externalDir) : { passed: null };
       const pendingUi = c._id === "TC-FR01-041";
-      const failed = (failures.length > 0 && !pendingUi) || ext.passed === false;
-      outcome = pendingUi ? "INCOMPLETE" : failed ? "FAIL" : "PASS";
+      const failed = (failures.length > 0 && !(pendingUi && scope !== "fixed")) || ext.passed === false;
+      outcome = pendingUi && !(scope === "fixed" && failed) ? "INCOMPLETE" : failed ? "FAIL" : "PASS";
     } else {
       const real = failures.filter((f) => !f.test.includes("pending human UI verification"));
-      outcome = real.length ? "FAIL" : c.exec?.uiPending ? "INCOMPLETE" : c.oracle !== "NORMATIVE" ? "CAPTURED" : "PASS";
+      outcome = real.length ? "FAIL" : c.exec?.uiPending || UI_ONLY.includes(c._id) ? "INCOMPLETE" : c.oracle !== "NORMATIVE" ? "CAPTURED" : "PASS";
     }
     return { caseId: c._id, source: c.source, oracle: c.oracle, outcome, failures };
   });
@@ -155,9 +166,15 @@ function sanitize(def, rows, raw) {
   console.log(`HW06 suite: scope=${scope} tag=${tag} sut=${sutRoot}`);
   prepareWorkspace();
   const creds = seedCredentials();
+  let fixes = null;
+  if (scope === "fixed") {
+    fixes = JSON.parse(fs.readFileSync(path.join(hw, "ci/sut-fixes.json"), "utf8")).enabled;
+    require(path.join(hw, "ci/sut-fixes.js")).applyFixes(backend, fixes);
+  }
   const envFile = writeEnv(creds);
   let exitCode = 0;
   const summary = { scope, tag, started: new Date().toISOString(), sutRevision: null, database: "created fresh by the SUT at server start (not copied)", collections: {} };
+  if (fixes) Object.assign(summary, { sutFixesApplied: fixes, uiChecksNotAutomated: UI_ONLY, failedCases: [] });
   try {
     const rev = spawnSync("git", ["-C", sutRoot, "rev-parse", "HEAD"], { encoding: "utf8" });
     summary.sutRevision = rev.status === 0 ? rev.stdout.trim() : "unknown";
@@ -166,7 +183,7 @@ function sanitize(def, rows, raw) {
     startProcess("helper", [path.join(__dirname, "fr09-fixture-helper.js"), backend, "3100", path.join(privateDir, "records.jsonl")], hw);
     await waitFor("http://127.0.0.1:3100/health", "fixture helper");
     const externalDir = path.join(outDir, "fr01", "external");
-    if (scope === "full") runExternalFr01(creds, externalDir);
+    if (scope !== "baseline") runExternalFr01(creds, externalDir);
     for (const def of COLLECTIONS) {
       const cases = selectCases(def);
       if (!cases.length) continue;
@@ -184,6 +201,11 @@ function sanitize(def, rows, raw) {
       }
       summary.collections[def.key] = entry;
       if (exit !== 0) exitCode = 1;
+      if (scope === "fixed") {
+        const failed = results.filter((r) => r.outcome === "FAIL").map((r) => r.caseId);
+        summary.failedCases.push(...failed);
+        if (failed.length) exitCode = 1;
+      }
     }
   } finally {
     await stopAll();

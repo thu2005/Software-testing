@@ -13,10 +13,10 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: "baseline = case ids in HW06/ci/scope.json; full = every reviewed case (red by design: real defects)"
+        description: "fixed = all cases on the SUT copy with ci/sut-fixes.json applied; full = all cases on the original SUT (red: real defects); baseline = ci/scope.json"
         type: choice
-        options: [baseline, full]
-        default: baseline
+        options: [fixed, full, baseline]
+        default: fixed
 
 permissions:
   contents: read
@@ -26,7 +26,7 @@ env:
   # the database is created fresh by the job when the server starts.
   SUT_REPOSITORY: thu2005/CSC13003_eshop
   SUT_REF: 85af3ba875c88283615e22cb108f13e2fccaf0e9
-  SCOPE: ${{ github.event.inputs.scope || 'baseline' }}
+  SCOPE: ${{ github.event.inputs.scope || 'fixed' }}
 
 jobs:
   api-tests:
@@ -68,7 +68,7 @@ jobs:
             echo '### HW06 API tests' >> "$GITHUB_STEP_SUMMARY"
             echo "scope: $SCOPE, commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
             echo '```json' >> "$GITHUB_STEP_SUMMARY"
-            node -e "const s=require('./HW06/ci/artifacts/suite-summary.json');console.log(JSON.stringify(s.collections,null,2))" >> "$GITHUB_STEP_SUMMARY"
+            node -e "const s=require('./HW06/ci/artifacts/suite-summary.json');console.log(JSON.stringify({collections:s.collections,sutFixesApplied:s.sutFixesApplied,uiChecksNotAutomated:s.uiChecksNotAutomated,failedCases:s.failedCases},null,2))" >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
 
