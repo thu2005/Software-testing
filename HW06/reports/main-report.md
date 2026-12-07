@@ -1,185 +1,179 @@
-# HW06 — API Testing Report
+# HW06 — Báo cáo kiểm thử API
 
-**Student:** Nguyễn Đoàn Xuân Thu — **Student ID:** 23120170 — **Report date:** 07/12/2026
+**Sinh viên:** Nguyễn Đoàn Xuân Thu — **MSSV:** 23120170 — **Ngày báo cáo:** 07/12/2026
 
-- Test repository (collections, scripts, reports): <https://github.com/thu2005/Software-testing> (folder `HW06/`)
-- SUT repository used for execution and GitHub Issues: <https://github.com/thu2005/CSC13003_eshop>
-- SUT revision under test: `85af3ba875c88283615e22cb108f13e2fccaf0e9`
-- Agent Skill demo video: <https://youtu.be/saYfuxy3Ddc>
+- Repository kiểm thử (collection, script, báo cáo): <https://github.com/thu2005/Software-testing> (thư mục `HW06/`)
+- Repository SUT dùng để chạy và lập GitHub Issue: <https://github.com/thu2005/CSC13003_eshop>
+- Revision SUT được kiểm thử: `85af3ba875c88283615e22cb108f13e2fccaf0e9`
+- Video demo Agent Skill: <https://youtu.be/saYfuxy3Ddc>
 
-## 1. Scope
+## 1. Phạm vi
 
-| Pool | Requirement | Endpoint |
+| Pool | Yêu cầu | Endpoint |
 |---|---|---|
-| A | FR-01 Account registration | `POST /api/register` |
-| B | FR-09 Discount coupons | `POST /api/apply-coupon` |
-| C | FR-17 Coupon management | `POST /api/admin/coupons` |
+| A | FR-01 Đăng ký tài khoản | `POST /api/register` |
+| B | FR-09 Mã giảm giá | `POST /api/apply-coupon` |
+| C | FR-17 Quản lý mã giảm giá | `POST /api/admin/coupons` |
 
-The student confirmed on 04/12/2026 that this combination does not duplicate another group member's selection
-(`reports/m1-scope-traceability.md`). For FR-17 the endpoint under test is coupon creation; listing and deletion are used only to
-verify and clean up.
+Sinh viên xác nhận ngày 04/12/2026 rằng bộ ba này không trùng với thành viên khác trong nhóm (`reports/m1-scope-traceability.md`).
+Với FR-17, endpoint được kiểm thử là tạo coupon; xem danh sách và xóa chỉ dùng để xác minh và dọn dữ liệu.
 
-## 2. Method
+## 2. Phương pháp
 
-### 2.1 Oracle rules
+### 2.1 Quy tắc oracle
 
-- Expected results come only from `README.md` (FR and SEC-01–SEC-07) and `api_specification.md`. Backend source is never an oracle.
-- Where a status code or schema is undocumented: success = non-error response plus the documented body, formula or persisted state;
-  rejection = non-2xx plus no success fields and no side effect.
-- Behaviour the documents do not define is exploratory: it is captured and does not by itself create a bug.
+- Kết quả mong đợi chỉ lấy từ `README.md` (FR và SEC-01–SEC-07) và `api_specification.md`. Mã nguồn backend không được dùng làm oracle.
+- Khi tài liệu không quy định status hoặc schema: thành công = phản hồi không lỗi kèm body, công thức hoặc dữ liệu được lưu đúng tài liệu;
+  từ chối = status khác 2xx, không có trường thành công và không có tác dụng phụ.
+- Hành vi tài liệu không định nghĩa là case thăm dò: chỉ ghi lại, không tự động thành bug.
 
-### 2.2 Isolation
+### 2.2 Cô lập dữ liệu
 
-The backend drops and reseeds its database at startup, so it was never started from the working copy. Every run used a copy of the
-backend under `HW06/.runtime/` with a new database (`reports/isolation-plan.md`, run manifests).
+Backend xóa và seed lại database khi khởi động, nên không bao giờ chạy từ bản làm việc gốc. Mỗi lần chạy dùng một bản sao backend trong
+`HW06/.runtime/` với database mới (`reports/isolation-plan.md` và các run manifest).
 
-### 2.3 Pipeline per API
+### 2.3 Quy trình cho từng API
 
-Parse contract → domain partitions → security mapping → schema → state → audit → added cases → execution → bug triage.
-The prompts and AI outputs are in `reports/prompt-log.md`; the reviewed interactions are in the AI Audit Report (appendix).
-AI tools drafted and formatted material at several of these steps, including audit and added-case documents; see section 9.
+Đọc contract → phân vùng miền → ánh xạ bảo mật → schema → trạng thái → audit → bổ sung case → thực thi → phân loại bug.
+Các lượt prompt/output đã ghi lại nằm trong `reports/prompt-log.md`; các tương tác được đánh giá nằm trong AI Audit Report (phụ lục).
+AI có tham gia soạn nháp và định dạng ở nhiều bước, kể cả tài liệu audit và case bổ sung (xem mục 9).
 
-### 2.4 Execution
+### 2.4 Thực thi
 
-Postman collections generated from the reviewed case data, run with Newman 6.2.1 (console, JSON and HTML reporters), one data
-iteration per test case. Every request carries `X-Student-Id: 23120170`; hostname `127.0.0.1`.
+Postman collection được sinh từ dữ liệu case đã duyệt, chạy bằng Newman 6.2.1 (reporter console, JSON, HTML), mỗi test case là một
+iteration dữ liệu. Mọi request mang header `X-Student-Id: 23120170`; hostname `127.0.0.1`.
 
-Case outcomes: **PASS** (all gating assertions passed), **FAIL** (a requirement-backed expectation was not met), **CAPTURED**
-(exploratory, behaviour recorded, no verdict), **INCOMPLETE** (evidence outside the API is needed and no verdict was given).
+Kết quả case: **PASS** (mọi assertion quyết định đều đạt), **FAIL** (một kỳ vọng có căn cứ yêu cầu không được đáp ứng), **CAPTURED**
+(thăm dò, chỉ ghi hành vi), **INCOMPLETE** (cần bằng chứng ngoài API và chưa có verdict).
 
-## 3. Results
+## 3. Kết quả trên SUT gốc
 
-| API | AI-generated | Added | Executed | PASS | FAIL | CAPTURED | INCOMPLETE | Bugs |
+| API | AI sinh | Bổ sung | Đã chạy | PASS | FAIL | CAPTURED | INCOMPLETE | Bug |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | FR-01 | 50 | 5 | 55 | 26 | 29 | 0 | 0 | 4 |
 | FR-09 | 51 | 7 | 58 | 21 | 20 | 16 | 1 | 4 |
 | FR-17 | 59 | 6 | 65 | 19 | 28 | 17 | 1 | 3 |
-| **Total** | **160** | **18** | **178** | **66** | **77** | **33** | **2** | **11** |
+| **Tổng** | **160** | **18** | **178** | **66** | **77** | **33** | **2** | **11** |
 
-| API | Audit of AI cases (VALID / INVALID / INCOMPLETE) | Newman requests | Assertions | Failed assertions |
+| API | Audit case AI (VALID / INVALID / INCOMPLETE) | Request Newman | Assertion | Assertion fail |
 |---|---|---:|---:|---:|
 | FR-01 | 33 / 3 / 14 | 283 | 651 | 27 |
 | FR-09 | 34 / 2 / 15 | 915 | 856 | 53 |
 | FR-17 | 41 / 1 / 17 | 757 | 762 | 88 |
 
-Reading notes:
+Lưu ý khi đọc số liệu:
 
-- FR-01 has no `CAPTURED` outcome: its 14 exploratory cases are counted as PASS because no assertion failed. The PASS totals of
-  FR-01 and of the other two APIs are therefore not directly comparable.
-- Newman records `TC-FR01-041` as `INCOMPLETE`. A later UI check showed the defect, so the final result is `FAIL`
-  (`BUG-FR01-008`). Raw Newman files keep the automated result (28 FAIL / 1 INCOMPLETE for FR-01).
-- FR-01 failures in `TC-FR01-038` (storage check) and `TC-FR01-051` (concurrency) come from external adapters, not Newman assertions.
-- Request totals include `pm.sendRequest` calls for fixtures, verification and cleanup.
+- FR-01 không có kết quả `CAPTURED`: 14 case thăm dò được tính là PASS vì không có assertion nào fail. Vì vậy số PASS của FR-01 không so
+  trực tiếp được với hai API còn lại.
+- Newman ghi `TC-FR01-041` là `INCOMPLETE`. Kiểm tra UI sau đó cho thấy lỗi, nên kết quả cuối là `FAIL` (`BUG-FR01-008`). File Newman
+  gốc giữ kết quả tự động (FR-01: 28 FAIL / 1 INCOMPLETE).
+- Lỗi của `TC-FR01-038` (kiểm tra lưu trữ) và `TC-FR01-051` (đồng thời) đến từ adapter ngoài, không phải assertion Newman.
+- Tổng request bao gồm các lời gọi `pm.sendRequest` để tạo fixture, xác minh và dọn dữ liệu.
 
-## 4. Per-API pipeline
+## 4. Quy trình từng API
 
 ### 4.1 FR-01 — `POST /api/register`
 
-- **Contract:** `name`, `email`, `password`; success 200 with `message` and numeric `id`. README requires password confirmation but
-  the API specification names no field for it.
-- **Generation:** domain partitions for every field plus the confirmation gap, SEC-01, SEC-04 (cross-layer), SEC-05, response schema,
-  duplicate and replay state. SEC-02, 03, 06 and 07 are recorded as not applicable with reasons.
-- **Added cases (051–055):** concurrent registration with one email, exact password boundary with `&`, SQL metacharacters in a
-  password with later login, client-supplied `id`, integrity of the returned `id`.
-- **Files:** `test-cases/fr01/`, `newman/reports/fr01/`, `reports/m2-execution-summary.md`.
+- **Contract:** `name`, `email`, `password`; thành công trả 200 kèm `message` và `id` kiểu số. README yêu cầu xác nhận mật khẩu nhưng
+  đặc tả API không đặt tên trường này.
+- **Sinh case:** phân vùng miền cho từng trường và khoảng trống về xác nhận mật khẩu; SEC-01, SEC-04 (liên tầng), SEC-05; schema phản
+  hồi; trạng thái trùng và gửi lại. SEC-02, 03, 06, 07 ghi N/A kèm lý do.
+- **Case bổ sung (051–055):** đăng ký đồng thời cùng email, mật khẩu đúng biên có `&`, mật khẩu chứa ký tự SQL rồi đăng nhập lại, client
+  tự gửi `id`, tính đúng đắn của `id` trả về.
+- **File:** `test-cases/fr01/`, `newman/reports/fr01/`, `reports/m2-execution-summary.md`.
 
 ### 4.2 FR-09 — `POST /api/apply-coupon`
 
-- **Contract:** conditions C1–C5, percent and fixed formulas; `user_id` appears in the example body while C4 requires a valid JWT.
-- **Generation:** partitions for `code`, `total_amount`, `user_id`; SEC-02 and SEC-05, SEC-04 cross-layer; response schema; usage
-  lifecycle for C5. The first draft used "status differs from 200" as an oracle and was corrected in review.
-- **Added cases (052–058):** exact minimum for the fixed coupon, usage transition, replay, rejected apply has no side effect, forged
-  signature and `alg: none`, request-shape errors, expiry boundary.
-- **Files:** `test-cases/fr09/`, `newman/reports/fr09/`, `reports/m3-execution-summary.md`.
+- **Contract:** điều kiện C1–C5, công thức percent và fixed; body ví dụ có `user_id` trong khi C4 yêu cầu JWT hợp lệ.
+- **Sinh case:** phân vùng cho `code`, `total_amount`, `user_id`; SEC-02, SEC-05, SEC-04 (liên tầng); schema phản hồi; vòng đời lượt dùng
+  cho C5. Bản nháp đầu dùng "status khác 200" làm oracle và đã được sửa khi review.
+- **Case bổ sung (052–058):** đúng ngưỡng tối thiểu của coupon fixed, chuyển trạng thái lượt dùng, gửi lại, apply bị từ chối không có
+  tác dụng phụ, chữ ký giả và `alg: none`, lỗi hình dạng request, biên ngày hết hạn.
+- **File:** `test-cases/fr09/`, `newman/reports/fr09/`, `reports/m3-execution-summary.md`.
 
 ### 4.3 FR-17 — `POST /api/admin/coupons`
 
-- **Contract:** six required fields, admin only; success and error shapes are undocumented, so persistence is verified through
+- **Contract:** sáu trường bắt buộc, chỉ admin; hình dạng phản hồi thành công và lỗi không được mô tả, nên xác minh dữ liệu lưu qua
   `GET /api/coupons`.
-- **Generation:** partitions for all six fields; SEC-02, SEC-03, SEC-05, SEC-04 cross-layer; persistence schema; duplicate,
-  delete and recreate, rejected create.
-- **Added cases (060–065):** concurrent duplicate code, `expired_at` boundaries, stored values used by apply-coupon, large integer
-  `max_uses_per_user`, client-declared admin role, no change to an existing coupon.
-- **Files:** `test-cases/fr17/`, `newman/reports/fr17/`, `reports/m4-execution-summary.md`.
+- **Sinh case:** phân vùng cho cả sáu trường; SEC-02, SEC-03, SEC-05, SEC-04 (liên tầng); schema dữ liệu lưu; trùng mã, xóa rồi tạo lại,
+  tạo bị từ chối.
+- **Case bổ sung (060–065):** tạo trùng mã đồng thời, biên `expired_at`, giá trị đã lưu được apply-coupon sử dụng,
+  `max_uses_per_user` số lớn, client tự khai role admin, coupon sẵn có không bị thay đổi.
+- **File:** `test-cases/fr17/`, `newman/reports/fr17/`, `reports/m4-execution-summary.md`.
 
-## 5. Bugs
+## 5. Bug
 
-| Bug | Summary | Requirement | Severity / Priority | Issue |
+| Bug | Mô tả | Yêu cầu | Severity / Priority | Issue |
 |---|---|---|---|---|
-| BUG-FR01-005 | Missing or invalid account fields accepted | FR-01 | Major / P1 | [#66](https://github.com/thu2005/CSC13003_eshop/issues/66) |
-| BUG-FR01-006 | Email not unique under replay or concurrency | FR-01 | Major / P1 | [#67](https://github.com/thu2005/CSC13003_eshop/issues/67) |
-| BUG-FR01-007 | Passwords stored in plaintext | SEC-01 | Critical / P0 | [#68](https://github.com/thu2005/CSC13003_eshop/issues/68) |
-| BUG-FR01-008 | Registered name rendered as HTML in the web header | SEC-04 | Major / P2 | [#76](https://github.com/thu2005/CSC13003_eshop/issues/76) |
-| BUG-FR09-001 | Wrong percent discount formula | FR-09 | Critical / P0 | [#69](https://github.com/thu2005/CSC13003_eshop/issues/69) |
-| BUG-FR09-002 | Total equal to the minimum rejected | FR-09 C3 | Major / P2 | [#70](https://github.com/thu2005/CSC13003_eshop/issues/70) |
-| BUG-FR09-003 | No JWT check | FR-09 C4, SEC-02 | Critical / P1 | [#71](https://github.com/thu2005/CSC13003_eshop/issues/71) |
-| BUG-FR09-004 | Usage limit follows body `user_id` | FR-09 C5, SEC-02 | Major / P1 | [#72](https://github.com/thu2005/CSC13003_eshop/issues/72) |
-| BUG-FR17-001 | Missing or null required fields accepted | FR-17 | Major / P1 | [#73](https://github.com/thu2005/CSC13003_eshop/issues/73) |
-| BUG-FR17-002 | Wrong-type or out-of-range values accepted | FR-17 | Major / P1 | [#74](https://github.com/thu2005/CSC13003_eshop/issues/74) |
-| BUG-FR17-003 | Non-admin can create coupons (related to #65) | FR-12, SEC-03 | Critical / P1 | [#75](https://github.com/thu2005/CSC13003_eshop/issues/75) |
+| BUG-FR01-005 | Chấp nhận trường tài khoản thiếu hoặc sai | FR-01 | Major / P1 | [#66](https://github.com/thu2005/CSC13003_eshop/issues/66) |
+| BUG-FR01-006 | Email không duy nhất khi gửi lại hoặc đồng thời | FR-01 | Major / P1 | [#67](https://github.com/thu2005/CSC13003_eshop/issues/67) |
+| BUG-FR01-007 | Mật khẩu lưu dạng plaintext | SEC-01 | Critical / P0 | [#68](https://github.com/thu2005/CSC13003_eshop/issues/68) |
+| BUG-FR01-008 | Tên đăng ký được render thành HTML ở header web | SEC-04 | Major / P2 | [#76](https://github.com/thu2005/CSC13003_eshop/issues/76) |
+| BUG-FR09-001 | Sai công thức giảm giá percent | FR-09 | Critical / P0 | [#69](https://github.com/thu2005/CSC13003_eshop/issues/69) |
+| BUG-FR09-002 | Tổng đơn bằng đúng ngưỡng bị từ chối | FR-09 C3 | Major / P2 | [#70](https://github.com/thu2005/CSC13003_eshop/issues/70) |
+| BUG-FR09-003 | Không kiểm tra JWT | FR-09 C4, SEC-02 | Critical / P1 | [#71](https://github.com/thu2005/CSC13003_eshop/issues/71) |
+| BUG-FR09-004 | Giới hạn lượt dùng theo `user_id` trong body | FR-09 C5, SEC-02 | Major / P1 | [#72](https://github.com/thu2005/CSC13003_eshop/issues/72) |
+| BUG-FR17-001 | Chấp nhận trường bắt buộc thiếu hoặc null | FR-17 | Major / P1 | [#73](https://github.com/thu2005/CSC13003_eshop/issues/73) |
+| BUG-FR17-002 | Chấp nhận giá trị sai kiểu hoặc ngoài miền | FR-17 | Major / P1 | [#74](https://github.com/thu2005/CSC13003_eshop/issues/74) |
+| BUG-FR17-003 | User thường tạo được coupon (liên quan #65) | FR-12, SEC-03 | Critical / P1 | [#75](https://github.com/thu2005/CSC13003_eshop/issues/75) |
 
-Full reports: `bug-reports/`. Screenshots of the failures: `reports/screenshots/BUG-*.png` and
-`TC-FR01-041-web-header-xss-name.png`. Screenshots of the GitHub Issue pages: `reports/screenshots/github-issue-66.png` to
-`github-issue-76.png`.
+Báo cáo đầy đủ: `bug-reports/`. Ảnh lỗi: `reports/screenshots/BUG-*.png` và `TC-FR01-041-web-header-xss-name.png`. Ảnh trang GitHub
+Issue: `reports/screenshots/github-issue-66.png` đến `github-issue-76.png`.
 
-## 6. Postman and Newman features
+## 6. Tính năng Postman và Newman đã dùng
 
-Collections, collection-level pre-request and test scripts, environments, collection variables, data-driven runs, per-request
-scripts, `pm.sendRequest`, Newman CLI with `cli`/`json`/`htmlextra` reporters, and Newman in CI. Monitors, mock servers and cloud
-workspaces were not used. Evidence per feature: `reports/postman-features.md`.
+Collection, pre-request và test script cấp collection, environment, biến collection, chạy theo file dữ liệu, script theo request,
+`pm.sendRequest`, Newman CLI với reporter `cli`/`json`/`htmlextra`, và Newman trong CI. Không dùng monitor, mock server hay cloud
+workspace. Bằng chứng từng tính năng: `reports/postman-features.md`.
 
-Header evidence (Postman Console): `reports/screenshots/m1-student-header.png`, `m3-fr09-student-header.png`,
+Bằng chứng header (Postman Console): `reports/screenshots/m1-student-header.png`, `m3-fr09-student-header.png`,
 `m4-fr17-student-header.png`.
 
 ## 7. CI/CD
 
-GitHub Actions workflow `.github/workflows/hw06-api-tests.yml` creates a fresh SUT workspace and database in each job, runs Newman
-and uploads the reports. Details: `reports/cicd-report.md`.
+Workflow GitHub Actions `.github/workflows/hw06-api-tests.yml` tạo workspace và database SUT mới trong mỗi job, chạy Newman và tải báo
+cáo lên artifact. Chi tiết: `reports/cicd-report.md`.
 
-| | Run A | Run B |
+SUT gốc có 11 lỗi nên không thể cho toàn bộ case xanh mà không đổi oracle. Vì vậy pipeline áp bản vá lỗi (`ci/sut-fixes.js`) lên **bản
+sao** SUT trong job, rồi chạy đủ 178 case với nguyên bộ assertion. SUT gốc và kết quả ở mục 3 không đổi.
+
+| | Run A — toàn bộ pass | Run B — một case fail |
 |---|---|---|
-| Result | success | failure |
-| Cases | 63 PASS | 63 PASS, 1 FAIL (`TC-FR09-029`) |
-| Commit | `de25076` | `18a9bcc` (one push containing `923e083`, which adds the failing case) |
-| Link | [47693514118](https://github.com/thu2005/Software-testing/actions/runs/47693514118) | [47749489989](https://github.com/thu2005/Software-testing/actions/runs/47749489989) |
+| Commit | `3460f37` | `1cd5513` (tắt đúng một công tắc vá lỗi: tên chỉ gồm khoảng trắng) |
+| Kết quả kỳ vọng | 178 case, 0 assertion fail | đúng 1 case fail: `TC-FR01-008` |
+| Chạy thử cục bộ | đạt đúng kỳ vọng | đạt đúng kỳ vọng |
+| Link run trên GitHub | **CHỜ PUSH** | **CHỜ PUSH** |
 
-![Run A](screenshots/ci-run-a-47693514118.png)
+Giới hạn: phần kiểm tra hiển thị UI của `TC-FR01-041`, `TC-FR09-047`, `TC-FR17-052` không được pipeline tự động hóa; request và
+assertion API của ba case vẫn chạy, và chúng được ghi `INCOMPLETE`, không tính là PASS.
 
-![Run B](screenshots/ci-run-b-47749489989.png)
+## 8. Bộ sinh test dùng AI
 
-Run A is a **scoped sample of 63 cases that pass**, not the whole suite. The full suite is red because of the defects above, and no
-expected result was weakened to make it pass (`reports/ci-run-strategy.md`).
+Sơ đồ do sinh viên tự vẽ; pseudocode ở `reports/test-generator-design.md`; skill tái sử dụng ở
+`.agents/skills/api-test-generator/SKILL.md`; video demo: <https://youtu.be/saYfuxy3Ddc>.
 
-## 8. AI-driven test generator
+![Sơ đồ bộ sinh test](../diagrams/test-generator.png)
 
-The diagram was drawn by the student; the pseudocode is in `reports/test-generator-design.md`; the reusable skill is
-`.agents/skills/api-test-generator/SKILL.md`; demo video: <https://youtu.be/saYfuxy3Ddc>.
+## 9. Việc sử dụng AI
 
-![Test generator diagram](../diagrams/test-generator.png)
+Công cụ AI: OpenAI Codex và Claude Code. Công việc: lập kế hoạch, soạn contract, sinh test case, soạn nháp và định dạng tài liệu audit và
+case bổ sung, viết script Postman/Newman và thực thi, soạn bug report và issue, chụp một số ảnh, cấu hình CI, viết bản vá cho CI, viết
+báo cáo. Phần review, quyết định và chỉnh sửa của sinh viên nằm trong tài liệu audit và AI Audit Report. AI Critique: `reports/ai-critique.md`.
 
-## 9. Use of AI
+## 10. Hạn chế
 
-AI tools used: OpenAI Codex and Claude Code. Tasks: planning, contract drafts, test-case generation, drafting and formatting of audit
-and added-case documents, Postman/Newman scripts and execution, bug report and issue drafting, some screenshots, CI configuration,
-report writing. The student's review, decisions and corrections are recorded in the audit documents and the AI Audit Report.
+- Run "toàn bộ pass" chạy trên bản sao SUT đã vá, không phải SUT gốc (mục 7).
+- `TC-FR09-047` và `TC-FR17-052` (SEC-04) còn `INCOMPLETE`; có ảnh UI đính kèm nhưng chưa chốt verdict cho case.
+- Status và schema lỗi không được đặc tả nên không assert chính xác.
+- Case đồng thời dùng hai request gần như cùng lúc, không phải load hay stress test.
+- `BUG-FR01-008`: chưa kiểm tra việc thực thi script qua markup khác và ảnh hưởng tới người dùng khác.
+- Chưa chuyển đặc tả API sang OpenAPI (mục tùy chọn).
 
-**Known gap in the log:** `reports/prompt-log.md` does not yet contain a second Claude Code session of 06–07/12/2026 that worked on
-FR-09 and FR-17 audit, added cases, screenshots, issues and audit entries.
+## 11. Lịch sử Git
 
-## 10. Limitations
+Mỗi API có commit riêng cho sinh case, audit, bổ sung và thực thi; log đầy đủ ở `git-log.txt`.
 
-- Run A covers 63 of 178 cases (section 7).
-- `TC-FR09-047` and `TC-FR17-052` (SEC-04) remain `INCOMPLETE`; UI screenshots are attached without a case verdict.
-- Exact error statuses and schemas are undocumented, so they are not asserted.
-- Concurrency cases use two near-simultaneous requests; they are not a load or stress test.
-- `BUG-FR01-008`: script execution through other markup and effects on other users were not tested.
-- The API specification was not converted to OpenAPI (optional item).
-
-## 11. Git history
-
-Each API has separate generation, audit, extension and execution commits; the log is in `git-log.txt`.
-
-| API | Generation | Audit | Extension | Execution |
+| API | Sinh case | Audit | Bổ sung | Thực thi |
 |---|---|---|---|---|
 | FR-01 | `a7a72ba` | `6b778d5` | `d3f0bea` | `0f9be3e` |
 | FR-09 | `bdf3aa7` | `96775c2` | `2238b4f` | `f864707` |

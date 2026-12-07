@@ -63,3 +63,9 @@ give the first run honestly, and a run with 76 failures does not show "one faili
 ## Later update
 
 This strategy was fixed before the sample runs. After the 07/12/2026 manual UI check, `TC-FR01-041` is `FAIL` (`BUG-FR01-008`, issue #76): final totals are 66 PASS / 77 FAIL / 33 CAPTURED / 2 INCOMPLETE, 11 bugs. The figures here are the automated run.
+
+## Thay đổi mẫu run (07/12/2026, trước khi push mẫu mới)
+
+Đề yêu cầu một run có toàn bộ test case pass, nên mẫu `baseline` 63 case được thay bằng scope `fixed`: đủ 178 case trên bản sao SUT đã vá
+(`ci/sut-fixes.js`), oracle không đổi. Run A = `3460f37`; run B = `1cd5513` tắt công tắc `BUG-FR01-005:blank-name`, kỳ vọng chỉ `TC-FR01-008` fail.
+Hai commit đã được tạo và chạy thử cục bộ trước khi ghi mục này.

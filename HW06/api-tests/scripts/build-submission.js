@@ -25,7 +25,14 @@ wb.Sheets.Summary = sheet;
 xlsx.writeFile(wb, book);
 
 const table = [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
-fs.writeFileSync(p("reports/test-summary.md"), `# HW06 Test Summary\n\nStudent ID 23120170. Number of APIs: 3. Generated from \`test-cases/HW06-test-cases.xlsx\`.\n\n${table}\n\n- FR-01 exploratory cases are counted as PASS (no CAPTURED outcome).\n- \`TC-FR01-041\` is FAIL after a manual UI check; the automated run recorded INCOMPLETE.\n`, "utf8");
+const summaryText = [
+  "# Tóm tắt kiểm thử HW06", "",
+  "MSSV 23120170. Số API: 3. Sinh từ `test-cases/HW06-test-cases.xlsx` (kết quả trên SUT gốc).", "",
+  table, "",
+  "- Case thăm dò của FR-01 được tính là PASS (FR-01 không có kết quả CAPTURED).",
+  "- `TC-FR01-041` là FAIL sau kiểm tra UI thủ công; lần chạy tự động ghi INCOMPLETE.", "",
+].join("\n");
+fs.writeFileSync(p("reports/test-summary.md"), summaryText, "utf8");
 console.log(table);
 
 if (process.argv.includes("--pdf")) {
@@ -51,9 +58,9 @@ if (process.argv.includes("--pdf")) {
     fs.unlinkSync(html);
     console.log(`${name}.pdf`, fs.statSync(p("reports", `${name}.pdf`)).size);
   };
-  const audit = `${read("ai-audit-report.md")}\n\n## Appendix — Prompt log (all logged interactions)\n\n${demote(demote(read("prompt-log.md")))}`;
+  const audit = `${read("ai-audit-report.md")}\n\n## Phụ lục — Prompt log (các lượt đã ghi)\n\n${demote(demote(read("prompt-log.md")))}`;
   pdf("ai-audit-report", audit);
-  pdf("main-report", `${read("main-report.md")}\n\n## Appendix — AI Audit Report\n\n${demote(demote(audit))}`);
+  pdf("main-report", `${read("main-report.md")}\n\n## Phụ lục — AI Audit Report\n\n${demote(demote(audit))}`);
   pdf("ai-critique", read("ai-critique.md"));
 }
 

@@ -1,6 +1,6 @@
-# HW06 Test Summary
+# Tóm tắt kiểm thử HW06
 
-Student ID 23120170. Number of APIs: 3. Generated from `test-cases/HW06-test-cases.xlsx`.
+MSSV 23120170. Số API: 3. Sinh từ `test-cases/HW06-test-cases.xlsx` (kết quả trên SUT gốc).
 
 | API | AI-generated | Student-added | Executed | PASS | FAIL | CAPTURED | INCOMPLETE | Bugs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -9,5 +9,5 @@ Student ID 23120170. Number of APIs: 3. Generated from `test-cases/HW06-test-cas
 | FR-17 | 59 | 6 | 65 | 19 | 28 | 17 | 1 | 3 |
 | Total | 160 | 18 | 178 | 66 | 77 | 33 | 2 | 11 |
 
-- FR-01 exploratory cases are counted as PASS (no CAPTURED outcome).
-- `TC-FR01-041` is FAIL after a manual UI check; the automated run recorded INCOMPLETE.
+- Case thăm dò của FR-01 được tính là PASS (FR-01 không có kết quả CAPTURED).
+- `TC-FR01-041` là FAIL sau kiểm tra UI thủ công; lần chạy tự động ghi INCOMPLETE.

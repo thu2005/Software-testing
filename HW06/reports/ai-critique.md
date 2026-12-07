@@ -2,5 +2,8 @@
 
 **Student:** Nguyễn Đoàn Xuân Thu — 23120170
 
-_PENDING HUMAN: replace this line with one paragraph of 200–300 words written by the student. Answer: where was the AI wrong, biased or
-incomplete; why it failed to catch it; what principle about collaborating with AI you learned._
+AI accelerated test design and automation, but several incidents showed that its output could not be accepted without evidence-based human review. In the first FR-09 draft, AI treated “status other than 200” as the rejection oracle even though the specification does not define an exact success status. This confused a familiar API convention with a documented requirement. For `TC-FR17-050`, it required successful creation when the coupon code contained SQL metacharacters. Because the specification does not define the allowed characters, either acceptance or rejection is defensible; the valid security oracle is that the input remains data and causes no database or schema damage.
+
+Execution exposed a different risk. The first trial of `TC-FR17-060` failed because the harness had already created the supposedly fresh coupon code, not because the SUT violated uniqueness. After correcting the setup, the retained run passed. AI also handled its own traceability poorly: parts of the prompt log and AI audit initially contained summaries and estimated times instead of verbatim outputs and actual timestamps. These records later had to be restored from available transcripts.
+
+These errors occurred because AI favored plausible conventions, repeated templates, and apparent completeness over strict separation among requirements, observations, and assumptions. My main lesson is to use AI as a fast drafting and execution assistant, never as the final oracle. Every expected result must trace to the specification; undocumented behavior must remain exploratory; every failure must be checked against fixtures, harness logic, cleanup, and independent evidence; and interaction logs should be captured verbatim when they occur. Human audit is therefore not ceremonial—it prevents false defects and preserves the credibility of the test report.

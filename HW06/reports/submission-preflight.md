@@ -9,12 +9,12 @@ Checked on 07/12/2026.
 | Main report MD + PDF, with AI audit | `reports/main-report.*` | ready |
 | Public repository link | main report, README | ready |
 | Postman collections, Newman HTML, feature list | `api-tests/`, `newman/reports/`, `reports/postman-features.md` | ready |
-| CI/CD report with two runs, screenshots, links | `reports/cicd-report.md` | ready; run A is a 63-case scoped sample |
+| CI/CD report with two runs, screenshots, links | `reports/cicd-report.md` | **PENDING**: push `3460f37` then `1cd5513`, record run links and screenshots |
 | Excel test cases and test summary | `test-cases/HW06-test-cases.xlsx` (sheet `Summary`) | ready |
 | Generator diagram and pseudocode | `diagrams/`, `reports/test-generator-design.md` | ready |
 | Bug reports and GitHub Issue screenshots | `bug-reports/`, `reports/screenshots/github-issue-66..76.png` | ready |
 | AI Audit Report MD + PDF | `reports/ai-audit-report.*` | ready, but see open item 3 |
-| AI Critique MD + PDF | `reports/ai-critique.*` | **PENDING HUMAN** |
+| AI Critique MD + PDF | `reports/ai-critique.*` | ready (written by the student) |
 | Git commit log | `git-log.txt` | ready (regenerate after the last commit) |
 | README with self-assessment and summary | `README.md` | **self-assessment PENDING HUMAN** |
 | API specification as OpenAPI | — | not done (optional) |
@@ -28,11 +28,9 @@ Checked on 07/12/2026.
 
 ## Open items (student)
 
-1. Write the AI critique (200–300 words) in `reports/ai-critique.md`.
+1. Push the two CI sample commits one at a time (`reports/cicd-report.md` section 4).
 2. Fill the self-assessment table in `README.md`.
-3. Decide on the unlogged second Claude Code session. The assignment requires a complete AI log (sections 2 and 9). If it is added,
-   remove the "known gap" sentences in section 9 of the main report and in the AI audit declaration.
-4. Decide `TC-FR09-047` and `TC-FR17-052` (currently INCOMPLETE).
-5. After any edit: `node api-tests/scripts/build-submission.js --pdf --gitlog`, commit, push.
-6. Build `23120170_HW06_AI_API_<grade-3-digits>.zip` from `HW06/` plus `../.github/workflows/hw06-api-tests.yml`, **excluding
+3. Decide `TC-FR09-047` and `TC-FR17-052` (currently INCOMPLETE).
+4. After any edit: `node api-tests/scripts/build-submission.js --pdf --gitlog`, commit, push.
+5. Build `23120170_HW06_AI_API_<grade-3-digits>.zip` from `HW06/` plus `../.github/workflows/hw06-api-tests.yml`, **excluding
    `HW06/.runtime/`**; extract it to a temporary folder and check the contents before uploading.

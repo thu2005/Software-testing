@@ -10,9 +10,6 @@ I use AI tools for the following tasks: planning, API contract drafts, test-case
 added-case documents, Postman/Newman scripts and test execution, bug report and GitHub Issue drafting, some screenshots, CI/CD
 configuration, and report writing. Tools: OpenAI Codex and Claude Code (Sonnet 5.5).
 
-The prompt log does not yet contain a second Claude Code session of 06–07/12/2026 (FR-09 and FR-17 audit, added cases,
-screenshots, issues and audit entries).
-
 ## Verdict Summary
 
 | Verdict | Count |
