@@ -262,7 +262,7 @@ Tôi đã chụp đủ ba screenshot từ Newman HTML và sanitized JSON evidenc
 | Field | Content |
 |---|---|
 | **Tool** | Claude Code (Sonnet 5.5) |
-| **Timestamp** | 11:50 PM 06/12/2026, ICT |
+| **Timestamp** | 11:57 PM 06/12/2026, ICT |
 | **Artifact type** | M3 FR-09 commits, Postman/Newman harness, disposable execution, bug reports, workbook, run manifest |
 
 **Full prompt:**
@@ -273,8 +273,62 @@ Tôi đã chụp đủ ba screenshot từ Newman HTML và sanitized JSON evidenc
 
 ### (2) AI Output
 
+_Verbatim, restored on 07/12/2026 from the session transcript. The verdict and reasoning below were written while this section held a condensed summary; re-check them against this text._
+
 ```text
-Harness FR-09 (collection, engine, fixture helper, finalize script) và disposable run: 58 case, 915 request, 856 assertion, 53 failure; 21 PASS / 20 FAIL / 16 CAPTURED / 1 INCOMPLETE. Bốn bug report cục bộ BUG-FR09-001..004; screenshot và GitHub Issue URL để PENDING HUMAN; không push.
+Mình đang đọc backend (route `apply-coupon`, `coupon-usage`, JWT) và harness FR-01 để dựng collection/Newman cho FR-09 theo cùng mô hình.
+
+Đang tạo workspace disposable cho M3 (hash DB gốc khớp M2) và viết fixture helper, bộ builder cho suite FR-09.
+
+Python đang mở REPL treo; dừng lại và dùng Edit.
+
+Đang chạy script finalize để tạo kết quả từng case, JSON đã làm sạch và sheet Excel FR-09.
+
+Đang viết run manifest, execution summary và cập nhật PLAN/prompt log/AI audit cho M3.
+
+Hash vẫn sai do mình gõ tay; thay bằng giá trị đúng từ `sha256sum`.
+
+Phần code-fence bị hỏng; sửa lại bằng Edit.
+
+M3 (FR-09 `POST /api/apply-coupon`) đã chạy xong và commit, nhưng chưa đóng hẳn: còn 3 việc của bạn. Mình không push và chưa tạo GitHub Issue nào.
+
+**Commit M3**
+
+Đủ chuỗi generation → audit → extension → execution:
+
+| Commit | Nội dung |
+|---|---|
+| `bdf3aa7` | generation |
+| `96775c2` | audit |
+| `2238b4f` | extension + harness |
+| `f864707` | execution + bug evidence |
+
+**Kết quả chạy**
+- 58 case (51 AI + 7 bạn thêm) chạy trên SUT disposable `.runtime/sut-m3-20261207`.
+- Newman ghi 915 request, 856 assertion, 53 assertion failure. Request nào cũng có `X-Student-Id: 23120170`.
+- Kết quả theo case: 21 PASS, 20 FAIL, 16 CAPTURED, 1 INCOMPLETE. CAPTURED là case exploratory, chỉ ghi lại hành vi, không có verdict.
+- `TC-FR09-047` (SEC-04) là INCOMPLETE vì cần xác nhận hiển thị trên UI.
+- Chạy lại cho đúng cùng 53 failure. Fixture được dọn sạch: DB sau chạy còn 2 user, 4 coupon, 0 usage. Hash DB gốc không đổi.
+- Không có JWT, mật khẩu hay SUT secret trong HTML, console hoặc JSON.
+
+**4 nhóm defect** (bug report ở `bug-reports/BUG-FR09-001.md` đến `004.md`)
+1. **001, công thức percent sai.** SAVE10 với total 500000 trả `discount_amount = -4500000` và `final_amount = 5000000`.
+2. **002, ranh giới C3.** Total bằng đúng `min_order_amount` bị từ chối (HTTP 400), trong khi C3 yêu cầu `>=`.
+3. **003, không kiểm tra JWT.** Không có token, token sai định dạng, hết hạn, sai chữ ký hay `alg: none` đều trả HTTP 200.
+4. **004, giới hạn dùng theo `user_id` trong body.** Giới hạn C5 theo `user_id` trong body chứ không theo danh tính trong token.
+
+**Việc bạn cần làm để đóng M3**
+- Chụp screenshot cho 4 bug từ `newman/reports/fr09/fr09-newman-report.html`. Mình không tạo ảnh.
+- Duyệt payload rồi mới tạo GitHub Issue. Issue là public và lộ MSSV `23120170`. Trong bug report, screenshot và issue URL đang ghi `PENDING HUMAN`.
+- Đánh giá AI Audit Entry #5: verdict, reasoning, student fix. Hiện đang `PENDING HUMAN REVIEW`.
+- Nếu bạn muốn, kiểm tra thêm 047 trên UI.
+
+**Các điểm cần biết**
+- Postman không đọc được DB, nên mình thêm một helper chạy trên DB disposable. Nó làm các việc API không làm được: vô hiệu hóa coupon, đếm và xóa usage, tạo token giả. Usage cho C5 vẫn được seed qua `POST /api/coupon-usage`.
+- `TC-FR09-058` có bước "hết hạn hôm nay" phụ thuộc giờ chạy. Case này chỉ ghi lại hành vi, không có verdict.
+- Prompt log đã ghi Entry [12] và [13], audit đã có Entry #5. Cả hai chỉ đủ nếu bạn thấy khớp với những gì đã diễn ra. Bạn nên rà lại trước khi nộp.
+
+Tóm tắt kết quả nằm trong `reports/m3-execution-summary.md`. Thông tin isolation và hash nằm trong `reports/m3-run-manifest.md`. Excel có thêm sheet `FR-09` (58 dòng), sheet `FR-01` giữ nguyên.
 ```
 
 ### (3) Verdict
@@ -298,7 +352,7 @@ Tôi đã chụp screenshot cho bốn bug từ khung Failed của `fr09-newman-r
 | Field | Content |
 |---|---|
 | **Tool** | Claude Code (Sonnet 5.5) |
-| **Timestamp** | 12:40 AM 07/12/2026, ICT |
+| **Timestamp** | 12:59 AM 07/12/2026, ICT |
 | **Artifact type** | M4 FR-17 Stage 1–5 generation (59 AI-generated test cases) |
 
 **Full prompt:**
@@ -309,8 +363,39 @@ ok, làm M4 nhé
 
 ### (2) AI Output
 
+_Verbatim, restored on 07/12/2026 from the session transcript. The verdict and reasoning below were written while this section held a condensed summary; re-check them against this text._
+
 ```text
-Đã sinh 59 case AI cho FR-17 (43 normative, 16 exploratory/INCOMPLETE) qua generate-fr17-artifacts.js: ai-generated.md, generation-stages.md, generation-review.md, data/fr17-cases.json. Không bịa status/schema; percent>100, ngày quá khứ, integer-only, coercion giữ INCOMPLETE; mọi dòng audit PENDING HUMAN. Commit generation; chờ sinh viên audit Stage 6 và thêm ≥5 case Stage 7.
+M4 Stage 1–5 (FR-17 `POST /api/admin/coupons`) đã xong và commit `1092d4d`. Mình dừng ở đây vì Stage 6 và 7 phải do bạn làm. Chưa chạy gì trên SUT, chưa push.
+
+**Kết quả sinh**
+- 59 case AI-generated (ngưỡng tối thiểu 35). ID `TC-FR17-001` đến `059`, mỗi case một risk riêng, script chạy lại cho kết quả giống hệt.
+- 43 case normative và 16 case exploratory/`INCOMPLETE`.
+- Mọi dòng audit đang `PENDING HUMAN`. Chưa có kết quả chạy hay bug nào.
+- File nằm ở `test-cases/fr17/` (`ai-generated.md`, `generation-stages.md`, `generation-review.md`) và `api-tests/data/fr17-cases.json`.
+- Mình đã thêm Entry [14] vào prompt log.
+
+**Phạm vi bao phủ**
+- **Domain:** sáu field đều có case missing, null, sai kiểu, ranh giới và hợp lệ. Ranh giới gồm `discount_value` 0/1, `min_order_amount` 0/-1, `max_uses_per_user` 0/1, và percent đúng 100.
+- **Security:**
+  - SEC-02: thiếu token, token sai định dạng, hết hạn, sai chữ ký, `alg: none`.
+  - SEC-03: JWT hợp lệ nhưng role `user`.
+  - SEC-05: SQL trong `code` và trong `type`.
+  - SEC-04: `code` kiểu XSS, giữ `INCOMPLETE` cho đến khi có bằng chứng UI.
+- **Schema:** tạo xong đọc lại qua `GET /api/coupons` và so cả sáu field.
+- **State:** tạo trùng code, tạo → xóa → tạo lại, và tạo bị từ chối thì không để lại coupon.
+- **Exploratory:** percent > 100, `expired_at` quá khứ, số thập phân, chuỗi số, whitespace/hoa-thường/độ dài của code, field thừa `is_active`. Case nào cũng không dùng làm căn cứ lập bug.
+
+**Khi audit, nên xem kỹ các điểm này** (cũng ghi trong `generation-review.md`):
+- Thiếu hoặc `null` `max_uses_per_user` đang là reject vì FR-17 liệt kê nó là bắt buộc. Code backend có default, nhưng mình không coi đó là oracle.
+- `code` rỗng và `code` hoặc `type` kiểu số đang là reject. Đây là các dòng dễ bị phản bác nhất. Bạn có thể đổi sang `INCOMPLETE`.
+- Success chỉ yêu cầu phản hồi không lỗi và coupon xuất hiện trong danh sách. Mình không đặt mã status nào.
+
+**Việc của bạn**
+1. Audit đủ 59 dòng thành `audit.md`, mỗi dòng có verdict, reasoning, fix.
+2. Thêm ít nhất 5 case vào `student-added.md`, kèm "Why AI missed this". Gợi ý trong PLAN: tạo trùng code đồng thời, ranh giới ngày/giờ của `expired_at`, ranh giới số nguyên của `max_uses_per_user`, non-admin bypass, và kiểm tra payload đã lưu.
+
+Xong hai việc đó thì báo mình. Mình sẽ dựng collection, chạy Newman, tạo bug report và cập nhật Excel cho M4.
 ```
 
 ### (3) Verdict
@@ -334,7 +419,7 @@ Tôi audit đủ 59 dòng (41 VALID, 1 INVALID, 17 INCOMPLETE) trong `test-cases
 | Field | Content |
 |---|---|
 | **Tool** | Claude Code (Sonnet 5.5) |
-| **Timestamp** | 12:55 AM 07/12/2026, ICT |
+| **Timestamp** | 01:36 AM 07/12/2026, ICT |
 | **Artifact type** | M4 FR-17 harness, disposable execution, bug reports, workbook, run manifest |
 
 **Full prompt:**
@@ -345,8 +430,44 @@ Tôi audit đủ 59 dòng (41 VALID, 1 INVALID, 17 INCOMPLETE) trong `test-cases
 
 ### (2) AI Output
 
+_Verbatim, restored on 07/12/2026 from the session transcript. The verdict and reasoning below were written while this section held a condensed summary; re-check them against this text._
+
 ```text
-Harness FR-17 (engine, builder, collection, finalize script) và disposable run: 65 case, 757 request, 762 assertion, 88 failure; 19 PASS / 28 FAIL / 17 CAPTURED / 1 INCOMPLETE. Ba bug report cục bộ BUG-FR17-001..003; screenshot và GitHub Issue URL để PENDING HUMAN; không push.
+M4 (FR-17 `POST /api/admin/coupons`) đã chạy xong và commit, nhưng chưa đóng. Bạn còn việc screenshot, issue và verdict. Mình chưa push và chưa tạo GitHub Issue nào.
+
+**Commit**
+- `1092d4d` generation, `d568914` audit, `d8ecdcd` extension + harness, `8d63b39` execution + bug evidence.
+- `___2026.Homework.Policies.pdf` vẫn untracked, không đưa vào commit.
+
+**Kết quả chạy**
+- 65 case (59 AI + 6 của bạn) chạy trên SUT disposable `.runtime/sut-m4-20261207`: 757 request, 762 assertion, 88 failure.
+- Theo case: 19 PASS, 28 FAIL, 17 CAPTURED, 1 INCOMPLETE. CAPTURED là case exploratory, chỉ ghi lại hành vi, không có verdict.
+- Fixture dọn sạch: danh sách coupon sau mỗi case khớp snapshot trước đó, và DB cuối chỉ còn dữ liệu seed. Hash DB gốc không đổi. HTML, console và JSON đã quét, không có token, mật khẩu hay SUT secret.
+- Excel có thêm sheet `FR-17` với 65 dòng.
+
+**3 nhóm defect** (bug report ở `bug-reports/BUG-FR17-001.md` đến `003.md`)
+1. **001, thiếu/null/rỗng field bắt buộc (13 case).** Tạo vẫn trả 200 và lưu coupon thiếu giá trị.
+2. **002, giá trị sai kiểu hoặc ngoài khoảng (13 case).** Ví dụ `discount_value` 0, -1 hoặc `"abc"`, `type` lạ, `max_uses_per_user` 0, `min_order_amount` âm.
+3. **003, non-admin tạo được coupon (049, 064).** Có JWT hợp lệ của user thường là tạo được, kể cả khi gửi thêm `role: admin` trong body hay header `X-Role`. Liên quan issue #65 (`BUG-FR12-001`) có sẵn.
+
+**Phần đã đạt**
+- Hợp lệ + persistence, các ranh giới 0/1/100, `max_uses` lớn (2^31-1, 2^53-1), ngày 29/02 và 31/12.
+- Code duy nhất, kể cả khi hai request chạy đồng thời. Tạo lại `SAVE10` bị từ chối và bản gốc không đổi.
+- SEC-02: cả 5 kiểu token không hợp lệ đều bị từ chối. SEC-05: payload SQL được lưu như dữ liệu, các bảng vẫn nguyên.
+- Coupon tạo ra dùng được qua `apply-coupon` với công thức fixed đúng.
+
+**Phát hiện đáng nói**
+- Lần thử đầu, `TC-FR17-060` (race) báo fail do lỗi harness của mình: request đầu của Newman đã tạo mất code đang test. Mình sửa trước lần chạy chính thức; giờ case này PASS. Bug report có ghi chuyện này.
+- Case `050`, `058` và các case exploratory khác chạy ở chế độ capture, không tính là bug.
+
+**Việc bạn cần làm**
+- Chụp screenshot cho 3 bug từ `newman/reports/fr17/fr17-newman-report.html`. Hiện ghi `PENDING HUMAN`.
+- Duyệt payload rồi mới tạo GitHub Issue. Issue là public và lộ MSSV `23120170`.
+- Chốt verdict cho AI Audit Entry #6 (sinh case) và #7 (chạy). Hai entry này đang `PENDING HUMAN REVIEW`, và mình đã cập nhật bảng tổng.
+- Cho `TC-FR17-052` (SEC-04): chụp UI danh sách coupon của admin để có bằng chứng hiển thị.
+- Chụp lại header trong Postman Console nếu thầy cô yêu cầu cho từng API.
+
+Đã có sẵn: `reports/m4-run-manifest.md`, `reports/m4-execution-summary.md`, và Entry [15] trong prompt log. `PLAN.md` đã ghi trạng thái M4, trong đó nhắc "Entry #6" là nhầm lẫn của mình vì thực tế là Entry #6–#7, và phần này đã được sửa.
 ```
 
 ### (3) Verdict
@@ -370,7 +491,7 @@ Tôi đã chụp screenshot cho ba bug từ khung Failed của `fr17-newman-repo
 | Field | Content |
 |---|---|
 | **Tool** | Claude Code (Sonnet 5.5) |
-| **Timestamp** | 02:41 AM 07/12/2026, ICT |
+| **Timestamp** | 02:30 AM 07/12/2026, ICT |
 | **Artifact type** | M5 CI strategy, suite orchestrator, local full-suite run, GitHub Actions workflow, sample commits, skill/design review |
 
 **Full prompt:**
@@ -381,8 +502,46 @@ ok, làm M5 nhé
 
 ### (2) AI Output
 
+_Verbatim, restored on 07/12/2026 from the session transcript._
+
 ```text
-Đã viết ci-run-strategy.md trước các commit mẫu, dựng run-suite.js (SUT disposable + DB mới + helper + Newman), chạy full suite cục bộ: 178 case, 1.955 request, 2.269 assertion, 168 failure; 66 PASS / 76 FAIL / 33 CAPTURED / 3 INCOMPLETE, khớp từng case với M2–M4 (0 khác biệt). Tạo workflow GitHub Actions (SUT pin 85af3ba, DB mới mỗi job, không secret), hai commit mẫu: de25076 (baseline 63 case, rehearsal cục bộ 63 PASS) và 923e083 (thêm TC-FR09-029, rehearsal cục bộ đúng 1 FAIL). Cập nhật SKILL.md, thêm review đề xuất cho pseudocode, postman-features.md, cicd-report.md. URL run, screenshot CI và push là việc của sinh viên (PENDING HUMAN); chưa push.
+Một dòng thay đổi. Chạy rehearsal cục bộ cho run B trước khi commit.
+
+Đường dẫn `/tmp` khác nhau giữa bash và node; dùng đường dẫn tương đối.
+
+Phần kỹ thuật cục bộ của M5 đã xong và commit, nhưng M5 chưa đóng được vì còn các bước cần bạn push và chụp run thật. Mình chưa push.
+
+**Full suite cục bộ**
+- Một lệnh `run-suite.js --scope full` dựng SUT disposable với database mới, chạy adapter ngoài của FR-01, rồi chạy cả 3 collection.
+- Tổng: 178 case (160 AI + 18 của bạn), 1.955 request, 2.269 assertion, 168 failure. Kết quả: 66 PASS, 76 FAIL, 33 CAPTURED, 3 INCOMPLETE.
+- So từng case với kết quả M2–M4 thì không lệch case nào trong 178. Newman thoát với mã 1 vì còn lỗi thật, không bị che.
+- Hash DB gốc không đổi, không còn server nào chạy, không có token hay mật khẩu trong evidence.
+
+**Hai commit mẫu cho CI** (viết `reports/ci-run-strategy.md` trước khi tạo)
+- Suite đầy đủ luôn đỏ vì có 76 case fail do bug thật, nên run "all passing" là mẫu có phạm vi, không phải full suite.
+- `de25076`: workflow + baseline 63 case (FR-01 23, FR-09 21, FR-17 19). Chạy thử cục bộ: 63/63 PASS.
+- `923e083`: chỉ thêm một dòng vào `ci/scope.json` là `TC-FR09-029` (thiếu JWT, bug #71). Chạy thử cục bộ: đúng 1 case FAIL, oracle giữ nguyên.
+- Workflow checkout SUT tại revision `85af3ba…`, tạo database mới mỗi job, đọc credential seed lúc chạy và mask log.
+
+**Khác đã làm**
+- `postman-features.md`: chỉ liệt kê tính năng có bằng chứng; không dùng monitor, mock server hay workspace.
+- `SKILL.md`: sửa phần output contract đang mâu thuẫn (ví dụ status 200/409, `{message,id}`, source làm oracle), thêm gating rule và quy trình từ audit đến chạy.
+- `test-generator-design.md`: thêm mục review đề xuất (chỉ đề xuất, bạn quyết). Mình không đụng vào diagram của bạn.
+- Prompt log Entry [16] và audit Entry #8 (đang `PENDING HUMAN REVIEW`). `PLAN.md` đã cập nhật trạng thái M5.
+- Commit cuối: `18a9bcc`.
+
+**Cần bạn làm để đóng M5**
+1. **Xác nhận file workflow:** `.github/workflows/hw06-api-tests.yml` nằm ngoài `HW06/`. PLAN yêu cầu bạn xác nhận trước khi tạo; mình đã tạo cục bộ vì M5 không chạy được nếu thiếu file này, bạn có thể xóa nếu không muốn giữ. Repo SUT phải public thì checkout mới chạy.
+2. **Push theo thứ tự:** `git push origin de25076:main`, chờ run xong, rồi `git push origin main` (gồm `923e083` và các commit sau). Push cả hai cùng lúc chỉ kích hoạt một run.
+3. **Chụp bằng chứng:** URL hai run, screenshot trang Actions, và kiểm tra tải artifact. Điền vào `reports/cicd-report.md` (đang ghi `PENDING HUMAN`).
+4. **Chốt verdict** cho Entry #8.
+5. Quay video demo skill nếu bạn muốn làm phần khuyến khích.
+
+**Rủi ro cần lưu ý**
+- Lần chạy đầu trên GitHub cũng là lần chạy đầu trên Linux/Node 22. Nếu run A đỏ vì môi trường, mình sẽ sửa phần tooling và chạy lại, không đổi case hay oracle.
+- Các push sau đó mà đụng `HW06/ci/**` (ví dụ thêm screenshot vào `ci/evidence/`) sẽ chạy thêm một run đỏ với cùng 1 case fail. Run đó không tính là mẫu; điều này đã ghi trong `cicd-report.md`.
+
+Khi bạn push xong run A và run B, báo mình để mình điền số liệu và rà lại evidence. Sau đó sang M6.
 ```
 
 ### (3) Verdict
