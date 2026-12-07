@@ -941,3 +941,57 @@ Xong hai mục này mình cập nhật `PLAN.md` đóng M5, rồi sang M6 khi b�
 ```
 
 ---
+
+## [23] Claude Code (Sonnet 5.5) — 11:58 AM 07/12/2026
+
+**Task / artifact:** M5 closure check.
+
+**Prompt:**
+
+```text
+đã cập nhật, và có cập nhật thêm github issue. đóng đươc M5 chưa
+```
+
+**Output:**
+
+````text
+Mình kiểm tra lại file bạn sửa và các issue trên GitHub trước khi trả lời.
+
+Có thay đổi lớn hơn một issue: `TC-FR01-041` giờ là FAIL với bug mới `BUG-FR01-008` (#76). Mình kiểm tra bug này và xem số liệu đã đồng bộ khắp nơi chưa.
+
+**M5 đóng được và mình đã đóng** (commit `15dc6f1`). Bạn còn một việc là **push**.
+
+```
+git push origin main
+```
+
+Cần push vì ảnh trong issue [#76](https://github.com/thu2005/CSC13003_eshop/issues/76) đang lỗi 404: nó trỏ tới file chưa có trên GitHub. Ảnh của #66–#75 vẫn tải được. Các commit chưa push không đụng đường dẫn kích hoạt CI, nên sẽ không tạo thêm run.
+
+**Đã kiểm tra**
+- Run A xanh, run B đỏ đúng 1 case; đã có URL, ảnh và artifact.
+- AI Audit có đủ 8 verdict (đều `INCOMPLETE`), reasoning của #5 và #7 đã khớp output nguyên văn.
+- `BUG-FR01-008` khớp ảnh, DOM record và issue #76. Sheet FR-01 là 26 PASS / 29 FAIL.
+- DB gốc giữ nguyên hash; không còn server nào chạy trên 3000, 3100, 5173.
+- Mình không mở xem 10 ảnh `github-issue-*.png`.
+
+**Mình cập nhật thêm**
+- Ghi chú số cuối vào `cicd-report.md` và `ci-run-strategy.md`, cập nhật trạng thái M5 trong `PLAN.md`.
+- Ghi nguyên văn hai lượt trước vào prompt log ([21], [22]).
+
+**Số cuối dùng cho báo cáo**
+
+| Case | PASS | FAIL | CAPTURED | INCOMPLETE | Bug |
+|---|---|---|---|---|---|
+| 178 | 66 | 77 | 33 | 2 | 11 |
+
+Các file kết quả Newman vẫn ghi 76 FAIL và 3 INCOMPLETE vì đó là kết quả chạy tự động; phần chênh là `TC-FR01-041`, đổi sau khi kiểm tra UI.
+
+**Mang sang M6**
+- **Đừng chạy lại `finalize-fr01-run.js`:** nó có thể ghi đè sheet FR-01 và làm mất thay đổi của `TC-FR01-041`.
+- **Hai case SEC-04 còn `INCOMPLETE`:** `TC-FR09-047` và `TC-FR17-052` đã có ảnh UI, bạn quyết giữ hay đổi.
+- **Prompt log còn thiếu:** phiên Claude thứ hai, các lượt làm `BUG-FR01-008` và ảnh issue (nếu bạn dùng AI), và lượt này. Mình khuyên bổ sung trước khi nộp, vì đề yêu cầu khai báo việc dùng AI.
+
+Khi nào muốn làm M6 thì bảo mình.
+````
+
+---

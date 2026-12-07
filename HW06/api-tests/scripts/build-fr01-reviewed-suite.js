@@ -559,7 +559,8 @@ function validateCollection(doc) {
   if (!Array.isArray(doc.item) || doc.item.length !== 11) errors.push("Expected eleven deterministic harness requests");
   if (!doc.event?.some((event) => event.listen === "prerequest" && event.script.exec.some((line) => line.includes("X-Student-Id")))) errors.push("Collection header injection missing");
   const serialized = JSON.stringify(doc);
-  if (serialized.includes("Admin123!") || serialized.includes("super_secret_key")) errors.push("Collection contains a credential/secret");
+  // No credential literals here: reject embedded JWTs; seed values come only from environment variables.
+  if (/eyJ[\w-]{10,}\.[\w-]{10,}\./.test(serialized)) errors.push("Collection contains an embedded token");
   if (!serialized.includes("pm.execution.skipRequest")) errors.push("Conditional harness routing missing");
   if (!serialized.includes("TC-FR01-051 requires an external concurrency runner")) errors.push("Concurrency boundary is not disclosed");
   if (!serialized.includes("FR01_SENSITIVE_FIELD_OBSERVATION")) errors.push("TC-FR01-042 sensitive-field observation missing");
